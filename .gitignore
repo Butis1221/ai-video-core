@@ -5,3 +5,6 @@ models/
 *.log
 .DS_Store
 tmp/
+samples/*/composition/
+samples/*/output/
+reports/bench-videos/*.mp4

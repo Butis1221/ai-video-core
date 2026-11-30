@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "prompt": "Tạo video năng động, dành cho người trẻ, chữ lớn, màu sắc tươi sáng, nhịp nhanh.",
+  "contentType": "product_marketing",
+  "language": "vi-VN",
+  "durationSeconds": 15,
+  "aspectRatio": "9:16",
+  "assets": [
+    {
+      "id": "front",
+      "type": "image",
+      "path": "./assets/front.jpg",
+      "description": "Mặt trước sản phẩm, nền studio",
+      "role": "front"
+    },
+    {
+      "id": "cutout",
+      "type": "image",
+      "path": "./assets/cutout.png",
+      "description": "Ảnh sản phẩm đã tách nền",
+      "role": "hero"
+    },
+    {
+      "id": "detail",
+      "type": "image",
+      "path": "./assets/detail.jpg",
+      "description": "Chi tiết đệm tai",
+      "role": "detail"
+    },
+    {
+      "id": "folded",
+      "type": "image",
+      "path": "./assets/folded.webp",
+      "description": "Tai nghe nghiêng, góc cạnh",
+      "role": "side"
+    },
+    {
+      "id": "lifestyle",
+      "type": "image",
+      "path": "./assets/lifestyle.jpg",
+      "description": "Tai nghe trên bàn làm việc",
+      "role": "lifestyle"
+    }
+  ],
+  "information": {
+    "name": "Wireless Headphone A01",
+    "price": "399.000 VND",
+    "features": [
+      "Bluetooth",
+      "Thiết kế gập gọn",
+      "Đệm tai mềm"
+    ]
+  },
+  "preferences": {
+    "voice": "female",
+    "captions": true,
+    "music": false,
+    "quality": "auto",
+    "platform": "tiktok"
+  }
+}

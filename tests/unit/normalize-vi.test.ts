@@ -34,7 +34,7 @@ describe('normalizeVi', () => {
     expect(normalizeVi('Giảm 20%')).toBe('Giảm hai mươi phần trăm');
     expect(normalizeVi('Pin 40h')).toContain('bốn mươi giờ');
     expect(normalizeVi('500mAh')).toBe('năm trăm mi li am pe giờ');
-    expect(normalizeVi('Bluetooth 5.3')).toBe('blu tút năm chấm ba');
+    expect(normalizeVi('Bluetooth 5.3')).toBe('bờ lu tút năm chấm ba');
   });
   it('spells model codes, acronyms and English brand words', () => {
     expect(normalizeVi('Headphone A01')).toBe('hét phôn a không một');

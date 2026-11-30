@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "objective": "Giới thiệu sản phẩm và dẫn người xem tới hành động mua",
+  "contentStrategy": "product_marketing / hook → detail → feature → price → cta",
+  "style": "premium",
+  "colorMood": "dark",
+  "pacing": "slow",
+  "textDensity": "low",
+  "narrationStyle": "calm, few words",
+  "hook": "Wireless Headphone A01",
+  "keyMessages": [
+    "Wireless Headphone A01",
+    "Đệm tai mềm",
+    "Bluetooth · Thiết kế gập gọn",
+    "Wireless Headphone A01",
+    "Wireless Headphone A01"
+  ],
+  "callToAction": "Xem ở giỏ hàng",
+  "music": false,
+  "factualReferences": [
+    "name",
+    "feature:0",
+    "feature:1",
+    "feature:2",
+    "price"
+  ],
+  "intent": {
+    "style": "premium",
+    "styleScores": {
+      "premium": 5,
+      "energetic": 0,
+      "minimal": 0
+    },
+    "pacing": "slow",
+    "colorMood": "dark",
+    "textDensity": "low",
+    "matched": [
+      "premium: premium wording",
+      "premium: dark background",
+      "premium: slow motion",
+      "premium: little text"
+    ]
+  },
+  "warnings": [],
+  "provider": {
+    "name": "template",
+    "degraded": false
+  }
+}

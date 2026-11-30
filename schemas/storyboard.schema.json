@@ -1,0 +1,193 @@
+{
+  "$ref": "#/definitions/storyboard",
+  "definitions": {
+    "storyboard": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0",
+          "default": "1.0"
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^scene-\\d{2}$"
+              },
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "hook",
+                  "intro",
+                  "feature",
+                  "detail",
+                  "price",
+                  "cta",
+                  "story",
+                  "explain",
+                  "summary",
+                  "outro"
+                ]
+              },
+              "targetSeconds": {
+                "type": "number",
+                "minimum": 0.8,
+                "maximum": 20
+              },
+              "layout": {
+                "type": "string",
+                "enum": [
+                  "product_hero",
+                  "product_detail",
+                  "feature_highlight",
+                  "text_hook",
+                  "split",
+                  "price_reveal",
+                  "cta_end",
+                  "story",
+                  "screenshot_focus",
+                  "bullet_list"
+                ]
+              },
+              "background": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "gradient",
+                  "spotlight",
+                  "blurred_image",
+                  "pattern"
+                ]
+              },
+              "assetIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 3
+              },
+              "headline": {
+                "type": "string",
+                "maxLength": 90
+              },
+              "subline": {
+                "type": "string",
+                "maxLength": 140
+              },
+              "bullets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "maxItems": 4
+              },
+              "badge": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "cta": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "voiceover": {
+                "type": "string",
+                "maxLength": 400
+              },
+              "factRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "motion": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "slow_zoom_in",
+                      "slow_zoom_out",
+                      "pan_left",
+                      "pan_right",
+                      "float"
+                    ]
+                  },
+                  "text": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "fade",
+                      "slide_up",
+                      "slide_left",
+                      "scale_in",
+                      "pop",
+                      "text_reveal",
+                      "stagger"
+                    ]
+                  }
+                },
+                "required": [
+                  "image",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              "transition": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "cut",
+                      "fade",
+                      "slide_left",
+                      "slide_up",
+                      "wipe_left",
+                      "zoom"
+                    ]
+                  },
+                  "seconds": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1.5
+                  }
+                },
+                "required": [
+                  "type",
+                  "seconds"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "purpose",
+              "targetSeconds",
+              "layout",
+              "background",
+              "assetIds",
+              "voiceover",
+              "factRefs",
+              "motion",
+              "transition"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 12
+        }
+      },
+      "required": [
+        "scenes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

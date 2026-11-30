@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "objective": "Giới thiệu các tính năng chính của ứng dụng",
+  "contentStrategy": "app_intro / hook → feature → feature → feature → outro",
+  "style": "minimal",
+  "colorMood": "light",
+  "pacing": "medium",
+  "textDensity": "high",
+  "narrationStyle": "clear, informative",
+  "hook": "Gặp Ghi Chú Xanh",
+  "keyMessages": [
+    "Gặp Ghi Chú Xanh",
+    "Đánh dấu việc đã xong chỉ một chạm",
+    "Xem thống kê công việc mỗi tuần",
+    "Bật tắt nhắc nhở theo từng danh sách",
+    "Ghi Chú Xanh"
+  ],
+  "music": false,
+  "factualReferences": [
+    "name",
+    "description",
+    "feature:0",
+    "feature:1",
+    "feature:2"
+  ],
+  "intent": {
+    "style": "minimal",
+    "styleScores": {
+      "premium": 0,
+      "energetic": 0,
+      "minimal": 1
+    },
+    "pacing": "medium",
+    "matched": [
+      "minimal: information focus"
+    ]
+  },
+  "warnings": [],
+  "provider": {
+    "name": "template",
+    "degraded": false
+  }
+}

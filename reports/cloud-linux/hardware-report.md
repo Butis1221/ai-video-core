@@ -1,6 +1,6 @@
-# Hardware report
+# Hardware report (cloud Linux build sandbox, NOT the target Mac: run `pnpm core:doctor` on the Mac)
 
-Generated 2026-11-30T10:24:20.731Z by `pnpm core:doctor`. Measured on this machine, nothing assumed.
+Generated 2026-11-30T13:44:22.830Z by `pnpm core:doctor`. Measured on this machine, nothing assumed.
 
 | Item | Value |
 |---|---|
@@ -9,7 +9,7 @@ Generated 2026-11-30T10:24:20.731Z by `pnpm core:doctor`. Measured on this machi
 | RAM | 7.8 GB total, 7.3 GB available |
 | Memory pressure | normal (linux-psi-some-avg10 = 0) |
 | Swap used | 0 MB |
-| Free disk (project) | 29.5 GB |
+| Free disk (project) | 28.8 GB |
 | Recommended profile | **LOW** |
 
 ## Tools
@@ -29,7 +29,7 @@ Generated 2026-11-30T10:24:20.731Z by `pnpm core:doctor`. Measured on this machi
 
 | Encoder | Listed | Smoke test |
 |---|---|---|
-| libx264 | yes | pass (215 ms) |
+| libx264 | yes | pass (180 ms) |
 | h264_videotoolbox | no | skipped |
 | aac | yes | skipped |
 
@@ -50,7 +50,7 @@ Filters: scale, overlay, zoompan, subtitles, ass, drawtext, fade, xfade, amix, a
 | FFmpeg render (software x264) | yes | smoke test passed |
 | FFmpeg hardware encode (VideoToolbox) | no | macOS only |
 | Subtitles via libass | yes | ok |
-| HyperFrames renderer (headless Chrome) | no | chrome: /usr/bin/google-chrome |
+| HyperFrames renderer (headless Chrome) | yes | chrome: /usr/bin/google-chrome |
 | Local LLM planner (Ollama) | no | Ollama server not reachable on 127.0.0.1:11434 |
 | Vietnamese TTS (sherpa-onnx Piper vi) | yes | voice installed |
 

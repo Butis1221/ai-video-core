@@ -1,0 +1,905 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "video-app",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "durationFrames": 360,
+  "language": "vi-VN",
+  "safeArea": {
+    "top": 102,
+    "bottom": 179,
+    "left": 50,
+    "right": 50
+  },
+  "style": {
+    "preset": "minimal",
+    "colors": {
+      "background": "#f6f6f3",
+      "backgroundAlt": "#ecece7",
+      "surface": "#ffffff",
+      "text": "#161616",
+      "textMuted": "#686864",
+      "accent": "#161616",
+      "accentText": "#ffffff",
+      "price": "#161616"
+    },
+    "fonts": {
+      "display": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-SemiBold.ttf",
+        "weight": 600
+      },
+      "body": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-Regular.ttf",
+        "weight": 400
+      },
+      "strong": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-SemiBold.ttf",
+        "weight": 600
+      }
+    },
+    "type": {
+      "headline": 50,
+      "subline": 26,
+      "body": 27,
+      "badge": 19,
+      "price": 58,
+      "cta": 27,
+      "caption": 37,
+      "headlineLineHeight": 1.16,
+      "letterSpacingEm": -0.01,
+      "uppercaseHeadline": false
+    },
+    "spacing": {
+      "unit": 9,
+      "margin": 65,
+      "gap": 29
+    },
+    "radius": {
+      "card": 14,
+      "pill": 999
+    },
+    "shadow": false,
+    "motion": {
+      "enterSeconds": 0.6,
+      "staggerSeconds": 0.12,
+      "imageMotionIntensity": 0.035,
+      "easing": "smooth"
+    },
+    "transitions": {
+      "default": "fade",
+      "seconds": 0.45,
+      "alternates": [
+        "fade",
+        "slide_up"
+      ]
+    },
+    "decor": {
+      "shapes": false,
+      "pattern": "none"
+    }
+  },
+  "assets": [
+    {
+      "id": "screen-1",
+      "path": "samples/app/media/screen-1-53e2edf8c944.png",
+      "sourcePath": "fixtures/app-demo/assets/screen-1.png",
+      "sha256": "50ce59e09bbe696904031a69d7b99f329e310c2f1161a2e92273e5dbcba9a20e",
+      "width": 760,
+      "height": 1260,
+      "hasAlpha": true,
+      "isCutout": false,
+      "dominantColor": "#fcfdfd",
+      "role": "screenshot",
+      "description": "Màn hình danh sách việc cần làm"
+    },
+    {
+      "id": "screen-2",
+      "path": "samples/app/media/screen-2-2cd5c7e18778.png",
+      "sourcePath": "fixtures/app-demo/assets/screen-2.png",
+      "sha256": "230fa06063c83f9116fcfec081ad18ce6fa37d645a6e96b148e8501ef19224e0",
+      "width": 760,
+      "height": 1260,
+      "hasAlpha": true,
+      "isCutout": false,
+      "dominantColor": "#fcfdfd",
+      "role": "screenshot",
+      "description": "Màn hình thống kê tuần"
+    },
+    {
+      "id": "screen-3",
+      "path": "samples/app/media/screen-3-5cbf7ff9e305.png",
+      "sourcePath": "fixtures/app-demo/assets/screen-3.png",
+      "sha256": "4a6bd4808f063c9877473a7a510058af0222b06197f1ff71bb38e8bb2c9c6dd3",
+      "width": 760,
+      "height": 1260,
+      "hasAlpha": true,
+      "isCutout": false,
+      "dominantColor": "#fcfdfd",
+      "role": "screenshot",
+      "description": "Màn hình cài đặt nhắc nhở"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-01",
+      "purpose": "hook",
+      "layout": "text_hook",
+      "startFrame": 0,
+      "durationFrames": 104,
+      "background": {
+        "kind": "gradient",
+        "colors": [
+          "#f6f6f3",
+          "#ecece7"
+        ],
+        "angleDeg": 160
+      },
+      "elements": [
+        {
+          "id": "scene-01-img-3",
+          "type": "image",
+          "assetId": "screen-1",
+          "box": {
+            "x": 255,
+            "y": 601,
+            "w": 224,
+            "h": 371
+          },
+          "fit": "contain",
+          "radius": 14,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 3,
+            "durationFrames": 14
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-01-headline-1",
+          "type": "text",
+          "role": "headline",
+          "content": "Gặp Ghi Chú Xanh",
+          "box": {
+            "x": 65,
+            "y": 457,
+            "w": 603,
+            "h": 52
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 6,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "name"
+          ]
+        },
+        {
+          "id": "scene-01-subline-2",
+          "type": "text",
+          "role": "subline",
+          "content": "Ứng dụng ghi chú và việc cần làm",
+          "box": {
+            "x": 65,
+            "y": 538,
+            "w": 603,
+            "h": 34
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-Regular.ttf",
+            "weight": 400,
+            "sizePx": 26,
+            "lineHeight": 1.3,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#686864",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 9,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-02",
+      "purpose": "feature",
+      "layout": "screenshot_focus",
+      "startFrame": 93,
+      "durationFrames": 79,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-02-img-3",
+          "type": "image",
+          "assetId": "screen-1",
+          "box": {
+            "x": 159,
+            "y": 282,
+            "w": 416,
+            "h": 690
+          },
+          "fit": "contain",
+          "radius": 0,
+          "shadow": false,
+          "card": false,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-02-badge-1",
+          "type": "text",
+          "role": "badge",
+          "content": "Bước 1",
+          "box": {
+            "x": 65,
+            "y": 102,
+            "w": 603,
+            "h": 21
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 19,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0.06,
+            "uppercase": true
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        },
+        {
+          "id": "scene-02-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Đánh dấu việc đã xong chỉ một chạm",
+          "box": {
+            "x": 65,
+            "y": 152,
+            "w": 603,
+            "h": 116
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 15,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-03",
+      "purpose": "feature",
+      "layout": "screenshot_focus",
+      "startFrame": 161,
+      "durationFrames": 79,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-03-img-3",
+          "type": "image",
+          "assetId": "screen-2",
+          "box": {
+            "x": 155,
+            "y": 272,
+            "w": 423,
+            "h": 701
+          },
+          "fit": "contain",
+          "radius": 0,
+          "shadow": false,
+          "card": false,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-03-badge-1",
+          "type": "text",
+          "role": "badge",
+          "content": "Bước 2",
+          "box": {
+            "x": 65,
+            "y": 102,
+            "w": 603,
+            "h": 21
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 19,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0.06,
+            "uppercase": true
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        },
+        {
+          "id": "scene-03-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Xem thống kê công việc mỗi tuần",
+          "box": {
+            "x": 65,
+            "y": 152,
+            "w": 603,
+            "h": 105
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 15,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-04",
+      "purpose": "feature",
+      "layout": "screenshot_focus",
+      "startFrame": 229,
+      "durationFrames": 80,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-04-img-3",
+          "type": "image",
+          "assetId": "screen-3",
+          "box": {
+            "x": 159,
+            "y": 285,
+            "w": 415,
+            "h": 687
+          },
+          "fit": "contain",
+          "radius": 0,
+          "shadow": false,
+          "card": false,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-04-badge-1",
+          "type": "text",
+          "role": "badge",
+          "content": "Bước 3",
+          "box": {
+            "x": 65,
+            "y": 102,
+            "w": 603,
+            "h": 21
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 19,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0.06,
+            "uppercase": true
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        },
+        {
+          "id": "scene-04-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Bật tắt nhắc nhở theo từng danh sách",
+          "box": {
+            "x": 65,
+            "y": 152,
+            "w": 603,
+            "h": 118
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 15,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-05",
+      "purpose": "outro",
+      "layout": "bullet_list",
+      "startFrame": 298,
+      "durationFrames": 62,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-05-shape-3",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 463,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 15,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-05-shape-5",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 571,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 18,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-05-shape-7",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 637,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 21,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-05-headline-1",
+          "type": "text",
+          "role": "headline",
+          "content": "Ghi Chú Xanh",
+          "box": {
+            "x": 65,
+            "y": 376,
+            "w": 603,
+            "h": 41
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "name"
+          ]
+        },
+        {
+          "id": "scene-05-bullet-2",
+          "type": "text",
+          "role": "bullet",
+          "content": "Đánh dấu việc đã xong chỉ một chạm",
+          "box": {
+            "x": 89,
+            "y": 446,
+            "w": 579,
+            "h": 85
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 15,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "feature:0"
+          ]
+        },
+        {
+          "id": "scene-05-bullet-4",
+          "type": "text",
+          "role": "bullet",
+          "content": "Xem thống kê công việc mỗi tuần",
+          "box": {
+            "x": 89,
+            "y": 554,
+            "w": 579,
+            "h": 43
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 18,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "feature:1"
+          ]
+        },
+        {
+          "id": "scene-05-bullet-6",
+          "type": "text",
+          "role": "bullet",
+          "content": "Bật tắt nhắc nhở theo từng danh sách",
+          "box": {
+            "x": 89,
+            "y": 620,
+            "w": 579,
+            "h": 79
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 21,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "feature:2"
+          ]
+        }
+      ]
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "voice-scene-01",
+      "kind": "narration",
+      "path": "samples/app/media/scene-01-73c6e2f1916abe90.wav",
+      "startFrame": 7,
+      "durationFrames": 76,
+      "volume": 1,
+      "sceneId": "scene-01",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-02",
+      "kind": "narration",
+      "path": "samples/app/media/scene-02-641214ee629a7350.wav",
+      "startFrame": 102,
+      "durationFrames": 43,
+      "volume": 1,
+      "sceneId": "scene-02",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-03",
+      "kind": "narration",
+      "path": "samples/app/media/scene-03-2cd622c5da49b139.wav",
+      "startFrame": 170,
+      "durationFrames": 36,
+      "volume": 1,
+      "sceneId": "scene-03",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-04",
+      "kind": "narration",
+      "path": "samples/app/media/scene-04-9e173e50308faeb6.wav",
+      "startFrame": 238,
+      "durationFrames": 42,
+      "volume": 1,
+      "sceneId": "scene-04",
+      "duck": false
+    }
+  ],
+  "captionTracks": [
+    {
+      "id": "captions",
+      "granularity": "phrase",
+      "cues": [
+        {
+          "startFrame": 7,
+          "endFrame": 21,
+          "text": "Giới thiệu ứng",
+          "sceneId": "scene-01"
+        },
+        {
+          "startFrame": 21,
+          "endFrame": 45,
+          "text": "dụng Ghi Chú Xanh.",
+          "sceneId": "scene-01"
+        },
+        {
+          "startFrame": 45,
+          "endFrame": 61,
+          "text": "Ứng dụng ghi chú",
+          "sceneId": "scene-01"
+        },
+        {
+          "startFrame": 61,
+          "endFrame": 83,
+          "text": "và việc cần làm.",
+          "sceneId": "scene-01"
+        },
+        {
+          "startFrame": 102,
+          "endFrame": 119,
+          "text": "Đánh dấu việc đã",
+          "sceneId": "scene-02"
+        },
+        {
+          "startFrame": 119,
+          "endFrame": 145,
+          "text": "xong chỉ một chạm.",
+          "sceneId": "scene-02"
+        },
+        {
+          "startFrame": 170,
+          "endFrame": 206,
+          "text": "Xem thống kê công việc mỗi tuần.",
+          "sceneId": "scene-03"
+        },
+        {
+          "startFrame": 238,
+          "endFrame": 259,
+          "text": "Bật tắt nhắc nhở theo",
+          "sceneId": "scene-04"
+        },
+        {
+          "startFrame": 259,
+          "endFrame": 280,
+          "text": "từng danh sách.",
+          "sceneId": "scene-04"
+        }
+      ],
+      "style": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontFile": "BeVietnamPro-SemiBold.ttf",
+        "sizePx": 37,
+        "color": "#161616",
+        "outlineColor": "#000000",
+        "plateColor": "#ffffffE6",
+        "marginBottomPx": 193,
+        "marginXPx": 50,
+        "maxLines": 2
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-11-30T13:46:42.318Z",
+    "generator": "ai-video-core",
+    "facts": [
+      {
+        "id": "name",
+        "kind": "name",
+        "label": "name",
+        "value": "Ghi Chú Xanh"
+      },
+      {
+        "id": "feature:0",
+        "kind": "feature",
+        "label": "feature 1",
+        "value": "Đánh dấu việc đã xong chỉ một chạm"
+      },
+      {
+        "id": "feature:1",
+        "kind": "feature",
+        "label": "feature 2",
+        "value": "Xem thống kê công việc mỗi tuần"
+      },
+      {
+        "id": "feature:2",
+        "kind": "feature",
+        "label": "feature 3",
+        "value": "Bật tắt nhắc nhở theo từng danh sách"
+      },
+      {
+        "id": "description",
+        "kind": "description",
+        "label": "description",
+        "value": "Ứng dụng ghi chú và việc cần làm"
+      }
+    ],
+    "warnings": []
+  }
+}

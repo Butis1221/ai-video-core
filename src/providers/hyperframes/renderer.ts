@@ -10,7 +10,7 @@ import { mixProjectAudio } from '../ffmpeg/audio.js';
 import { findChrome } from './chrome.js';
 
 const require = createRequire(import.meta.url);
-export const HYPERFRAMES_RENDERER_VERSION = 'hyperframes-adapter-1';
+export const HYPERFRAMES_RENDERER_VERSION = 'hyperframes-adapter-2';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const n = (v: number) => Number(v.toFixed(3));
@@ -92,10 +92,11 @@ export class HyperFramesRenderer implements VideoRenderer {
     const easing = project.style.motion.easing;
     const unit = Math.min(W, H);
 
-    const enterAnim = (el: Element, startSec: number): string | undefined => {
+    // Animation times are local to the scene clip: HyperFrames seeks each clip from its own data-start.
+    const enterAnim = (el: Element): string | undefined => {
       const e = el.enter;
       if (e.preset === 'none') return undefined;
-      const d = n(startSec + e.delayFrames / fps);
+      const d = n(e.delayFrames / fps);
       const D = n(Math.max(1, e.durationFrames) / fps);
       const ease = e.preset === 'pop' ? EASE.back : EASE[easing];
       let from = 'opacity:0;';
@@ -111,7 +112,7 @@ export class HyperFramesRenderer implements VideoRenderer {
     const motionAnim = (el: Element, scene: Scene): string | undefined => {
       if (el.type !== 'image' || el.motion.preset === 'none' || el.motion.intensity <= 0) return undefined;
       const T = n(scene.durationFrames / fps);
-      const start = n(scene.startFrame / fps);
+      const start = 0;
       const I = el.motion.intensity;
       switch (el.motion.preset) {
         case 'slow_zoom_in':
@@ -131,9 +132,8 @@ export class HyperFramesRenderer implements VideoRenderer {
     };
 
     const elementHtml = (el: Element, scene: Scene) => {
-      const start = scene.startFrame / fps;
       const b = el.box;
-      const enter = enterAnim(el, start);
+      const enter = enterAnim(el);
       const motion = motionAnim(el, scene);
       const pos = `position:absolute; left:${n(b.x)}px; top:${n(b.y)}px; width:${n(b.w)}px; height:${n(b.h)}px;`;
       let inner = '';
@@ -189,7 +189,7 @@ export class HyperFramesRenderer implements VideoRenderer {
           wipe_left: 'from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); }',
           zoom: 'from { opacity:0; transform: scale(1.15); } to { opacity:1; transform: none; }',
         };
-        tAnim = `animation: ${kf(map[prev.transitionOut.type] ?? map.fade!)} ${T}s ${EASE.smooth} ${start}s both;`;
+        tAnim = `animation: ${kf(map[prev.transitionOut.type] ?? map.fade!)} ${T}s ${EASE.smooth} 0s both;`;
       }
       let bgImg = '';
       if (s.background.kind === 'blurred_image' && s.background.assetId) {

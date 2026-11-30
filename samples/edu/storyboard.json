@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "purpose": "hook",
+      "targetSeconds": 2.26,
+      "layout": "text_hook",
+      "background": "blurred_image",
+      "assetIds": [
+        "cycle"
+      ],
+      "headline": "Vòng tuần hoàn của nước",
+      "badge": "Hiểu nhanh trong 15 giây",
+      "voiceover": "",
+      "factRefs": [
+        "name"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-02",
+      "purpose": "explain",
+      "targetSeconds": 3.08,
+      "layout": "product_hero",
+      "background": "solid",
+      "assetIds": [
+        "evap"
+      ],
+      "headline": "Mặt trời làm nước biển bốc hơi",
+      "badge": "Bước 1",
+      "voiceover": "Mặt trời làm nước biển bốc hơi.",
+      "factRefs": [
+        "point:0"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-03",
+      "purpose": "explain",
+      "targetSeconds": 3.08,
+      "layout": "product_hero",
+      "background": "solid",
+      "assetIds": [
+        "evap"
+      ],
+      "headline": "Hơi nước bay lên, ngưng tụ thành mây",
+      "badge": "Bước 2",
+      "voiceover": "Hơi nước bay lên, ngưng tụ thành mây.",
+      "factRefs": [
+        "point:1"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-04",
+      "purpose": "explain",
+      "targetSeconds": 3.08,
+      "layout": "product_hero",
+      "background": "solid",
+      "assetIds": [
+        "cycle"
+      ],
+      "headline": "Mây nặng hạt tạo thành mưa",
+      "badge": "Bước 3",
+      "voiceover": "Mây nặng hạt tạo thành mưa.",
+      "factRefs": [
+        "point:2"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-05",
+      "purpose": "explain",
+      "targetSeconds": 3.08,
+      "layout": "product_hero",
+      "background": "solid",
+      "assetIds": [
+        "evap"
+      ],
+      "headline": "Nước mưa chảy về sông và biển",
+      "badge": "Bước 4",
+      "voiceover": "Nước mưa chảy về sông và biển.",
+      "factRefs": [
+        "point:3"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-06",
+      "purpose": "summary",
+      "targetSeconds": 2.67,
+      "layout": "bullet_list",
+      "background": "solid",
+      "assetIds": [],
+      "headline": "Tóm lại",
+      "bullets": [
+        "Mặt trời làm nước biển bốc hơi",
+        "Hơi nước bay lên, ngưng tụ thành…",
+        "Mây nặng hạt tạo thành mưa",
+        "Nước mưa chảy về sông và biển"
+      ],
+      "voiceover": "",
+      "factRefs": [
+        "point:0",
+        "point:1",
+        "point:2",
+        "point:3"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "cut",
+        "seconds": 0
+      }
+    }
+  ]
+}

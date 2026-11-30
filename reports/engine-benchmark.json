@@ -1,0 +1,285 @@
+{
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 2,
+    "ramGb": 7.8,
+    "node": "v22.23.5",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+  },
+  "sizes": {
+    "ffmpegBinaryMb": 0.0234375,
+    "hyperframesPackageMb": 27.48828125,
+    "nodeModulesMb": 282.37890625
+  },
+  "hyperframes": {
+    "ok": true
+  },
+  "results": [
+    {
+      "renderer": "ffmpeg",
+      "test": "A",
+      "run": 1,
+      "ms": 995,
+      "peakRssMb": 109,
+      "nodeRssMb": 148,
+      "tempMb": 0.22545337677001953,
+      "outMb": 0.04125690460205078,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "A",
+      "run": 2,
+      "ms": 968,
+      "peakRssMb": 109,
+      "nodeRssMb": 151,
+      "tempMb": 0.22545337677001953,
+      "outMb": 0.04125690460205078,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "A",
+      "run": 3,
+      "ms": 1011,
+      "peakRssMb": 109,
+      "nodeRssMb": 152,
+      "tempMb": 0.22545337677001953,
+      "outMb": 0.04125690460205078,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "A",
+      "run": 1,
+      "ms": 9196,
+      "peakRssMb": 1429,
+      "nodeRssMb": 155,
+      "tempMb": 0.4868192672729492,
+      "outMb": 0.10680484771728516,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "A",
+      "run": 2,
+      "ms": 9511,
+      "peakRssMb": 1436,
+      "nodeRssMb": 152,
+      "tempMb": 0.4868192672729492,
+      "outMb": 0.10680484771728516,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "A",
+      "run": 3,
+      "ms": 9584,
+      "peakRssMb": 1431,
+      "nodeRssMb": 142,
+      "tempMb": 0.4868192672729492,
+      "outMb": 0.10680484771728516,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "B",
+      "run": 1,
+      "ms": 6614,
+      "peakRssMb": 192,
+      "nodeRssMb": 311,
+      "tempMb": 3.771364212036133,
+      "outMb": 0.3370351791381836,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "B",
+      "run": 2,
+      "ms": 7103,
+      "peakRssMb": 196,
+      "nodeRssMb": 316,
+      "tempMb": 3.771364212036133,
+      "outMb": 0.3370351791381836,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "B",
+      "run": 3,
+      "ms": 6891,
+      "peakRssMb": 197,
+      "nodeRssMb": 316,
+      "tempMb": 3.771364212036133,
+      "outMb": 0.3370351791381836,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "B",
+      "run": 1,
+      "ms": 23871,
+      "peakRssMb": 1489,
+      "nodeRssMb": 318,
+      "tempMb": 3.7577104568481445,
+      "outMb": 0.7852230072021484,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "B",
+      "run": 2,
+      "ms": 23918,
+      "peakRssMb": 1502,
+      "nodeRssMb": 324,
+      "tempMb": 3.7577104568481445,
+      "outMb": 0.7852230072021484,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "B",
+      "run": 3,
+      "ms": 24071,
+      "peakRssMb": 1494,
+      "nodeRssMb": 325,
+      "tempMb": 3.7577104568481445,
+      "outMb": 0.7852230072021484,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "C",
+      "run": 1,
+      "ms": 15754,
+      "peakRssMb": 401,
+      "nodeRssMb": 470,
+      "tempMb": 7.310455322265625,
+      "outMb": 1.2849702835083008,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "C",
+      "run": 2,
+      "ms": 16964,
+      "peakRssMb": 398,
+      "nodeRssMb": 449,
+      "tempMb": 7.310455322265625,
+      "outMb": 1.2849702835083008,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "ffmpeg",
+      "test": "C",
+      "run": 3,
+      "ms": 16997,
+      "peakRssMb": 399,
+      "nodeRssMb": 450,
+      "tempMb": 7.310455322265625,
+      "outMb": 1.2849702835083008,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "C",
+      "run": 1,
+      "ms": 35248,
+      "peakRssMb": 1721,
+      "nodeRssMb": 450,
+      "tempMb": 5.683535575866699,
+      "outMb": 2.165760040283203,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "C",
+      "run": 2,
+      "ms": 34692,
+      "peakRssMb": 1726,
+      "nodeRssMb": 450,
+      "tempMb": 5.683176040649414,
+      "outMb": 2.165400505065918,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    },
+    {
+      "renderer": "hyperframes",
+      "test": "C",
+      "run": 3,
+      "ms": 34871,
+      "peakRssMb": 1728,
+      "nodeRssMb": 452,
+      "tempMb": 5.684842109680176,
+      "outMb": 2.1670665740966797,
+      "swapDeltaMb": 0,
+      "pressure": "normal",
+      "ok": true
+    }
+  ],
+  "equivalence": {
+    "A": {
+      "meanAbsDiffPerScene": [
+        2
+      ],
+      "max": 2,
+      "verdict": "equivalent (small differences: easing, transitions, text rasteriser)"
+    },
+    "B": {
+      "meanAbsDiffPerScene": [
+        2.5,
+        1.3,
+        1.2
+      ],
+      "max": 2.5,
+      "verdict": "equivalent (small differences: easing, transitions, text rasteriser)"
+    },
+    "C": {
+      "meanAbsDiffPerScene": [
+        17,
+        11.5,
+        15.3,
+        11.5,
+        16.7,
+        14.2
+      ],
+      "max": 17,
+      "verdict": "equivalent (small differences: easing, transitions, text rasteriser)"
+    }
+  }
+}

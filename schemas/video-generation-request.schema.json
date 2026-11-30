@@ -1,0 +1,272 @@
+{
+  "$ref": "#/definitions/video-generation-request",
+  "definitions": {
+    "video-generation-request": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0",
+          "default": "1.0"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 2000
+        },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "product_marketing",
+            "app_intro",
+            "educational",
+            "storytelling",
+            "social",
+            "generic"
+          ],
+          "default": "generic"
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "vi-VN",
+            "en-US"
+          ],
+          "default": "vi-VN"
+        },
+        "durationSeconds": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 120,
+          "default": 15
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": [
+            "9:16",
+            "1:1",
+            "16:9"
+          ],
+          "default": "9:16"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+              },
+              "type": {
+                "type": "string",
+                "const": "image"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "hero",
+                  "front",
+                  "side",
+                  "back",
+                  "detail",
+                  "lifestyle",
+                  "packaging",
+                  "screenshot",
+                  "diagram",
+                  "illustration",
+                  "other"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "path"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "information": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "brand": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "price": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "originalPrice": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              },
+              "maxItems": 12
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 600
+            },
+            "callToAction": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "audience": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "maxItems": 10
+            }
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "maxItems": 12
+              }
+            ]
+          },
+          "default": {}
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "voice": {
+              "type": "string",
+              "enum": [
+                "female",
+                "male",
+                "none",
+                "auto"
+              ],
+              "default": "auto"
+            },
+            "voiceId": {
+              "type": "string"
+            },
+            "voiceSpeed": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.25
+            },
+            "captions": {
+              "type": "boolean",
+              "default": true
+            },
+            "music": {
+              "type": "boolean",
+              "default": false
+            },
+            "musicPath": {
+              "type": "string"
+            },
+            "quality": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "draft",
+                "final"
+              ],
+              "default": "auto"
+            },
+            "style": {
+              "type": "string",
+              "enum": [
+                "premium",
+                "energetic",
+                "minimal"
+              ]
+            },
+            "pace": {
+              "type": "string",
+              "enum": [
+                "slow",
+                "medium",
+                "fast"
+              ]
+            },
+            "renderer": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "ffmpeg",
+                "hyperframes"
+              ],
+              "default": "auto"
+            },
+            "planner": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "template",
+                "llm"
+              ],
+              "default": "auto"
+            },
+            "narrationPath": {
+              "type": "string"
+            },
+            "platform": {
+              "type": "string",
+              "enum": [
+                "tiktok",
+                "reels",
+                "shorts",
+                "generic"
+              ],
+              "default": "generic"
+            }
+          },
+          "additionalProperties": false,
+          "default": {}
+        }
+      },
+      "required": [
+        "prompt",
+        "assets"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

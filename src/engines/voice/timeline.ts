@@ -45,7 +45,8 @@ export function alignTimeline(storyboard: Storyboard, narration: NarrationClip[]
     const n = byScene.get(s.id);
     const voice = n ? Math.ceil(n.durationSeconds * fps) : 0;
     const need = n ? leadIn[i]! + voice + F(tail) + transOut[i]! : 0;
-    return Math.max(F(1.2), need, transOut[i]! * 2 + 2, transIn[i]! * 2 + 2);
+    // At least ~1.6 s on screen so a scene can be read, even without narration.
+    return Math.max(F(1.6), need, transOut[i]! * 2 + 2, transIn[i]! * 2 + 2);
   });
   let dur = scenes.map((s, i) => Math.max(minFrames[i]!, F(s.targetSeconds)));
 

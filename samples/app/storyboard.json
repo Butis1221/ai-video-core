@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "purpose": "hook",
+      "targetSeconds": 2.72,
+      "layout": "text_hook",
+      "background": "gradient",
+      "assetIds": [
+        "screen-1"
+      ],
+      "headline": "Gặp Ghi Chú Xanh",
+      "subline": "Ứng dụng ghi chú và việc cần làm",
+      "voiceover": "Giới thiệu ứng dụng Ghi Chú Xanh. Ứng dụng ghi chú và việc cần làm.",
+      "factRefs": [
+        "name",
+        "description"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-02",
+      "purpose": "feature",
+      "targetSeconds": 3.71,
+      "layout": "screenshot_focus",
+      "background": "solid",
+      "assetIds": [
+        "screen-1"
+      ],
+      "headline": "Đánh dấu việc đã xong chỉ một chạm",
+      "badge": "Bước 1",
+      "voiceover": "Đánh dấu việc đã xong chỉ một chạm.",
+      "factRefs": [
+        "feature:0"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-03",
+      "purpose": "feature",
+      "targetSeconds": 3.71,
+      "layout": "screenshot_focus",
+      "background": "solid",
+      "assetIds": [
+        "screen-2"
+      ],
+      "headline": "Xem thống kê công việc mỗi tuần",
+      "badge": "Bước 2",
+      "voiceover": "Xem thống kê công việc mỗi tuần.",
+      "factRefs": [
+        "feature:1"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-04",
+      "purpose": "feature",
+      "targetSeconds": 3.71,
+      "layout": "screenshot_focus",
+      "background": "solid",
+      "assetIds": [
+        "screen-3"
+      ],
+      "headline": "Bật tắt nhắc nhở theo từng danh sách",
+      "badge": "Bước 3",
+      "voiceover": "Bật tắt nhắc nhở theo từng danh sách.",
+      "factRefs": [
+        "feature:2"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-05",
+      "purpose": "outro",
+      "targetSeconds": 2.96,
+      "layout": "bullet_list",
+      "background": "solid",
+      "assetIds": [],
+      "headline": "Ghi Chú Xanh",
+      "bullets": [
+        "Đánh dấu việc đã xong chỉ một chạm",
+        "Xem thống kê công việc mỗi tuần",
+        "Bật tắt nhắc nhở theo từng danh sách"
+      ],
+      "voiceover": "",
+      "factRefs": [
+        "name",
+        "feature:0",
+        "feature:1",
+        "feature:2"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "cut",
+        "seconds": 0
+      }
+    }
+  ]
+}

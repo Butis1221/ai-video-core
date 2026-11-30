@@ -74,7 +74,8 @@ export function pickAsset(assets: AssetAnalysis[], purpose: ScenePurpose, used: 
     if (opts.preferCutout && a.isCutout) score += 15;
     if (opts.preferLandscape && a.orientation === 'landscape') score += 6;
     if (a.lowResolution) score -= 5;
-    if (opts.text) score += semanticScore(opts.text, a, usable) * 25;
+    // Description matching matters for content scenes; hero / price / CTA scenes want the hero shot.
+    if (opts.text && !['hook', 'intro', 'price', 'cta', 'outro'].includes(purpose)) score += semanticScore(opts.text, a, usable) * 25;
     if (!best || score > best.score) best = { id: a.id, score };
   }
   if (best) used.set(best.id, (used.get(best.id) ?? 0) + 1);

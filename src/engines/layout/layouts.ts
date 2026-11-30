@@ -3,7 +3,7 @@ import type { EnterMotion, StoryboardScene } from '../../core/domain/storyboard.
 import { fitText, type TextStyle } from './text.js';
 
 /** Bump when layout rules change: part of the BUILDING_COMPOSITION cache key. */
-export const LAYOUT_VERSION = 'layout-4';
+export const LAYOUT_VERSION = 'layout-5';
 
 export interface LayoutContext {
   canvas: { width: number; height: number; fps: number };

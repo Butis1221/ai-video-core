@@ -1,0 +1,252 @@
+{
+  "jobId": "video-minimal",
+  "status": "COMPLETED",
+  "profile": "LOW",
+  "degraded": [],
+  "warnings": [
+    "Voice vi-vais1000 licence: Dataset CC BY 4.0 (VAIS-1000); fine-tuned from Piper en_US lessac (commercial use: unclear)."
+  ],
+  "stages": {
+    "RECEIVED": {
+      "status": "done",
+      "ms": 0,
+      "attempts": 1
+    },
+    "VALIDATING_INPUT": {
+      "status": "done",
+      "ms": 9,
+      "attempts": 1,
+      "peakRssMb": 94
+    },
+    "CHECKING_RESOURCES": {
+      "status": "done",
+      "ms": 2,
+      "attempts": 1,
+      "peakRssMb": 94
+    },
+    "PROCESSING_ASSETS": {
+      "status": "reused",
+      "ms": 459,
+      "attempts": 1,
+      "peakRssMb": 168
+    },
+    "GENERATING_CREATIVE_PLAN": {
+      "status": "done",
+      "ms": 6,
+      "attempts": 1,
+      "peakRssMb": 95
+    },
+    "GENERATING_STORYBOARD": {
+      "status": "done",
+      "ms": 1,
+      "attempts": 1,
+      "peakRssMb": 95
+    },
+    "GENERATING_VOICE": {
+      "status": "reused",
+      "ms": 213,
+      "attempts": 1,
+      "peakRssMb": 99
+    },
+    "ALIGNING_TIMELINE": {
+      "status": "reused",
+      "ms": 1,
+      "attempts": 1,
+      "peakRssMb": 99
+    },
+    "GENERATING_CAPTIONS": {
+      "status": "reused",
+      "ms": 2,
+      "attempts": 1,
+      "peakRssMb": 99
+    },
+    "BUILDING_COMPOSITION": {
+      "status": "reused",
+      "ms": 60,
+      "attempts": 1,
+      "peakRssMb": 111
+    },
+    "RENDERING": {
+      "status": "reused",
+      "ms": 6297,
+      "attempts": 1,
+      "peakRssMb": 356
+    },
+    "VALIDATING_OUTPUT": {
+      "status": "done",
+      "ms": 3918,
+      "attempts": 1,
+      "peakRssMb": 182
+    }
+  },
+  "totalMs": 3936,
+  "resources": {
+    "swapDeltaMb": 0,
+    "memoryPressureEnd": {
+      "source": "linux-psi-some-avg10",
+      "value": 0,
+      "level": "normal"
+    },
+    "jobDiskMb": 9,
+    "outputMb": 0.51
+  },
+  "render": {
+    "outputPath": "workspace/video-minimal/output/final.mp4",
+    "durationSeconds": 15.041666666666666,
+    "renderMs": 6296,
+    "encoder": "libx264",
+    "peakRssMb": 356,
+    "scenesRendered": 2,
+    "scenesReused": 3,
+    "fallbacks": []
+  },
+  "quality": {
+    "ok": true,
+    "technical": [
+      {
+        "name": "file exists",
+        "ok": true,
+        "detail": "workspace/video-minimal/output/final.mp4",
+        "severity": "gate"
+      },
+      {
+        "name": "container mp4",
+        "ok": true,
+        "detail": "mov,mp4,m4a,3gp,3g2,mj2",
+        "severity": "gate"
+      },
+      {
+        "name": "codec h264",
+        "ok": true,
+        "detail": "h264",
+        "severity": "gate"
+      },
+      {
+        "name": "pixel format yuv420p",
+        "ok": true,
+        "detail": "yuv420p",
+        "severity": "gate"
+      },
+      {
+        "name": "resolution",
+        "ok": true,
+        "detail": "720x1280 (expected 720x1280)",
+        "severity": "gate"
+      },
+      {
+        "name": "fps",
+        "ok": true,
+        "detail": "24.000 (expected 24)",
+        "severity": "gate"
+      },
+      {
+        "name": "duration",
+        "ok": true,
+        "detail": "15.042 s (expected 15.042 s)",
+        "severity": "gate"
+      },
+      {
+        "name": "audio stream",
+        "ok": true,
+        "detail": "aac 48000 Hz 2ch",
+        "severity": "gate"
+      },
+      {
+        "name": "decodes without errors",
+        "ok": true,
+        "detail": "clean",
+        "severity": "gate"
+      },
+      {
+        "name": "no unintended black frames",
+        "ok": true,
+        "detail": "0 black segment(s), all inside transitions",
+        "severity": "gate"
+      },
+      {
+        "name": "no long frozen video (>2.5 s)",
+        "ok": true,
+        "detail": "none",
+        "severity": "warn"
+      },
+      {
+        "name": "no audio clipping",
+        "ok": true,
+        "detail": "peak -2.7 dB, mean -19.4 dB",
+        "severity": "gate"
+      },
+      {
+        "name": "no silence inside narration",
+        "ok": true,
+        "detail": "1 pause(s) between clips",
+        "severity": "gate"
+      },
+      {
+        "name": "narration not cut at the end",
+        "ok": true,
+        "detail": "last narration ends 14.63 s / video 15.04 s",
+        "severity": "gate"
+      },
+      {
+        "name": "project timeline valid (assets, durations, overlaps, captions)",
+        "ok": true,
+        "detail": "0 warning(s)",
+        "severity": "gate"
+      },
+      {
+        "name": "captions within video",
+        "ok": true,
+        "detail": "9 cues, phrase-level timing",
+        "severity": "gate"
+      }
+    ],
+    "factual": [
+      {
+        "name": "no numbers outside the facts (prices, specs)",
+        "ok": true,
+        "detail": "22 texts checked"
+      },
+      {
+        "name": "no invented discounts / reviews / experience claims",
+        "ok": true,
+        "detail": "22 texts checked"
+      },
+      {
+        "name": "price shown exactly as provided",
+        "ok": true,
+        "detail": "shown: 399.000 VND / fact: 399.000 VND"
+      },
+      {
+        "name": "product name spelled exactly",
+        "ok": true,
+        "detail": "Wireless Headphone A01"
+      }
+    ],
+    "contactSheet": "workspace/video-minimal/output/contact-sheet.jpg",
+    "needsHumanReview": [
+      "Visual design quality and brand fit (agent can only inspect extracted frames)",
+      "Voice naturalness and pronunciation (no automated listening test in this validator)",
+      "Caption/voice synchronisation feel (timing is phrase-level, estimated from clip length)"
+    ]
+  },
+  "scorecard": {
+    "note": "Automated part only. Prompt adherence, visual design, animation, voice and subtitle quality need agent frame review and human review; they are not self-scored here.",
+    "automated": {
+      "technicalOutputQuality": "10/10",
+      "contentAccuracyGate": "pass"
+    },
+    "mandatoryGates": {
+      "decodes": true,
+      "noWrongProductInfo": true,
+      "narrationNotCut": true,
+      "degraded": false
+    },
+    "humanReview": {
+      "promptAdherence": null,
+      "visualDesign": null,
+      "animationPacing": null,
+      "voiceQuality": null,
+      "subtitles": null
+    }
+  }
+}

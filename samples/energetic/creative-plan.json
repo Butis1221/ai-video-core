@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0",
+  "objective": "Giới thiệu sản phẩm và dẫn người xem tới hành động mua",
+  "audience": "người trẻ",
+  "contentStrategy": "product_marketing / hook → intro → feature → detail → price → cta",
+  "style": "energetic",
+  "colorMood": "vivid",
+  "pacing": "fast",
+  "textDensity": "medium",
+  "narrationStyle": "upbeat, short sentences",
+  "hook": "Wireless Headphone A01 có gì hot?",
+  "keyMessages": [
+    "Wireless Headphone A01 có gì hot?",
+    "Wireless Headphone A01",
+    "3 điểm cực đỉnh",
+    "Đệm tai mềm",
+    "Wireless Headphone A01",
+    "Wireless Headphone A01"
+  ],
+  "callToAction": "Xem ở giỏ hàng",
+  "music": false,
+  "factualReferences": [
+    "name",
+    "feature:0",
+    "feature:1",
+    "feature:2",
+    "price"
+  ],
+  "intent": {
+    "style": "energetic",
+    "styleScores": {
+      "premium": 0,
+      "energetic": 5,
+      "minimal": 0
+    },
+    "pacing": "fast",
+    "colorMood": "vivid",
+    "audience": "người trẻ",
+    "matched": [
+      "energetic: energetic wording",
+      "energetic: fast pace",
+      "energetic: big text",
+      "energetic: bright colours"
+    ]
+  },
+  "warnings": [],
+  "provider": {
+    "name": "template",
+    "degraded": false
+  }
+}

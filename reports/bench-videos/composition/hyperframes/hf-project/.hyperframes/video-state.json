@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "historyId": "2f7b2789-668d-477b-a884-b94611127c90",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "assets/BeVietnamPro-Black.ttf": {
+      "hash": "dd0ec461782da7f4a58698b431a67c455ced7c09deb9c40d7b47e61975d3ffdb",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/dd/dd0ec461782da7f4a58698b431a67c455ced7c09deb9c40d7b47e61975d3ffdb"
+    },
+    "assets/BeVietnamPro-ExtraBold.ttf": {
+      "hash": "44dbfa01553d227bec76ba6446c5618870a76a4a3297f41630dde859d0650d02",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/44/44dbfa01553d227bec76ba6446c5618870a76a4a3297f41630dde859d0650d02"
+    },
+    "assets/BeVietnamPro-SemiBold.ttf": {
+      "hash": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/bd/bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71"
+    },
+    "assets/cutout-eca28936eb.png": {
+      "hash": "50b5109398d45aed5e69e59257058a2b099391e19c3a1f01b597666ff7e856c8",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/50/50b5109398d45aed5e69e59257058a2b099391e19c3a1f01b597666ff7e856c8"
+    },
+    "assets/detail-1f96199068.jpg": {
+      "hash": "c74f43c871b0aabab7c007cc001928ee63047d7e1b11504d62aa8e61b8a0941c",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/c7/c74f43c871b0aabab7c007cc001928ee63047d7e1b11504d62aa8e61b8a0941c"
+    },
+    "assets/folded-626ded7ae7.jpg": {
+      "hash": "59ec81f522541120768b8f9a9d334b24f4cc5ff3870737f8a5f52d28e02e0e4f",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/59/59ec81f522541120768b8f9a9d334b24f4cc5ff3870737f8a5f52d28e02e0e4f"
+    },
+    "assets/front-f53f4c0386.jpg": {
+      "hash": "a519ce2b51144bd4102cdb2f82dacb8ce35e315fa8cf0e27a3015cb9ffa6829e",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/a5/a519ce2b51144bd4102cdb2f82dacb8ce35e315fa8cf0e27a3015cb9ffa6829e"
+    },
+    "assets/lifestyle-6b276148e1.jpg": {
+      "hash": "bfb1df138f2ddaa531dbfbeb91fcfd1c46922306608922291c9f48f8d21e9b29",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/bf/bfb1df138f2ddaa531dbfbeb91fcfd1c46922306608922291c9f48f8d21e9b29"
+    },
+    "hyperframes.json": {
+      "hash": "870290895f7040041e6b0fc7cb0237ea874610f56f7fdacd60457b9e9b49cbc2",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/87/870290895f7040041e6b0fc7cb0237ea874610f56f7fdacd60457b9e9b49cbc2"
+    },
+    "index.html": {
+      "hash": "3941739dc895b467da40358f6125b21b6d8c899d6b3312a0bbbe408ce87f8ac7",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/39/3941739dc895b467da40358f6125b21b6d8c899d6b3312a0bbbe408ce87f8ac7"
+    },
+    "meta.json": {
+      "hash": "ae829d3f0dab7ab818666aac9efa86769a664b7193ce2fffd13fc0261592e7d7",
+      "content": "/root/.cache/hyperframes/history/2f7b2789-668d-477b-a884-b94611127c90/blobs/ae/ae829d3f0dab7ab818666aac9efa86769a664b7193ce2fffd13fc0261592e7d7"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "06c084e7-14f7-4b4f-b9c1-a11bb43b182f",
+      "completedAt": 1796037012163,
+      "output": "/home/claude/ai-video-core/reports/bench-videos/composition/hyperframes/hf-silent.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

@@ -10,7 +10,7 @@ import { layerAnimation, XFADE, type Easing } from './motion.js';
 import { mixProjectAudio } from './audio.js';
 import { toAss } from '../../engines/captions/captions.js';
 
-export const FFMPEG_RENDERER_VERSION = 'ffmpeg-renderer-3';
+export const FFMPEG_RENDERER_VERSION = 'ffmpeg-renderer-4';
 
 /** Escape a path for use as a filter option value inside single quotes. */
 export function filterPath(p: string) {
@@ -181,7 +181,7 @@ export class FfmpegRenderer implements VideoRenderer {
     const capTrack = project.captionTracks[0];
     if (capTrack && capTrack.cues.length) {
       const assFile = path.join(opts.workDir, 'captions.ass');
-      await writeFile(assFile, toAss(project, capTrack));
+      await writeFile(assFile, toAss(project, capTrack, opts.fontsDir));
       parts.push(`[${cur}]ass=filename=${filterPath(assFile)}:fontsdir=${filterPath(opts.fontsDir)}[cap]`);
       cur = 'cap';
     }

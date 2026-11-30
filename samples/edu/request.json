@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0",
+  "prompt": "Giải thích ngắn gọn vòng tuần hoàn của nước cho học sinh, dễ hiểu, tối giản.",
+  "contentType": "educational",
+  "language": "vi-VN",
+  "durationSeconds": 15,
+  "aspectRatio": "9:16",
+  "assets": [
+    {
+      "id": "cycle",
+      "type": "image",
+      "path": "./assets/water-cycle.png",
+      "description": "Sơ đồ vòng tuần hoàn của nước",
+      "role": "diagram"
+    },
+    {
+      "id": "evap",
+      "type": "image",
+      "path": "./assets/evaporation.png",
+      "description": "Minh họa nước bốc hơi từ biển",
+      "role": "illustration"
+    }
+  ],
+  "information": {
+    "name": "Vòng tuần hoàn của nước",
+    "points": [
+      "Mặt trời làm nước biển bốc hơi",
+      "Hơi nước bay lên, ngưng tụ thành mây",
+      "Mây nặng hạt tạo thành mưa",
+      "Nước mưa chảy về sông và biển"
+    ]
+  },
+  "preferences": {
+    "voice": "female",
+    "captions": true,
+    "music": false
+  }
+}

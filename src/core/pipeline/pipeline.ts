@@ -471,10 +471,11 @@ export class Pipeline {
     const captionsOn = request.preferences.captions && narration.length > 0;
     const captionTrack = await this.step(
       'GENERATING_CAPTIONS',
-      hashJson({ timeline, style, canvas, safeArea, captionsOn }),
+      hashJson({ v: 'captions-2', timeline, style, canvas, safeArea, captionsOn, facts }),
       capFile,
       async () => {
-        const track = captionsOn ? buildCaptionTrack(timeline, style, canvas, safeArea) : undefined;
+        const keep = facts.filter((f) => f.kind === 'name' || f.kind === 'brand' || f.kind === 'price').map((f) => f.value);
+        const track = captionsOn ? buildCaptionTrack(timeline, style, canvas, safeArea, keep) : undefined;
         await writeJson(capFile, track ?? null);
         return track;
       },
@@ -498,7 +499,7 @@ export class Pipeline {
         await writeJson(projFile, proj);
         if (captionTrack) {
           await atomicWrite(this.p('captions', 'captions.srt'), toSrt(proj, captionTrack));
-          await atomicWrite(this.p('captions', 'captions.ass'), toAss(proj, captionTrack));
+          await atomicWrite(this.p('captions', 'captions.ass'), toAss(proj, captionTrack, o.fontsDir));
         }
         return proj;
       },

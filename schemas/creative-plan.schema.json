@@ -1,0 +1,193 @@
+{
+  "$ref": "#/definitions/creative-plan",
+  "definitions": {
+    "creative-plan": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0",
+          "default": "1.0"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "contentStrategy": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "premium",
+            "energetic",
+            "minimal"
+          ]
+        },
+        "colorMood": {
+          "type": "string",
+          "enum": [
+            "dark",
+            "light",
+            "vivid"
+          ]
+        },
+        "pacing": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "medium",
+            "fast"
+          ]
+        },
+        "textDensity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "narrationStyle": {
+          "type": "string"
+        },
+        "hook": {
+          "type": "string"
+        },
+        "keyMessages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "callToAction": {
+          "type": "string"
+        },
+        "music": {
+          "type": "boolean"
+        },
+        "factualReferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intent": {
+          "type": "object",
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "premium",
+                "energetic",
+                "minimal"
+              ]
+            },
+            "styleScores": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "pacing": {
+              "type": "string",
+              "enum": [
+                "slow",
+                "medium",
+                "fast"
+              ]
+            },
+            "colorMood": {
+              "type": "string",
+              "enum": [
+                "dark",
+                "light",
+                "vivid"
+              ]
+            },
+            "textDensity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "music": {
+              "type": "boolean"
+            },
+            "voiceGender": {
+              "type": "string",
+              "enum": [
+                "female",
+                "male"
+              ]
+            },
+            "audience": {
+              "type": "string"
+            },
+            "matched": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "styleScores",
+            "matched"
+          ],
+          "additionalProperties": false
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provider": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "degraded": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "degraded"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "objective",
+        "contentStrategy",
+        "style",
+        "colorMood",
+        "pacing",
+        "textDensity",
+        "narrationStyle",
+        "hook",
+        "keyMessages",
+        "music",
+        "factualReferences",
+        "intent",
+        "warnings",
+        "provider"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

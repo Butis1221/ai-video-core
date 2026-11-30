@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0",
+  "objective": "Giải thích kiến thức ngắn gọn, dễ hiểu",
+  "contentStrategy": "educational / hook → explain → explain → explain → explain → summary",
+  "style": "minimal",
+  "colorMood": "light",
+  "pacing": "medium",
+  "textDensity": "high",
+  "narrationStyle": "clear, informative",
+  "hook": "Vòng tuần hoàn của nước",
+  "keyMessages": [
+    "Vòng tuần hoàn của nước",
+    "Mặt trời làm nước biển bốc hơi",
+    "Hơi nước bay lên, ngưng tụ thành mây",
+    "Mây nặng hạt tạo thành mưa",
+    "Nước mưa chảy về sông và biển",
+    "Tóm lại"
+  ],
+  "music": false,
+  "factualReferences": [
+    "name",
+    "point:0",
+    "point:1",
+    "point:2",
+    "point:3"
+  ],
+  "intent": {
+    "style": "minimal",
+    "styleScores": {
+      "premium": 0,
+      "energetic": 0,
+      "minimal": 2
+    },
+    "matched": [
+      "minimal: minimal wording"
+    ]
+  },
+  "warnings": [],
+  "provider": {
+    "name": "template",
+    "degraded": false
+  }
+}

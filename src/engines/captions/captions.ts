@@ -1,11 +1,44 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import type { CaptionCue, CaptionTrack, StyleTokens, VideoProject } from '../../core/domain/project.js';
+
+/**
+ * libass sizes text so that usWinAscent + usWinDescent equals the ASS Fontsize, while CSS / Pango
+ * size the em square. Read the ratio from the font file so captions match the HTML renderer.
+ */
+export function assSizeScale(fontFile: string): number {
+  try {
+    const b = readFileSync(fontFile);
+    const numTables = b.readUInt16BE(4);
+    let os2 = -1;
+    let head = -1;
+    for (let i = 0; i < numTables; i++) {
+      const rec = 12 + i * 16;
+      const tag = b.toString('latin1', rec, rec + 4);
+      const off = b.readUInt32BE(rec + 8);
+      if (tag === 'OS/2') os2 = off;
+      if (tag === 'head') head = off;
+    }
+    if (os2 < 0 || head < 0) return 1.25;
+    const upm = b.readUInt16BE(head + 18);
+    const winAscent = b.readUInt16BE(os2 + 74);
+    const winDescent = b.readUInt16BE(os2 + 76);
+    const r = (winAscent + winDescent) / upm;
+    return r > 0.8 && r < 2.5 ? r : 1.25;
+  } catch {
+    return 1.25;
+  }
+}
 
 /**
  * Phrase-level captions. Timing is estimated inside each measured narration clip (length of the
  * audio from ffprobe, split by characters + pauses at punctuation). It is NOT word-aligned.
  */
-export function splitPhrases(text: string, maxChars: number): string[] {
-  const clean = text.replace(/\s+/g, ' ').trim();
+export function splitPhrases(text: string, maxChars: number, keepTogether: string[] = []): string[] {
+  let clean = text.replace(/\s+/g, ' ').trim();
+  // Never break inside a product name or other protected phrase.
+  const NB = '\u00a0';
+  for (const k of keepTogether.filter((x) => x.includes(' ') && x.length <= maxChars).sort((a, b) => b.length - a.length)) clean = clean.split(k).join(k.replace(/ /g, NB));
   if (!clean) return [];
   // First split at sentence / clause punctuation, keeping the punctuation.
   const parts = clean.split(/(?<=[.!?…;:,])\s+/).filter(Boolean);
@@ -35,7 +68,7 @@ export function splitPhrases(text: string, maxChars: number): string[] {
     if (prev && p.length < 8 && (prev + ' ' + p).length <= maxChars * 1.2) merged[merged.length - 1] = `${prev} ${p}`;
     else merged.push(p);
   }
-  return merged;
+  return merged.map((p) => p.replace(/\u00a0/g, ' '));
 }
 
 const pauseWeight = (s: string) => (/[.!?…]$/.test(s) ? 6 : /[,;:]$/.test(s) ? 3 : 0);
@@ -94,9 +127,11 @@ const assTime = (frames: number, fps: number) => {
   return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(c).padStart(2, '0')}`;
 };
 
-export function toAss(project: VideoProject, track: CaptionTrack): string {
+export function toAss(project: VideoProject, track: CaptionTrack, fontsDir?: string): string {
   const { width: W, height: H, fps } = project.canvas;
-  const st = track.style;
+  const st0 = track.style;
+  const scale = fontsDir ? assSizeScale(path.join(fontsDir, st0.fontFile)) : 1.25;
+  const st = { ...st0, sizePx: Math.round(st0.sizePx * scale) };
   const plate = !!st.plateColor;
   const outline = plate ? Math.round(st.sizePx * 0.28) : Math.max(1, Math.round(st.sizePx * 0.07));
   // Static TTFs: non-RIBBI weights are their own legacy family ("Be Vietnam Pro Medium").

@@ -56,7 +56,8 @@ export const PRESETS: Record<StylePresetName, PresetSpec> = {
     radius: { card: 0.045, pill: 0.5 },
     shadow: true,
     motion: { enterSeconds: 0.38, staggerSeconds: 0.09, imageMotionIntensity: 0.1, easing: 'snappy' },
-    transitions: { default: 'slide_left', seconds: 0.3, alternates: ['slide_left', 'zoom', 'slide_up', 'wipe_left'] },
+    // 'zoom' (xfade zoomin) showed an almost empty frame mid-transition on flat backgrounds: not used by default.
+    transitions: { default: 'slide_left', seconds: 0.3, alternates: ['slide_left', 'slide_up', 'wipe_left'] },
     decor: { shapes: true, pattern: 'dots' },
   },
   minimal: {

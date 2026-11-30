@@ -67,7 +67,7 @@ export async function composeProject(input: ComposeInput): Promise<VideoProject>
   if (input.music) audioTracks.push({ id: 'music', kind: 'music', path: input.music.path, startFrame: 0, durationFrames: timeline.totalFrames, volume: input.music.volume, duck: true });
 
   const captionTracks: CaptionTrack[] = [];
-  if (captionsOn) captionTracks.push(input.captionTrack ?? buildCaptionTrack(timeline, style, canvas, safeArea));
+  if (captionsOn) captionTracks.push(input.captionTrack ?? buildCaptionTrack(timeline, style, canvas, safeArea, input.facts.filter((f) => f.kind === 'name' || f.kind === 'brand' || f.kind === 'price').map((f) => f.value)));
 
   return {
     schemaVersion: PROJECT_SCHEMA_VERSION,
@@ -86,9 +86,9 @@ export async function composeProject(input: ComposeInput): Promise<VideoProject>
 }
 
 /** Phrase-level caption track from the aligned narration (written text, not the normalised one). */
-export function buildCaptionTrack(timeline: Timeline, style: VideoProject['style'], canvas: { width: number; height: number }, safeArea: VideoProject['safeArea']): CaptionTrack {
+export function buildCaptionTrack(timeline: Timeline, style: VideoProject['style'], canvas: { width: number; height: number }, safeArea: VideoProject['safeArea'], keepTogether: string[] = []): CaptionTrack {
   const cs = captionStyle(style, canvas, safeArea.bottom, safeArea.left, safeArea.right);
   const maxChars = Math.max(14, Math.floor((canvas.width - cs.marginXPx * 2) / (cs.sizePx * 0.52)));
-  const cues = timeline.scenes.flatMap((ts) => (ts.narration ? timePhrases(splitPhrases(ts.narration.text, maxChars), ts.narration.startFrame, ts.narration.durationFrames, ts.id) : []));
+  const cues = timeline.scenes.flatMap((ts) => (ts.narration ? timePhrases(splitPhrases(ts.narration.text, maxChars, keepTogether), ts.narration.startFrame, ts.narration.durationFrames, ts.id) : []));
   return { id: 'captions', granularity: 'phrase', cues, style: cs };
 }

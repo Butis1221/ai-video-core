@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "bench-B",
+  "canvas": {
+    "width": 540,
+    "height": 960,
+    "fps": 24
+  },
+  "durationFrames": 360,
+  "language": "vi-VN",
+  "safeArea": {
+    "top": 77,
+    "bottom": 134,
+    "left": 38,
+    "right": 38
+  },
+  "style": {
+    "preset": "minimal",
+    "colors": {
+      "background": "#f6f6f3",
+      "backgroundAlt": "#ecece7",
+      "surface": "#ffffff",
+      "text": "#161616",
+      "textMuted": "#686864",
+      "accent": "#161616",
+      "accentText": "#ffffff",
+      "price": "#161616"
+    },
+    "fonts": {
+      "display": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-SemiBold.ttf",
+        "weight": 600
+      },
+      "body": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-Regular.ttf",
+        "weight": 400
+      },
+      "strong": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-SemiBold.ttf",
+        "weight": 600
+      }
+    },
+    "type": {
+      "headline": 38,
+      "subline": 19,
+      "body": 20,
+      "badge": 14,
+      "price": 43,
+      "cta": 21,
+      "caption": 28,
+      "headlineLineHeight": 1.16,
+      "letterSpacingEm": -0.01,
+      "uppercaseHeadline": false
+    },
+    "spacing": {
+      "unit": 6,
+      "margin": 49,
+      "gap": 22
+    },
+    "radius": {
+      "card": 11,
+      "pill": 999
+    },
+    "shadow": false,
+    "motion": {
+      "enterSeconds": 0.6,
+      "staggerSeconds": 0.12,
+      "imageMotionIntensity": 0.035,
+      "easing": "smooth"
+    },
+    "transitions": {
+      "default": "fade",
+      "seconds": 0.45,
+      "alternates": [
+        "fade",
+        "slide_up"
+      ]
+    },
+    "decor": {
+      "shapes": false,
+      "pattern": "none"
+    }
+  },
+  "assets": [
+    {
+      "id": "front",
+      "path": "/tmp/bench-build-B-LAYWQw/assets/front-5ddef14029b7.jpg",
+      "sourcePath": "/home/claude/ai-video-core/fixtures/product-demo/assets/front.jpg",
+      "sha256": "f53f4c0386067ae8442f5fcd057277a455bf794ed980f54a9fa3f8f3779fcd86",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": false,
+      "isCutout": false,
+      "dominantColor": "#f7f8f9"
+    },
+    {
+      "id": "detail",
+      "path": "/tmp/bench-build-B-LAYWQw/assets/detail-e77c28589041.jpg",
+      "sourcePath": "/home/claude/ai-video-core/fixtures/product-demo/assets/detail.jpg",
+      "sha256": "1f96199068dc86e05158642d3be2bb480b1785b33d97cb09851af9391ff549e5",
+      "width": 1080,
+      "height": 1080,
+      "hasAlpha": false,
+      "isCutout": false,
+      "dominantColor": "#2c3036"
+    },
+    {
+      "id": "lifestyle",
+      "path": "/tmp/bench-build-B-LAYWQw/assets/lifestyle-bb5164f7c517.jpg",
+      "sourcePath": "/home/claude/ai-video-core/fixtures/product-demo/assets/lifestyle.jpg",
+      "sha256": "6b276148e19b43a2b6de468bd168f5db957b78a8c03cc24075b0aa55e55f419e",
+      "width": 1600,
+      "height": 1000,
+      "hasAlpha": false,
+      "isCutout": false,
+      "dominantColor": "#976a46"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-01",
+      "purpose": "feature",
+      "layout": "product_hero",
+      "startFrame": 0,
+      "durationFrames": 128,
+      "background": {
+        "kind": "spotlight",
+        "colors": [
+          "#ecece7",
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-01-img-1",
+          "type": "image",
+          "assetId": "front",
+          "box": {
+            "x": 79,
+            "y": 164,
+            "w": 393,
+            "h": 393
+          },
+          "fit": "contain",
+          "radius": 11,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 3,
+            "durationFrames": 14
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-01-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Wireless Headphone A01",
+          "box": {
+            "x": 49,
+            "y": 583,
+            "w": 452,
+            "h": 76
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 38,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_up",
+            "delayFrames": 6,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "name"
+          ]
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 12
+      }
+    },
+    {
+      "id": "scene-02",
+      "purpose": "feature",
+      "layout": "product_detail",
+      "startFrame": 116,
+      "durationFrames": 128,
+      "background": {
+        "kind": "spotlight",
+        "colors": [
+          "#ecece7",
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-02-img-1",
+          "type": "image",
+          "assetId": "detail",
+          "box": {
+            "x": 65,
+            "y": 156,
+            "w": 419,
+            "h": 419
+          },
+          "fit": "contain",
+          "radius": 11,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-02-badge-2",
+          "type": "text",
+          "role": "badge",
+          "content": "Chi tiết",
+          "box": {
+            "x": 77,
+            "y": 168,
+            "w": 335,
+            "h": 18
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 14,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0.06,
+            "uppercase": true
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        },
+        {
+          "id": "scene-02-headline-3",
+          "type": "text",
+          "role": "headline",
+          "content": "Đệm tai mềm",
+          "box": {
+            "x": 49,
+            "y": 608,
+            "w": 452,
+            "h": 46
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 38,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_up",
+            "delayFrames": 15,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "name"
+          ]
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 12
+      }
+    },
+    {
+      "id": "scene-03",
+      "purpose": "feature",
+      "layout": "story",
+      "startFrame": 232,
+      "durationFrames": 128,
+      "background": {
+        "kind": "spotlight",
+        "colors": [
+          "#ecece7",
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-03-img-1",
+          "type": "image",
+          "assetId": "lifestyle",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": 540,
+            "h": 960
+          },
+          "fit": "cover",
+          "radius": 0,
+          "shadow": false,
+          "card": false,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "slow_zoom_in",
+            "intensity": 0.035
+          }
+        },
+        {
+          "id": "scene-03-shape-2",
+          "type": "shape",
+          "kind": "scrim",
+          "box": {
+            "x": 0,
+            "y": 365,
+            "w": 540,
+            "h": 595
+          },
+          "color": "#000000",
+          "opacity": 0.78,
+          "radius": 0,
+          "blur": 0,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          }
+        },
+        {
+          "id": "scene-03-headline-3",
+          "type": "text",
+          "role": "headline",
+          "content": "Thiết kế gập gọn",
+          "box": {
+            "x": 49,
+            "y": 686,
+            "w": 452,
+            "h": 46
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 38,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#ffffff",
+          "strike": false,
+          "enter": {
+            "preset": "slide_up",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "name"
+          ]
+        }
+      ]
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "voice-scene-01",
+      "kind": "narration",
+      "path": "/tmp/bench-build-B-LAYWQw/audio/scene-01-d81613bd7713f154.wav",
+      "startFrame": 7,
+      "durationFrames": 40,
+      "volume": 1,
+      "sceneId": "scene-01",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-02",
+      "kind": "narration",
+      "path": "/tmp/bench-build-B-LAYWQw/audio/scene-02-5295cc98ae3223a7.wav",
+      "startFrame": 125,
+      "durationFrames": 32,
+      "volume": 1,
+      "sceneId": "scene-02",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-03",
+      "kind": "narration",
+      "path": "/tmp/bench-build-B-LAYWQw/audio/scene-03-c6fe34bdd3366c7c.wav",
+      "startFrame": 241,
+      "durationFrames": 43,
+      "volume": 1,
+      "sceneId": "scene-03",
+      "duck": false
+    }
+  ],
+  "captionTracks": [
+    {
+      "id": "captions",
+      "granularity": "phrase",
+      "cues": [
+        {
+          "startFrame": 7,
+          "endFrame": 17,
+          "text": "Giới thiệu",
+          "sceneId": "scene-01"
+        },
+        {
+          "startFrame": 17,
+          "endFrame": 47,
+          "text": "Wireless Headphone A01.",
+          "sceneId": "scene-01"
+        },
+        {
+          "startFrame": 125,
+          "endFrame": 140,
+          "text": "Nhìn gần hơn",
+          "sceneId": "scene-02"
+        },
+        {
+          "startFrame": 140,
+          "endFrame": 157,
+          "text": "đệm tai mềm.",
+          "sceneId": "scene-02"
+        },
+        {
+          "startFrame": 241,
+          "endFrame": 261,
+          "text": "Thiết kế gập gọn",
+          "sceneId": "scene-03"
+        },
+        {
+          "startFrame": 261,
+          "endFrame": 284,
+          "text": "mang theo mọi nơi.",
+          "sceneId": "scene-03"
+        }
+      ],
+      "style": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontFile": "BeVietnamPro-SemiBold.ttf",
+        "sizePx": 28,
+        "color": "#161616",
+        "outlineColor": "#000000",
+        "plateColor": "#ffffffE6",
+        "marginBottomPx": 143,
+        "marginXPx": 38,
+        "maxLines": 2
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-11-30T11:13:07.726Z",
+    "generator": "ai-video-core",
+    "facts": [
+      {
+        "id": "name",
+        "kind": "name",
+        "label": "name",
+        "value": "Wireless Headphone A01"
+      },
+      {
+        "id": "price",
+        "kind": "price",
+        "label": "price",
+        "value": "399.000 VND"
+      },
+      {
+        "id": "feature:0",
+        "kind": "feature",
+        "label": "feature 1",
+        "value": "Bluetooth"
+      },
+      {
+        "id": "feature:1",
+        "kind": "feature",
+        "label": "feature 2",
+        "value": "Thiết kế gập gọn"
+      },
+      {
+        "id": "feature:2",
+        "kind": "feature",
+        "label": "feature 3",
+        "value": "Đệm tai mềm"
+      }
+    ],
+    "warnings": []
+  }
+}

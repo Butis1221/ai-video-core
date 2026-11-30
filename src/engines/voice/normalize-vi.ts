@@ -90,7 +90,7 @@ const LETTERS: Record<string, string> = {
  * case-insensitively on word boundaries. Extend per project with `extraLexicon`.
  */
 export const DEFAULT_LEXICON: Record<string, string> = {
-  bluetooth: 'blu tút',
+  bluetooth: 'bờ lu tút',
   wifi: 'oai phai',
   'wi-fi': 'oai phai',
   wireless: 'oai lét',

@@ -1,0 +1,28 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Be Vietnam Pro ExtraBold,69,&H00FFFFFF,&H00FFFFFF,&H00111111,&H7F000000,0,0,0,0,100,100,0,0,1,5,3,2,108,108,270,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.29,0:00:01.13,Default,,0,0,0,,Khoan lướt đã!
+Dialogue: 0,0:00:01.13,0:00:01.79,Default,,0,0,0,,Cùng xem Wireless
+Dialogue: 0,0:00:01.79,0:00:03.04,Default,,0,0,0,,Headphone A01 có gì nhé.
+Dialogue: 0,0:00:03.54,0:00:03.96,Default,,0,0,0,,Wireless
+Dialogue: 0,0:00:03.96,0:00:04.79,Default,,0,0,0,,Headphone A01
+Dialogue: 0,0:00:04.79,0:00:05.63,Default,,0,0,0,,với Bluetooth
+Dialogue: 0,0:00:05.63,0:00:06.42,Default,,0,0,0,,thiết kế gập gọn
+Dialogue: 0,0:00:06.42,0:00:07.46,Default,,0,0,0,,và đệm tai mềm.
+Dialogue: 0,0:00:07.96,0:00:08.50,Default,,0,0,0,,Nổi bật với
+Dialogue: 0,0:00:08.50,0:00:09.13,Default,,0,0,0,,Bluetooth
+Dialogue: 0,0:00:09.13,0:00:09.92,Default,,0,0,0,,thiết kế gập gọn
+Dialogue: 0,0:00:09.92,0:00:10.96,Default,,0,0,0,,và đệm tai mềm.
+Dialogue: 0,0:00:12.38,0:00:14.33,Default,,0,0,0,,Giá chỉ 399.000 VND!
+Dialogue: 0,0:00:14.83,0:00:15.92,Default,,0,0,0,,Xem ở giỏ hàng nhé!

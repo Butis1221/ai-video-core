@@ -1,0 +1,193 @@
+{
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 2,
+    "ramGb": 7.8,
+    "node": "v22.23.5",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+  },
+  "rows": [
+    {
+      "style": "premium",
+      "run": 1,
+      "status": "COMPLETED",
+      "ms": 16634,
+      "voiceMs": 1813,
+      "renderMs": 10447,
+      "validateMs": 3770,
+      "renderPeakMb": 355,
+      "voicePeakMb": 349,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 0.64
+    },
+    {
+      "style": "premium",
+      "run": 2,
+      "status": "COMPLETED",
+      "ms": 16114,
+      "voiceMs": 1468,
+      "renderMs": 10166,
+      "validateMs": 3907,
+      "renderPeakMb": 421,
+      "voicePeakMb": 420,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 0.64
+    },
+    {
+      "style": "premium",
+      "run": 3,
+      "status": "COMPLETED",
+      "ms": 16103,
+      "voiceMs": 1654,
+      "renderMs": 10001,
+      "validateMs": 3864,
+      "renderPeakMb": 442,
+      "voicePeakMb": 458,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 0.64
+    },
+    {
+      "style": "energetic",
+      "run": 1,
+      "status": "COMPLETED",
+      "ms": 22309,
+      "voiceMs": 1816,
+      "renderMs": 15118,
+      "validateMs": 4779,
+      "renderPeakMb": 511,
+      "voicePeakMb": 506,
+      "durationS": 16.333333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 11,
+      "outputMb": 1.18
+    },
+    {
+      "style": "energetic",
+      "run": 2,
+      "status": "COMPLETED",
+      "ms": 22777,
+      "voiceMs": 2137,
+      "renderMs": 15222,
+      "validateMs": 4732,
+      "renderPeakMb": 518,
+      "voicePeakMb": 550,
+      "durationS": 16.333333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 11,
+      "outputMb": 1.18
+    },
+    {
+      "style": "energetic",
+      "run": 3,
+      "status": "COMPLETED",
+      "ms": 21594,
+      "voiceMs": 1966,
+      "renderMs": 14470,
+      "validateMs": 4655,
+      "renderPeakMb": 578,
+      "voicePeakMb": 577,
+      "durationS": 16.333333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 11,
+      "outputMb": 1.18
+    },
+    {
+      "style": "minimal",
+      "run": 1,
+      "status": "COMPLETED",
+      "ms": 14416,
+      "voiceMs": 1748,
+      "renderMs": 8313,
+      "validateMs": 3805,
+      "renderPeakMb": 555,
+      "voicePeakMb": 554,
+      "durationS": 15.083333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 0.52
+    },
+    {
+      "style": "minimal",
+      "run": 2,
+      "status": "COMPLETED",
+      "ms": 14816,
+      "voiceMs": 1903,
+      "renderMs": 8257,
+      "validateMs": 4072,
+      "renderPeakMb": 574,
+      "voicePeakMb": 574,
+      "durationS": 15.083333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 0.52
+    },
+    {
+      "style": "minimal",
+      "run": 3,
+      "status": "COMPLETED",
+      "ms": 15087,
+      "voiceMs": 1828,
+      "renderMs": 8755,
+      "validateMs": 3943,
+      "renderPeakMb": 706,
+      "voicePeakMb": 703,
+      "durationS": 15.083333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "linux-psi-some-avg10",
+        "value": 0,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 0.52
+    }
+  ]
+}

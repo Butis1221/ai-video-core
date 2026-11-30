@@ -1,0 +1,898 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "video-edu",
+  "canvas": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24
+  },
+  "durationFrames": 360,
+  "language": "vi-VN",
+  "safeArea": {
+    "top": 102,
+    "bottom": 179,
+    "left": 50,
+    "right": 50
+  },
+  "style": {
+    "preset": "minimal",
+    "colors": {
+      "background": "#f6f6f3",
+      "backgroundAlt": "#ecece7",
+      "surface": "#ffffff",
+      "text": "#161616",
+      "textMuted": "#686864",
+      "accent": "#161616",
+      "accentText": "#ffffff",
+      "price": "#161616"
+    },
+    "fonts": {
+      "display": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-SemiBold.ttf",
+        "weight": 600
+      },
+      "body": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-Regular.ttf",
+        "weight": 400
+      },
+      "strong": {
+        "family": "Be Vietnam Pro",
+        "file": "BeVietnamPro-SemiBold.ttf",
+        "weight": 600
+      }
+    },
+    "type": {
+      "headline": 50,
+      "subline": 26,
+      "body": 27,
+      "badge": 19,
+      "price": 58,
+      "cta": 27,
+      "caption": 37,
+      "headlineLineHeight": 1.16,
+      "letterSpacingEm": -0.01,
+      "uppercaseHeadline": false
+    },
+    "spacing": {
+      "unit": 9,
+      "margin": 65,
+      "gap": 29
+    },
+    "radius": {
+      "card": 14,
+      "pill": 999
+    },
+    "shadow": false,
+    "motion": {
+      "enterSeconds": 0.6,
+      "staggerSeconds": 0.12,
+      "imageMotionIntensity": 0.035,
+      "easing": "smooth"
+    },
+    "transitions": {
+      "default": "fade",
+      "seconds": 0.45,
+      "alternates": [
+        "fade",
+        "slide_up"
+      ]
+    },
+    "decor": {
+      "shapes": false,
+      "pattern": "none"
+    }
+  },
+  "assets": [
+    {
+      "id": "cycle",
+      "path": "samples/edu/media/cycle-113863c6b399.png",
+      "sourcePath": "fixtures/edu-demo/assets/water-cycle.png",
+      "sha256": "e685d75f071711e369c59fcd767fe70588695651c6cf291384552c21d46374f9",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": true,
+      "isCutout": false,
+      "dominantColor": "#e8f5fc",
+      "role": "diagram",
+      "description": "Sơ đồ vòng tuần hoàn của nước"
+    },
+    {
+      "id": "evap",
+      "path": "samples/edu/media/evap-56f5a5ffebac.png",
+      "sourcePath": "fixtures/edu-demo/assets/evaporation.png",
+      "sha256": "f75c2b2d08f0e54b5103dd5377efa43b29266224f14956645b57216d51c91882",
+      "width": 1200,
+      "height": 1200,
+      "hasAlpha": true,
+      "isCutout": false,
+      "dominantColor": "#3c8dbc",
+      "role": "illustration",
+      "description": "Minh họa nước bốc hơi từ biển"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-01",
+      "purpose": "hook",
+      "layout": "text_hook",
+      "startFrame": 0,
+      "durationFrames": 54,
+      "background": {
+        "kind": "blurred_image",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0,
+        "assetId": "cycle"
+      },
+      "elements": [
+        {
+          "id": "scene-01-shape-1",
+          "type": "shape",
+          "kind": "rect",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "w": 720,
+            "h": 1280
+          },
+          "color": "#f6f6f3",
+          "opacity": 0.55,
+          "radius": 0,
+          "blur": 0,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          }
+        },
+        {
+          "id": "scene-01-badge-2",
+          "type": "text",
+          "role": "badge",
+          "content": "Hiểu nhanh trong 15 giây",
+          "box": {
+            "x": 65,
+            "y": 432,
+            "w": 603,
+            "h": 24
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 19,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0.06,
+            "uppercase": true
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 6,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        },
+        {
+          "id": "scene-01-headline-3",
+          "type": "text",
+          "role": "headline",
+          "content": "Vòng tuần hoàn của nước",
+          "box": {
+            "x": 65,
+            "y": 485,
+            "w": 603,
+            "h": 105
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 9,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "name"
+          ]
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-02",
+      "purpose": "explain",
+      "layout": "product_hero",
+      "startFrame": 43,
+      "durationFrames": 74,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-02-img-1",
+          "type": "image",
+          "assetId": "evap",
+          "box": {
+            "x": 106,
+            "y": 214,
+            "w": 522,
+            "h": 522
+          },
+          "fit": "contain",
+          "radius": 14,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "none",
+            "intensity": 0
+          }
+        },
+        {
+          "id": "scene-02-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Mặt trời làm nước biển bốc hơi",
+          "box": {
+            "x": 65,
+            "y": 771,
+            "w": 603,
+            "h": 107
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-03",
+      "purpose": "explain",
+      "layout": "product_hero",
+      "startFrame": 106,
+      "durationFrames": 74,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-03-img-1",
+          "type": "image",
+          "assetId": "evap",
+          "box": {
+            "x": 106,
+            "y": 212,
+            "w": 522,
+            "h": 522
+          },
+          "fit": "contain",
+          "radius": 14,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "none",
+            "intensity": 0
+          }
+        },
+        {
+          "id": "scene-03-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Hơi nước bay lên, ngưng tụ thành mây",
+          "box": {
+            "x": 65,
+            "y": 769,
+            "w": 603,
+            "h": 110
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-04",
+      "purpose": "explain",
+      "layout": "product_hero",
+      "startFrame": 169,
+      "durationFrames": 74,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-04-img-1",
+          "type": "image",
+          "assetId": "cycle",
+          "box": {
+            "x": 106,
+            "y": 218,
+            "w": 522,
+            "h": 522
+          },
+          "fit": "contain",
+          "radius": 14,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "none",
+            "intensity": 0
+          }
+        },
+        {
+          "id": "scene-04-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Mây nặng hạt tạo thành mưa",
+          "box": {
+            "x": 65,
+            "y": 775,
+            "w": 603,
+            "h": 99
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-05",
+      "purpose": "explain",
+      "layout": "product_hero",
+      "startFrame": 232,
+      "durationFrames": 74,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-05-img-1",
+          "type": "image",
+          "assetId": "evap",
+          "box": {
+            "x": 106,
+            "y": 215,
+            "w": 522,
+            "h": 522
+          },
+          "fit": "contain",
+          "radius": 14,
+          "shadow": false,
+          "card": true,
+          "enter": {
+            "preset": "none",
+            "delayFrames": 0,
+            "durationFrames": 0
+          },
+          "motion": {
+            "preset": "none",
+            "intensity": 0
+          }
+        },
+        {
+          "id": "scene-05-headline-2",
+          "type": "text",
+          "role": "headline",
+          "content": "Nước mưa chảy về sông và biển",
+          "box": {
+            "x": 65,
+            "y": 772,
+            "w": 603,
+            "h": 105
+          },
+          "align": "center",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        }
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationFrames": 11
+      }
+    },
+    {
+      "id": "scene-06",
+      "purpose": "summary",
+      "layout": "bullet_list",
+      "startFrame": 295,
+      "durationFrames": 65,
+      "background": {
+        "kind": "solid",
+        "colors": [
+          "#f6f6f3"
+        ],
+        "angleDeg": 0
+      },
+      "elements": [
+        {
+          "id": "scene-06-shape-3",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 461,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 15,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-06-shape-5",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 528,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 18,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-06-shape-7",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 624,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 21,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-06-shape-9",
+          "type": "shape",
+          "kind": "circle",
+          "box": {
+            "x": 69,
+            "y": 685,
+            "w": 8,
+            "h": 8
+          },
+          "color": "#161616",
+          "opacity": 1,
+          "radius": 4,
+          "blur": 0,
+          "enter": {
+            "preset": "scale_in",
+            "delayFrames": 24,
+            "durationFrames": 14
+          }
+        },
+        {
+          "id": "scene-06-headline-1",
+          "type": "text",
+          "role": "headline",
+          "content": "Tóm lại",
+          "box": {
+            "x": 65,
+            "y": 363,
+            "w": 603,
+            "h": 52
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 50,
+            "lineHeight": 1.16,
+            "letterSpacingEm": -0.01,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "fade",
+            "delayFrames": 12,
+            "durationFrames": 14
+          },
+          "factRefs": []
+        },
+        {
+          "id": "scene-06-bullet-2",
+          "type": "text",
+          "role": "bullet",
+          "content": "Mặt trời làm nước biển bốc hơi",
+          "box": {
+            "x": 89,
+            "y": 444,
+            "w": 579,
+            "h": 44
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 15,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "point:0"
+          ]
+        },
+        {
+          "id": "scene-06-bullet-4",
+          "type": "text",
+          "role": "bullet",
+          "content": "Hơi nước bay lên, ngưng tụ thành…",
+          "box": {
+            "x": 89,
+            "y": 511,
+            "w": 579,
+            "h": 73
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 18,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "point:1"
+          ]
+        },
+        {
+          "id": "scene-06-bullet-6",
+          "type": "text",
+          "role": "bullet",
+          "content": "Mây nặng hạt tạo thành mưa",
+          "box": {
+            "x": 89,
+            "y": 607,
+            "w": 579,
+            "h": 38
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 21,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "point:2"
+          ]
+        },
+        {
+          "id": "scene-06-bullet-8",
+          "type": "text",
+          "role": "bullet",
+          "content": "Nước mưa chảy về sông và biển",
+          "box": {
+            "x": 89,
+            "y": 668,
+            "w": 579,
+            "h": 43
+          },
+          "align": "left",
+          "font": {
+            "family": "Be Vietnam Pro",
+            "file": "BeVietnamPro-SemiBold.ttf",
+            "weight": 600,
+            "sizePx": 35,
+            "lineHeight": 1.22,
+            "letterSpacingEm": 0,
+            "uppercase": false
+          },
+          "color": "#161616",
+          "strike": false,
+          "enter": {
+            "preset": "slide_left",
+            "delayFrames": 24,
+            "durationFrames": 14
+          },
+          "factRefs": [
+            "point:3"
+          ]
+        }
+      ]
+    }
+  ],
+  "audioTracks": [
+    {
+      "id": "voice-scene-02",
+      "kind": "narration",
+      "path": "samples/edu/media/scene-02-8ffae7dbd2867caa.wav",
+      "startFrame": 52,
+      "durationFrames": 37,
+      "volume": 1,
+      "sceneId": "scene-02",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-03",
+      "kind": "narration",
+      "path": "samples/edu/media/scene-03-66b0afbeef696eb5.wav",
+      "startFrame": 115,
+      "durationFrames": 43,
+      "volume": 1,
+      "sceneId": "scene-03",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-04",
+      "kind": "narration",
+      "path": "samples/edu/media/scene-04-16a59830e4788566.wav",
+      "startFrame": 178,
+      "durationFrames": 30,
+      "volume": 1,
+      "sceneId": "scene-04",
+      "duck": false
+    },
+    {
+      "id": "voice-scene-05",
+      "kind": "narration",
+      "path": "samples/edu/media/scene-05-556e86fbec151832.wav",
+      "startFrame": 241,
+      "durationFrames": 37,
+      "volume": 1,
+      "sceneId": "scene-05",
+      "duck": false
+    }
+  ],
+  "captionTracks": [
+    {
+      "id": "captions",
+      "granularity": "phrase",
+      "cues": [
+        {
+          "startFrame": 52,
+          "endFrame": 89,
+          "text": "Mặt trời làm nước biển bốc hơi.",
+          "sceneId": "scene-02"
+        },
+        {
+          "startFrame": 115,
+          "endFrame": 134,
+          "text": "Hơi nước bay lên",
+          "sceneId": "scene-03"
+        },
+        {
+          "startFrame": 134,
+          "endFrame": 158,
+          "text": "ngưng tụ thành mây.",
+          "sceneId": "scene-03"
+        },
+        {
+          "startFrame": 178,
+          "endFrame": 208,
+          "text": "Mây nặng hạt tạo thành mưa.",
+          "sceneId": "scene-04"
+        },
+        {
+          "startFrame": 241,
+          "endFrame": 278,
+          "text": "Nước mưa chảy về sông và biển.",
+          "sceneId": "scene-05"
+        }
+      ],
+      "style": {
+        "fontFamily": "Be Vietnam Pro",
+        "fontFile": "BeVietnamPro-SemiBold.ttf",
+        "sizePx": 37,
+        "color": "#161616",
+        "outlineColor": "#000000",
+        "plateColor": "#ffffffE6",
+        "marginBottomPx": 193,
+        "marginXPx": 50,
+        "maxLines": 2
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-11-30T13:43:46.989Z",
+    "generator": "ai-video-core",
+    "facts": [
+      {
+        "id": "name",
+        "kind": "name",
+        "label": "name",
+        "value": "Vòng tuần hoàn của nước"
+      },
+      {
+        "id": "point:0",
+        "kind": "point",
+        "label": "point 1",
+        "value": "Mặt trời làm nước biển bốc hơi"
+      },
+      {
+        "id": "point:1",
+        "kind": "point",
+        "label": "point 2",
+        "value": "Hơi nước bay lên, ngưng tụ thành mây"
+      },
+      {
+        "id": "point:2",
+        "kind": "point",
+        "label": "point 3",
+        "value": "Mây nặng hạt tạo thành mưa"
+      },
+      {
+        "id": "point:3",
+        "kind": "point",
+        "label": "point 4",
+        "value": "Nước mưa chảy về sông và biển"
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -30,7 +30,7 @@ interface Draft {
 /** Spoken words per second for budgeting (measured on the vi-vais1000 voice at speed 1: ~4.3). */
 const WORDS_PER_SECOND: Record<Pacing, number> = { slow: 3.4, medium: 3.8, fast: 4.1 };
 
-export const TEMPLATE_PLANNER_VERSION = 'template-planner-5';
+export const TEMPLATE_PLANNER_VERSION = 'template-planner-7';
 
 /**
  * Deterministic planner without an LLM. It adapts to contentType, style, pace, colour mood and
@@ -89,19 +89,37 @@ export class TemplatePlanner implements CreativePlanner {
     // Scenes with the strongest description match choose first, so a generic hook does not take
     // the one image that matches a specific feature.
     const sceneText = (d: Draft) => [d.headline, d.subline, ...(d.bullets ?? []), d.voice[0]].filter(Boolean).join(' ');
-    const strength = drafts.map((d) => Math.max(0, ...assets.map((a) => semanticScore(sceneText(d), a, assets))));
+    const strength = drafts.map((d) => (['hook', 'intro', 'price', 'cta', 'outro'].includes(d.purpose) ? 0 : Math.max(0, ...assets.map((a) => semanticScore(sceneText(d), a, assets)))));
     const pickOrder = drafts.map((_, i) => i).sort((a, b) => strength[b]! - strength[a]! || a - b);
     const assetFor: (string | undefined)[] = drafts.map(() => undefined);
     for (const i of pickOrder) {
       const d = drafts[i]!;
       if (d.asset) assetFor[i] = pickAsset(assets, d.asset.purpose, used, { ...d.asset, text: sceneText(d) });
     }
+    // Greedy picks can swap two images; re-assign the images chosen for content scenes so the total
+    // description match is maximal (exhaustive for <= 7 scenes).
+    const content = drafts.map((_, i) => i).filter((i) => assetFor[i] && strength[i]! > 0);
+    if (content.length > 1 && content.length <= 7) {
+      const pool = content.map((i) => assetFor[i]!);
+      const score = (i: number, id: string) => semanticScore(sceneText(drafts[i]!), assets.find((a) => a.id === id)!, assets);
+      let best = { total: -1, perm: pool };
+      const permute = (rest: string[], acc: string[]) => {
+        if (!rest.length) {
+          const total = acc.reduce((t, id, k) => t + score(content[k]!, id), 0);
+          if (total > best.total + 1e-9) best = { total, perm: acc };
+          return;
+        }
+        rest.forEach((id, k) => permute([...rest.slice(0, k), ...rest.slice(k + 1)], [...acc, id]));
+      };
+      permute(pool, []);
+      content.forEach((i, k) => (assetFor[i] = best.perm[k]));
+    }
 
     // Narration budget: shorten low-priority scenes first, never drop facts the user must hear (price).
     const T = PRESETS[style].transitions;
     const totalTrans = (drafts.length - 1) * T.seconds;
     const pads = drafts.length * (pacing === 'fast' ? 0.55 : 0.75);
-    const budgetWords = Math.max(8, Math.floor((request.durationSeconds - pads + totalTrans * 0.3) * WORDS_PER_SECOND[pacing] * 0.92));
+    const budgetWords = Math.max(8, Math.floor((request.durationSeconds - pads + totalTrans * 0.3) * WORDS_PER_SECOND[pacing] * 0.85));
     const level = drafts.map(() => 0);
     const words = () => drafts.reduce((s, d, i) => s + wordCount(d.voice[level[i]!] ?? ''), 0);
     const order = drafts.map((_, i) => i).sort((a, b) => drafts[a]!.priority - drafts[b]!.priority);

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "purpose": "intro",
+      "targetSeconds": 3.55,
+      "layout": "product_hero",
+      "background": "solid",
+      "assetIds": [
+        "cutout"
+      ],
+      "headline": "Wireless Headphone A01",
+      "subline": "Bluetooth · Thiết kế gập gọn",
+      "voiceover": "Wireless Headphone A01, với Bluetooth, thiết kế gập gọn và đệm tai mềm.",
+      "factRefs": [
+        "name",
+        "feature:0",
+        "feature:1"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-02",
+      "purpose": "feature",
+      "targetSeconds": 4.73,
+      "layout": "feature_highlight",
+      "background": "solid",
+      "assetIds": [
+        "folded"
+      ],
+      "headline": "Thông tin chính",
+      "bullets": [
+        "Bluetooth",
+        "Thiết kế gập gọn",
+        "Đệm tai mềm"
+      ],
+      "voiceover": "Nổi bật với Bluetooth, thiết kế gập gọn và đệm tai mềm.",
+      "factRefs": [
+        "feature:0",
+        "feature:1",
+        "feature:2"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-03",
+      "purpose": "detail",
+      "targetSeconds": 3.08,
+      "layout": "product_detail",
+      "background": "solid",
+      "assetIds": [
+        "detail"
+      ],
+      "headline": "Đệm tai mềm",
+      "badge": "Chi tiết",
+      "voiceover": "",
+      "factRefs": [
+        "feature:2"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-04",
+      "purpose": "price",
+      "targetSeconds": 3.08,
+      "layout": "price_reveal",
+      "background": "solid",
+      "assetIds": [
+        "cutout"
+      ],
+      "headline": "Wireless Headphone A01",
+      "subline": "Giá niêm yết",
+      "voiceover": "Giá 399.000 VND.",
+      "factRefs": [
+        "name",
+        "price"
+      ],
+      "motion": {
+        "image": "none",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "fade",
+        "seconds": 0.45
+      }
+    },
+    {
+      "id": "scene-05",
+      "purpose": "cta",
+      "targetSeconds": 2.37,
+      "layout": "cta_end",
+      "background": "solid",
+      "assetIds": [],
+      "headline": "Wireless Headphone A01",
+      "cta": "Xem ở giỏ hàng",
+      "voiceover": "Xem ở giỏ hàng nhé!",
+      "factRefs": [
+        "name"
+      ],
+      "motion": {
+        "image": "slow_zoom_in",
+        "text": "fade"
+      },
+      "transition": {
+        "type": "cut",
+        "seconds": 0
+      }
+    }
+  ]
+}
