@@ -1,0 +1,14 @@
+{
+  "source": "https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/bottle-detection.mp4",
+  "sha256": "d52ba94aedf8a923c342fe9ea1d2bd85f712c4cc0f49a6de1bac43eebe3a48ff",
+  "information": {
+    "name": "Chai nắp xanh",
+    "credit": "Hình ảnh: Intel IoT DevKit · CC BY 4.0",
+    "points": ["Nhấc hai chai khỏi bàn", "Đặt chai thứ nhất xuống", "Đặt chai còn lại bên cạnh"]
+  },
+  "shots": [
+    { "start": 15.5, "end": 18.5, "point": 0 },
+    { "start": 21.5, "end": 24.75, "point": 1 },
+    { "start": 26.5, "end": 29.75, "point": 2 }
+  ]
+}

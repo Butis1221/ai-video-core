@@ -130,3 +130,23 @@ or `CANCELLED`.
 The default Vietnamese voice (`vi-vais1000`) has an unclear commercial status (see
 `docs/license-inventory.md`). FFmpeg builds with libx264 are GPL when redistributed. Fixture images
 are synthetic illustrations, not product photos.
+
+### Render a verified hands-on example
+
+The bottle example uses three visually inspected intervals from one Intel IoT DevKit recording.
+Each interval has a source timestamp and an action label. The builder checks the recording's SHA-256
+before rendering. These selections are editorial annotations. New products need their own inspected
+footage and timings. The Vietnamese synthetic voice describes visible actions.
+
+With the vi-vais1000 voice installed, run from the repository root:
+
+```sh
+mkdir -p workspace/hands-on
+curl -fL https://raw.githubusercontent.com/intel-iot-devkit/sample-videos/master/bottle-detection.mp4 -o workspace/hands-on/source.mp4
+node --import tsx scripts/hands-on.ts fixtures/hands-on/bottles.json workspace/hands-on/source.mp4 workspace/hands-on
+pnpm core:render --project workspace/hands-on/project.json
+pnpm core:validate --project workspace/hands-on/project.json --video workspace/hands-on/output/final.mp4
+```
+
+Source: [Intel IoT DevKit sample videos](https://github.com/intel-iot-devkit/sample-videos/blob/master/bottle-detection.mp4),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The edit crops and trims the recording and adds text and narration.
