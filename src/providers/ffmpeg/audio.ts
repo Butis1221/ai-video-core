@@ -14,7 +14,7 @@ export async function mixProjectAudio(project: VideoProject, workDir: string, op
   const fps = project.canvas.fps;
   const total = project.durationFrames / fps;
   const hashes = await Promise.all(tracks.map((t) => sha256File(t.path)));
-  const key = hashJson({ v: 'mix-3', tracks: tracks.map((t, i) => ({ ...t, path: hashes[i] })), total }).slice(0, 16);
+  const key = hashJson({ v: 'mix-4', tracks: tracks.map((t, i) => ({ ...t, path: hashes[i] })), total }).slice(0, 16);
   const out = path.join(await ensureDir(path.join(workDir, 'audio')), `mix-${key}.wav`);
   if (await exists(out)) return out;
 
@@ -56,7 +56,7 @@ export async function mixProjectAudio(project: VideoProject, workDir: string, op
       final = '[mixed]';
     } else final = '[mus]';
   }
-  parts.push(`${final}loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.89:level=false,atrim=0:${total.toFixed(3)}[out]`);
+  parts.push(`${final}loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,aformat=channel_layouts=stereo,alimiter=limit=0.89:level=false,atrim=0:${total.toFixed(3)}[out]`);
   args.push('-filter_complex', parts.join(';'), '-map', '[out]', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', out + '.tmp.wav');
   await run('ffmpeg', args, { signal: opts.signal, timeoutMs: opts.timeoutMs ?? 120_000 });
   const { rename } = await import('node:fs/promises');

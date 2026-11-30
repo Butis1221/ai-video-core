@@ -2,8 +2,13 @@
 
 Status: **core working end to end**: request JSON → plan → Vietnamese voice → captions → layout →
 MP4 → automated validation, with editable stage files and re-render without LLM/TTS.
-Built and measured in a cloud Linux sandbox (2 vCPU, 7.8 GB RAM, no GPU). **Not yet run on the
-target Mac**: run `pnpm core:doctor`, `pnpm test`, `pnpm core:benchmark` there (see "Next steps").
+Originally built and measured in a cloud Linux sandbox (2 vCPU, 7.8 GB RAM, no GPU). See the macOS verification below for target-machine results and limitations.
+
+## macOS arm64 verification (2026-11-30)
+
+Apple M1, 16 GB RAM, Node 22.23.2 and pnpm 10.28.0 via Corepack: typecheck and 76/76 tests passed using a temporary FFmpeg 6.0 build with libass. The installed Homebrew FFmpeg 8.1.1 lacks libass and cannot render captions; the temporary build advertises `--enable-nonfree` and is not a recommended commercial or distribution solution. A redistributable FFmpeg build with libass remains needed. VideoToolbox smoke encoding passed. Vietnamese sherpa TTS and ASR and ONNX Runtime Web face inference ran locally. The dubbed fixture was rejected (`ratio=0.49`, `correlation=-0.169`, face coverage 100%); the rendered contact sheet was inspected and showed a duplicate price caption. A real synced talking clip and real person-product interaction remain unverified. Ollama had no local models; its planner was not verified.
+
+Nine pipeline benchmark runs completed: median premium 8.601 s, energetic 7.956 s, minimal 6.110 s; see `mac-pipeline-benchmark.json`. The numbers are for the temporary FFmpeg build and this machine only. Voice commercial licensing remains unclear. Face and lip motion detection do not establish that a person touches the correct product: roles and descriptions are user-supplied metadata, not visual proof.
 
 ## Milestones
 | # | Milestone | Result |

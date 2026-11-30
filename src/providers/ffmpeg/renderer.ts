@@ -10,7 +10,7 @@ import { layerAnimation, XFADE, type Easing } from './motion.js';
 import { mixProjectAudio } from './audio.js';
 import { toAss } from '../../engines/captions/captions.js';
 
-export const FFMPEG_RENDERER_VERSION = 'ffmpeg-renderer-5';
+export const FFMPEG_RENDERER_VERSION = 'ffmpeg-renderer-6';
 
 /** Escape a path for use as a filter option value inside single quotes. */
 export function filterPath(p: string) {

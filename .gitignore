@@ -9,3 +9,5 @@ samples/*/composition/
 samples/*/output/
 reports/bench-videos/*.mp4
 models/test-footage/
+
+footage/

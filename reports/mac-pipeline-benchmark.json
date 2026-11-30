@@ -1,0 +1,193 @@
+{
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1",
+    "cores": 8,
+    "ramGb": 16,
+    "node": "v22.23.2",
+    "ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers"
+  },
+  "rows": [
+    {
+      "style": "premium",
+      "run": 1,
+      "status": "COMPLETED",
+      "ms": 7133,
+      "voiceMs": 1269,
+      "renderMs": 4457,
+      "validateMs": 960,
+      "renderPeakMb": 400,
+      "voicePeakMb": 377,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 36,
+        "level": "normal"
+      },
+      "jobDiskMb": 7,
+      "outputMb": 1.47
+    },
+    {
+      "style": "premium",
+      "run": 2,
+      "status": "COMPLETED",
+      "ms": 10203,
+      "voiceMs": 1034,
+      "renderMs": 4000,
+      "validateMs": 4745,
+      "renderPeakMb": 431,
+      "voicePeakMb": 438,
+      "durationS": 15,
+      "swapDeltaMb": -8,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 35,
+        "level": "normal"
+      },
+      "jobDiskMb": 7,
+      "outputMb": 1.47
+    },
+    {
+      "style": "premium",
+      "run": 3,
+      "status": "COMPLETED",
+      "ms": 8601,
+      "voiceMs": 1968,
+      "renderMs": 4237,
+      "validateMs": 904,
+      "renderPeakMb": 445,
+      "voicePeakMb": 440,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 35,
+        "level": "normal"
+      },
+      "jobDiskMb": 7,
+      "outputMb": 1.47
+    },
+    {
+      "style": "energetic",
+      "run": 1,
+      "status": "COMPLETED",
+      "ms": 8043,
+      "voiceMs": 1147,
+      "renderMs": 5373,
+      "validateMs": 1217,
+      "renderPeakMb": 599,
+      "voicePeakMb": 593,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 36,
+        "level": "normal"
+      },
+      "jobDiskMb": 12,
+      "outputMb": 2.85
+    },
+    {
+      "style": "energetic",
+      "run": 2,
+      "status": "COMPLETED",
+      "ms": 7956,
+      "voiceMs": 1127,
+      "renderMs": 5184,
+      "validateMs": 1240,
+      "renderPeakMb": 506,
+      "voicePeakMb": 502,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 35,
+        "level": "normal"
+      },
+      "jobDiskMb": 12,
+      "outputMb": 2.85
+    },
+    {
+      "style": "energetic",
+      "run": 3,
+      "status": "COMPLETED",
+      "ms": 7853,
+      "voiceMs": 1132,
+      "renderMs": 5227,
+      "validateMs": 1204,
+      "renderPeakMb": 492,
+      "voicePeakMb": 492,
+      "durationS": 15,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 36,
+        "level": "normal"
+      },
+      "jobDiskMb": 12,
+      "outputMb": 2.85
+    },
+    {
+      "style": "minimal",
+      "run": 1,
+      "status": "COMPLETED",
+      "ms": 5873,
+      "voiceMs": 1183,
+      "renderMs": 3542,
+      "validateMs": 876,
+      "renderPeakMb": 506,
+      "voicePeakMb": 504,
+      "durationS": 15.083333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 36,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 1.28
+    },
+    {
+      "style": "minimal",
+      "run": 2,
+      "status": "COMPLETED",
+      "ms": 6110,
+      "voiceMs": 1064,
+      "renderMs": 3724,
+      "validateMs": 1067,
+      "renderPeakMb": 588,
+      "voicePeakMb": 584,
+      "durationS": 15.083333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 35,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 1.28
+    },
+    {
+      "style": "minimal",
+      "run": 3,
+      "status": "COMPLETED",
+      "ms": 6312,
+      "voiceMs": 1156,
+      "renderMs": 3870,
+      "validateMs": 991,
+      "renderPeakMb": 668,
+      "voicePeakMb": 666,
+      "durationS": 15.083333,
+      "swapDeltaMb": 0,
+      "memoryPressureEnd": {
+        "source": "macos-memory_pressure-free-percent",
+        "value": 34,
+        "level": "normal"
+      },
+      "jobDiskMb": 6,
+      "outputMb": 1.28
+    }
+  ]
+}

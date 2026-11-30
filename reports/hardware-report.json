@@ -1,0 +1,157 @@
+{
+  "generatedAt": "2026-11-30T15:57:19.234Z",
+  "os": {
+    "platform": "darwin",
+    "release": "27.2.0",
+    "productVersion": "27.2.1",
+    "arch": "arm64"
+  },
+  "cpu": {
+    "model": "Apple M1",
+    "logicalCores": 8
+  },
+  "memory": {
+    "totalMb": 16384,
+    "availableMb": 3019,
+    "swapUsedMb": 2866,
+    "pressure": {
+      "source": "macos-memory_pressure-free-percent",
+      "value": 37,
+      "level": "normal"
+    }
+  },
+  "disk": {
+    "cwd": "[project directory]",
+    "freeGb": 22.3,
+    "dataVolumeFreeGb": 22.3
+  },
+  "tools": {
+    "node": "v22.23.2",
+    "pnpm": null,
+    "python3": "Python 3.9.6",
+    "uv": "uv 0.12.4 (77803aa22 2026-08-13 aarch64-apple-darwin)",
+    "ffmpeg": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "ollama": "Warning: could not connect to a running Ollama instance",
+    "git": "git version 2.39.5 (Apple Git-154)"
+  },
+  "ffmpeg": {
+    "version": "ffmpeg version 6.0 Copyright (c) 2000-2023 the FFmpeg developers",
+    "encoders": {
+      "libx264": {
+        "listed": true,
+        "smokeTest": "pass",
+        "ms": 69
+      },
+      "h264_videotoolbox": {
+        "listed": true,
+        "smokeTest": "pass",
+        "ms": 244
+      },
+      "aac": {
+        "listed": true,
+        "smokeTest": "skipped"
+      }
+    },
+    "filters": {
+      "scale": true,
+      "overlay": true,
+      "zoompan": true,
+      "subtitles": true,
+      "ass": true,
+      "drawtext": true,
+      "fade": true,
+      "xfade": true,
+      "amix": true,
+      "adelay": true,
+      "sidechaincompress": true,
+      "loudnorm": true,
+      "alimiter": true,
+      "blackdetect": true,
+      "freezedetect": true,
+      "astats": true,
+      "tile": true,
+      "concat": true
+    },
+    "hwaccels": [
+      "videotoolbox"
+    ],
+    "libass": true,
+    "freetype": true
+  },
+  "chrome": {
+    "path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "source": "system"
+  },
+  "ollama": {
+    "cli": "Warning: could not connect to a running Ollama instance",
+    "serverReachable": false,
+    "models": []
+  },
+  "voices": [
+    {
+      "id": "vi-vais1000",
+      "installed": true,
+      "sizeMb": 79,
+      "license": "Dataset CC BY 4.0 (VAIS-1000); fine-tuned from Piper en_US lessac"
+    },
+    {
+      "id": "vi-25hours",
+      "installed": false,
+      "sizeMb": 79,
+      "license": "Unknown (model card)"
+    },
+    {
+      "id": "vi-vivos",
+      "installed": false,
+      "sizeMb": 45,
+      "license": "CC BY-NC-SA 4.0 (VIVOS)"
+    }
+  ],
+  "recommendedProfile": "BALANCED",
+  "feasible": [
+    {
+      "step": "FFmpeg render (software x264)",
+      "ok": true,
+      "note": "smoke test passed"
+    },
+    {
+      "step": "FFmpeg hardware encode (VideoToolbox)",
+      "ok": true,
+      "note": "smoke test passed"
+    },
+    {
+      "step": "Subtitles via libass",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "step": "HyperFrames renderer (headless Chrome)",
+      "ok": true,
+      "note": "chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    },
+    {
+      "step": "Local LLM planner (Ollama)",
+      "ok": false,
+      "note": "Ollama server not reachable on 127.0.0.1:11434"
+    },
+    {
+      "step": "Vietnamese TTS (sherpa-onnx Piper vi)",
+      "ok": true,
+      "note": "voice installed"
+    }
+  ],
+  "limitations": [],
+  "installPlan": {
+    "needed": [
+      "Optional: Ollama + one small model (qwen3:1.7b ~1.4 GB) for natural-language planning"
+    ],
+    "notRecommended": [
+      "PyTorch / CUDA stacks (not needed: TTS runs on ONNX CPU)",
+      "Diffusion text-to-video / image-to-video models (out of scope, too heavy)",
+      "Docker Desktop (not needed for the core)",
+      "Vision-language models on LOW profile"
+    ],
+    "estimatedInstallMb": 250
+  }
+}
