@@ -1,0 +1,647 @@
+{
+  "sourceAssetId": "talking",
+  "sentences": [
+    {
+      "index": 0,
+      "words": [
+        {
+          "text": "hôm",
+          "start": 0.04,
+          "end": 0.281
+        }
+      ],
+      "start": 0.04,
+      "end": 0.281,
+      "text": "hôm",
+      "mentions": [],
+      "dropped": "filler"
+    },
+    {
+      "index": 1,
+      "words": [
+        {
+          "text": "nay",
+          "start": 0.88,
+          "end": 1.12
+        },
+        {
+          "text": "mình",
+          "start": 1.12,
+          "end": 1.4
+        },
+        {
+          "text": "dew",
+          "start": 1.4,
+          "end": 1.84
+        },
+        {
+          "text": "chai",
+          "start": 1.84,
+          "end": 2.04
+        },
+        {
+          "text": "nước",
+          "start": 2.04,
+          "end": 2.24
+        },
+        {
+          "text": "thạch",
+          "start": 2.24,
+          "end": 2.48
+        },
+        {
+          "text": "a",
+          "start": 2.48,
+          "end": 2.68
+        },
+        {
+          "text": "một",
+          "start": 2.68,
+          "end": 2.81
+        }
+      ],
+      "start": 0.88,
+      "end": 2.81,
+      "text": "nay mình dew chai nước thạch a một",
+      "mentions": [
+        "name"
+      ]
+    },
+    {
+      "index": 2,
+      "words": [
+        {
+          "text": "cái",
+          "start": 3.2,
+          "end": 3.48
+        },
+        {
+          "text": "chai",
+          "start": 3.48,
+          "end": 3.68
+        },
+        {
+          "text": "này",
+          "start": 3.68,
+          "end": 3.909
+        }
+      ],
+      "start": 3.2,
+      "end": 3.909,
+      "text": "cái chai này",
+      "mentions": [],
+      "dropped": "retake"
+    },
+    {
+      "index": 3,
+      "words": [
+        {
+          "text": "cái",
+          "start": 4.6,
+          "end": 4.88
+        },
+        {
+          "text": "chai",
+          "start": 4.88,
+          "end": 5.12
+        },
+        {
+          "text": "này",
+          "start": 5.12,
+          "end": 5.36
+        },
+        {
+          "text": "nhỏ",
+          "start": 5.36,
+          "end": 5.64
+        },
+        {
+          "text": "gọn",
+          "start": 5.64,
+          "end": 5.92
+        },
+        {
+          "text": "bỏ",
+          "start": 5.92,
+          "end": 6.2
+        },
+        {
+          "text": "túi",
+          "start": 6.2,
+          "end": 6.4
+        },
+        {
+          "text": "xách",
+          "start": 6.4,
+          "end": 6.68
+        },
+        {
+          "text": "rất",
+          "start": 6.68,
+          "end": 6.88
+        },
+        {
+          "text": "dễ",
+          "start": 6.88,
+          "end": 7.12
+        },
+        {
+          "text": "mang",
+          "start": 7.12,
+          "end": 7.4
+        },
+        {
+          "text": "theo",
+          "start": 7.4,
+          "end": 7.537
+        }
+      ],
+      "start": 4.6,
+      "end": 7.537,
+      "text": "cái chai này nhỏ gọn bỏ túi xách rất dễ mang theo",
+      "mentions": [
+        "feature:1"
+      ]
+    },
+    {
+      "index": 4,
+      "words": [
+        {
+          "text": "nắt",
+          "start": 8.52,
+          "end": 8.76
+        },
+        {
+          "text": "vặn",
+          "start": 8.76,
+          "end": 9.04
+        },
+        {
+          "text": "màu",
+          "start": 9.04,
+          "end": 9.24
+        },
+        {
+          "text": "xanh",
+          "start": 9.24,
+          "end": 9.44
+        },
+        {
+          "text": "đóng",
+          "start": 9.44,
+          "end": 9.72
+        },
+        {
+          "text": "rất",
+          "start": 9.72,
+          "end": 9.96
+        },
+        {
+          "text": "chặt",
+          "start": 9.96,
+          "end": 10.16
+        },
+        {
+          "text": "không",
+          "start": 10.16,
+          "end": 10.36
+        },
+        {
+          "text": "bị",
+          "start": 10.36,
+          "end": 10.6
+        },
+        {
+          "text": "đổ",
+          "start": 10.6,
+          "end": 10.755
+        }
+      ],
+      "start": 8.52,
+      "end": 10.755,
+      "text": "nắt vặn màu xanh đóng rất chặt không bị đổ",
+      "mentions": [
+        "feature:0"
+      ]
+    },
+    {
+      "index": 5,
+      "words": [
+        {
+          "text": "mình",
+          "start": 10.96,
+          "end": 11.24
+        },
+        {
+          "text": "mua",
+          "start": 11.24,
+          "end": 11.44
+        },
+        {
+          "text": "ở",
+          "start": 11.44,
+          "end": 11.68
+        },
+        {
+          "text": "siêu",
+          "start": 11.68,
+          "end": 11.92
+        },
+        {
+          "text": "thị",
+          "start": 11.92,
+          "end": 12.16
+        },
+        {
+          "text": "gần",
+          "start": 12.16,
+          "end": 12.48
+        },
+        {
+          "text": "nhà",
+          "start": 12.48,
+          "end": 12.662
+        }
+      ],
+      "start": 10.96,
+      "end": 12.662,
+      "text": "mình mua ở siêu thị gần nhà",
+      "mentions": []
+    },
+    {
+      "index": 6,
+      "words": [
+        {
+          "text": "giá",
+          "start": 13.32,
+          "end": 13.52
+        },
+        {
+          "text": "chỉ",
+          "start": 13.52,
+          "end": 13.68
+        },
+        {
+          "text": "mười",
+          "start": 13.68,
+          "end": 14.08
+        },
+        {
+          "text": "hai",
+          "start": 14.08,
+          "end": 14.32
+        },
+        {
+          "text": "nghìn",
+          "start": 14.32,
+          "end": 14.56
+        },
+        {
+          "text": "đồng",
+          "start": 14.56,
+          "end": 14.8
+        },
+        {
+          "text": "thôi",
+          "start": 14.8,
+          "end": 15.01
+        }
+      ],
+      "start": 13.32,
+      "end": 15.01,
+      "text": "giá chỉ mười hai nghìn đồng thôi",
+      "mentions": [
+        "price"
+      ]
+    },
+    {
+      "index": 7,
+      "words": [
+        {
+          "text": "mọi",
+          "start": 15.44,
+          "end": 15.68
+        },
+        {
+          "text": "người",
+          "start": 15.68,
+          "end": 15.96
+        },
+        {
+          "text": "thử",
+          "start": 15.96,
+          "end": 16.24
+        },
+        {
+          "text": "nhé",
+          "start": 16.24,
+          "end": 16.471
+        }
+      ],
+      "start": 15.44,
+      "end": 16.471,
+      "text": "mọi người thử nhé",
+      "mentions": []
+    }
+  ],
+  "segments": [
+    {
+      "srcIn": 0.8,
+      "srcOut": 2.97,
+      "outStart": 0,
+      "outEnd": 2.17,
+      "sentenceIndex": 1,
+      "words": [
+        {
+          "text": "nay",
+          "start": 0.88,
+          "end": 1.12
+        },
+        {
+          "text": "mình",
+          "start": 1.12,
+          "end": 1.4
+        },
+        {
+          "text": "dew",
+          "start": 1.4,
+          "end": 1.84
+        },
+        {
+          "text": "chai",
+          "start": 1.84,
+          "end": 2.04
+        },
+        {
+          "text": "nước",
+          "start": 2.04,
+          "end": 2.24
+        },
+        {
+          "text": "thạch",
+          "start": 2.24,
+          "end": 2.48
+        },
+        {
+          "text": "a",
+          "start": 2.48,
+          "end": 2.68
+        },
+        {
+          "text": "một",
+          "start": 2.68,
+          "end": 2.81
+        }
+      ]
+    },
+    {
+      "srcIn": 4.52,
+      "srcOut": 7.697,
+      "outStart": 2.17,
+      "outEnd": 5.347,
+      "sentenceIndex": 3,
+      "words": [
+        {
+          "text": "cái",
+          "start": 4.6,
+          "end": 4.88
+        },
+        {
+          "text": "chai",
+          "start": 4.88,
+          "end": 5.12
+        },
+        {
+          "text": "này",
+          "start": 5.12,
+          "end": 5.36
+        },
+        {
+          "text": "nhỏ",
+          "start": 5.36,
+          "end": 5.64
+        },
+        {
+          "text": "gọn",
+          "start": 5.64,
+          "end": 5.92
+        },
+        {
+          "text": "bỏ",
+          "start": 5.92,
+          "end": 6.2
+        },
+        {
+          "text": "túi",
+          "start": 6.2,
+          "end": 6.4
+        },
+        {
+          "text": "xách",
+          "start": 6.4,
+          "end": 6.68
+        },
+        {
+          "text": "rất",
+          "start": 6.68,
+          "end": 6.88
+        },
+        {
+          "text": "dễ",
+          "start": 6.88,
+          "end": 7.12
+        },
+        {
+          "text": "mang",
+          "start": 7.12,
+          "end": 7.4
+        },
+        {
+          "text": "theo",
+          "start": 7.4,
+          "end": 7.537
+        }
+      ]
+    },
+    {
+      "srcIn": 8.44,
+      "srcOut": 10.915,
+      "outStart": 5.347,
+      "outEnd": 7.822,
+      "sentenceIndex": 4,
+      "words": [
+        {
+          "text": "nắt",
+          "start": 8.52,
+          "end": 8.76
+        },
+        {
+          "text": "vặn",
+          "start": 8.76,
+          "end": 9.04
+        },
+        {
+          "text": "màu",
+          "start": 9.04,
+          "end": 9.24
+        },
+        {
+          "text": "xanh",
+          "start": 9.24,
+          "end": 9.44
+        },
+        {
+          "text": "đóng",
+          "start": 9.44,
+          "end": 9.72
+        },
+        {
+          "text": "rất",
+          "start": 9.72,
+          "end": 9.96
+        },
+        {
+          "text": "chặt",
+          "start": 9.96,
+          "end": 10.16
+        },
+        {
+          "text": "không",
+          "start": 10.16,
+          "end": 10.36
+        },
+        {
+          "text": "bị",
+          "start": 10.36,
+          "end": 10.6
+        },
+        {
+          "text": "đổ",
+          "start": 10.6,
+          "end": 10.755
+        }
+      ]
+    },
+    {
+      "srcIn": 10.915,
+      "srcOut": 12.822,
+      "outStart": 7.822,
+      "outEnd": 9.729,
+      "sentenceIndex": 5,
+      "words": [
+        {
+          "text": "mình",
+          "start": 10.96,
+          "end": 11.24
+        },
+        {
+          "text": "mua",
+          "start": 11.24,
+          "end": 11.44
+        },
+        {
+          "text": "ở",
+          "start": 11.44,
+          "end": 11.68
+        },
+        {
+          "text": "siêu",
+          "start": 11.68,
+          "end": 11.92
+        },
+        {
+          "text": "thị",
+          "start": 11.92,
+          "end": 12.16
+        },
+        {
+          "text": "gần",
+          "start": 12.16,
+          "end": 12.48
+        },
+        {
+          "text": "nhà",
+          "start": 12.48,
+          "end": 12.662
+        }
+      ]
+    },
+    {
+      "srcIn": 13.24,
+      "srcOut": 15.17,
+      "outStart": 9.729,
+      "outEnd": 11.659,
+      "sentenceIndex": 6,
+      "words": [
+        {
+          "text": "giá",
+          "start": 13.32,
+          "end": 13.52
+        },
+        {
+          "text": "chỉ",
+          "start": 13.52,
+          "end": 13.68
+        },
+        {
+          "text": "mười",
+          "start": 13.68,
+          "end": 14.08
+        },
+        {
+          "text": "hai",
+          "start": 14.08,
+          "end": 14.32
+        },
+        {
+          "text": "nghìn",
+          "start": 14.32,
+          "end": 14.56
+        },
+        {
+          "text": "đồng",
+          "start": 14.56,
+          "end": 14.8
+        },
+        {
+          "text": "thôi",
+          "start": 14.8,
+          "end": 15.01
+        }
+      ]
+    },
+    {
+      "srcIn": 15.17,
+      "srcOut": 16.631,
+      "outStart": 11.659,
+      "outEnd": 13.12,
+      "sentenceIndex": 7,
+      "words": [
+        {
+          "text": "mọi",
+          "start": 15.44,
+          "end": 15.68
+        },
+        {
+          "text": "người",
+          "start": 15.68,
+          "end": 15.96
+        },
+        {
+          "text": "thử",
+          "start": 15.96,
+          "end": 16.24
+        },
+        {
+          "text": "nhé",
+          "start": 16.24,
+          "end": 16.471
+        }
+      ]
+    }
+  ],
+  "durationSeconds": 13.12,
+  "warnings": [
+    "Edited the recording: dropped 1 retake(s), 1 filler-only sentence(s), 0 sentence(s) to fit 20 s."
+  ]
+}

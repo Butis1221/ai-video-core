@@ -22,7 +22,7 @@ export function sampleProject(): VideoProject {
     language: 'vi-VN',
     safeArea: safeAreaFor('generic', canvas),
     style: resolveStyle('minimal', 'light', canvas),
-    assets: [{ id: 'img', path: path.join(FIXTURES, 'product-demo/assets/front.jpg'), sourcePath: 'front.jpg', sha256: 'x', width: 1200, height: 1200, hasAlpha: false, isCutout: false, dominantColor: '#333333' }],
+    assets: [{ id: 'img', kind: 'image', path: path.join(FIXTURES, 'product-demo/assets/front.jpg'), sourcePath: 'front.jpg', sha256: 'x', width: 1200, height: 1200, hasAlpha: false, isCutout: false, dominantColor: '#333333' }],
     scenes: [
       {
         id: 'scene-01',
@@ -47,7 +47,7 @@ export function sampleProject(): VideoProject {
       },
     ],
     audioTracks: [],
-    captionTracks: [{ id: 'c', granularity: 'phrase', cues: [{ startFrame: 4, endFrame: 30, text: 'Xin chào' }], style: { fontFamily: 'Be Vietnam Pro', fontFile: 'BeVietnamPro-Medium.ttf', sizePx: 20, color: '#ffffff', outlineColor: '#000000', marginBottomPx: 80, marginXPx: 20, maxLines: 2 } }],
+    captionTracks: [{ id: 'c', granularity: 'phrase', source: 'script', cues: [{ startFrame: 4, endFrame: 30, text: 'Xin chào' }], style: { fontFamily: 'Be Vietnam Pro', fontFile: 'BeVietnamPro-Medium.ttf', sizePx: 20, color: '#ffffff', outlineColor: '#000000', marginBottomPx: 80, marginXPx: 20, maxLines: 2 } }],
     meta: { createdAt: new Date(0).toISOString(), generator: 'test', facts: [], warnings: [] },
   };
 }

@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export const REQUEST_SCHEMA_VERSION = '1.0';
 
-export const ContentType = z.enum(['product_marketing', 'app_intro', 'educational', 'storytelling', 'social', 'generic']);
+export const ContentType = z.enum(['product_marketing', 'product_review', 'app_intro', 'educational', 'storytelling', 'social', 'generic']);
 export type ContentType = z.infer<typeof ContentType>;
 
 export const Language = z.enum(['vi-VN', 'en-US']);
@@ -11,14 +11,23 @@ export type Language = z.infer<typeof Language>;
 export const StylePresetName = z.enum(['premium', 'energetic', 'minimal']);
 export type StylePresetName = z.infer<typeof StylePresetName>;
 
-export const AssetRole = z.enum(['hero', 'front', 'side', 'back', 'detail', 'lifestyle', 'packaging', 'screenshot', 'diagram', 'illustration', 'other']);
+export const AssetRole = z.enum([
+  'hero', 'front', 'side', 'back', 'detail', 'lifestyle', 'packaging', 'screenshot', 'diagram', 'illustration', 'other',
+  // video / audio roles
+  'talking', // a person speaking to camera about the product (A-roll)
+  'unboxing',
+  'demo', // product in use
+  'closeup',
+  'brand_clip', // footage supplied by the shop / brand
+  'voice', // voice recording of the reviewer
+]);
 export type AssetRole = z.infer<typeof AssetRole>;
 
 const idRe = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
 
 export const AssetInput = z.object({
   id: z.string().regex(idRe, 'id: letters, digits, "-" or "_" (max 64)'),
-  type: z.literal('image'),
+  type: z.enum(['image', 'video', 'audio']),
   path: z.string().min(1),
   description: z.string().max(300).optional(),
   role: AssetRole.optional(),
@@ -43,6 +52,13 @@ export const Information = z
     audience: z.string().max(200).optional(),
     /** Ordered points for educational / explainer content. */
     points: z.array(z.string().min(1).max(200)).max(10).optional(),
+    /**
+     * The reviewer's own, genuine experience in their words ("đeo 2 tiếng không đau tai").
+     * Used for first-person lines only when no recording exists; never invented.
+     */
+    reviewNotes: z.array(z.string().min(1).max(300)).max(12).optional(),
+    /** Who is reviewing (shown as a lower third if given), e.g. "Vũ · dùng 2 tuần". */
+    reviewer: z.string().max(80).optional(),
   })
   .catchall(FactValue);
 export type Information = z.infer<typeof Information>;
@@ -77,7 +93,7 @@ export const VideoGenerationRequest = z
     language: Language.default('vi-VN'),
     durationSeconds: z.number().min(5).max(120).default(15),
     aspectRatio: z.enum(['9:16', '1:1', '16:9']).default('9:16'),
-    assets: z.array(AssetInput).min(1, 'at least one image is required').max(30),
+    assets: z.array(AssetInput).min(1, 'at least one image, clip or recording is required').max(40),
     information: Information.default({}),
     preferences: Preferences,
   })

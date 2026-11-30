@@ -9,6 +9,7 @@ import { readJson, writeJson } from '../infrastructure/filesystem/safe.js';
 import { VideoProject } from '../core/domain/project.js';
 import { FfmpegQualityValidator } from '../engines/validation/quality-validator.js';
 import { defaultModelsDir, installVoice, knownVoices, voiceInstalled } from '../providers/sherpa/voices.js';
+import { asrAvailable, installAsr } from '../providers/sherpa/asr.js';
 import { resolveProfile, type ProfileName } from '../core/config/profiles.js';
 import { FfmpegRenderer } from '../providers/ffmpeg/renderer.js';
 import { HyperFramesRenderer } from '../providers/hyperframes/renderer.js';
@@ -20,7 +21,7 @@ const FONTS = path.join(ROOT, 'assets', 'fonts');
 const HELP = `ai-video-core CLI
 
   pnpm core:doctor                                   hardware + tools report -> reports/hardware-report.{json,md}
-  pnpm core:models [list|install <voice>]            local TTS voices (default: vi-vais1000, ~80 MB)
+  pnpm core:models [list|install <voice|vi-zipformer>]   local TTS voices and the speech recognition model
   pnpm core:generate --input <request.json> [opts]   full pipeline: request -> workspace/<job>/output/final.mp4
       --job <id>            resume / re-run an existing job (inputs unchanged => stages reused)
       --from <STAGE>        force re-run from a stage (e.g. RENDERING, GENERATING_VOICE)
@@ -89,9 +90,11 @@ async function main() {
     case 'models': {
       const dir = defaultModelsDir();
       if (positionals[0] === 'install') {
-        await installVoice(positionals[1] ?? 'vi-vais1000', dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
+        if (positionals[1] === 'vi-zipformer') await installAsr(dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
+        else await installVoice(positionals[1] ?? 'vi-vais1000', dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
         return;
       }
+      console.log(`${(await asrAvailable(dir)) ? '✔' : ' '} vi-zipformer   speech recognition (review mode) ~75 MB`);
       for (const v of knownVoices) console.log(`${(await voiceInstalled(v, dir)) ? '✔' : ' '} ${v.id.padEnd(14)} ${v.language} ${v.gender} ~${v.sizeMb} MB  ${v.license} (commercial: ${v.commercialUse})`);
       return;
     }

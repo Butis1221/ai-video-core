@@ -10,7 +10,7 @@ import { layerAnimation, XFADE, type Easing } from './motion.js';
 import { mixProjectAudio } from './audio.js';
 import { toAss } from '../../engines/captions/captions.js';
 
-export const FFMPEG_RENDERER_VERSION = 'ffmpeg-renderer-4';
+export const FFMPEG_RENDERER_VERSION = 'ffmpeg-renderer-5';
 
 /** Escape a path for use as a filter option value inside single quotes. */
 export function filterPath(p: string) {
@@ -89,7 +89,7 @@ export class FfmpegRenderer implements VideoRenderer {
       const idx = i + 1;
       const el = L.element;
       const spareW = el.type === 'image' && el.fit === 'cover' ? (L.w - 2 * L.pad - el.box.w) / 2 : undefined;
-      const anim = layerAnimation(el.enter, el.type === 'image' ? el.motion : undefined, {
+      const anim = layerAnimation(el.enter, el.type === 'image' || el.type === 'video' ? el.motion : undefined, {
         fps,
         sceneSeconds: secs,
         canvas: project.canvas,
@@ -99,6 +99,34 @@ export class FfmpegRenderer implements VideoRenderer {
         textSize: el.type === 'text' ? el.font.sizePx : undefined,
       });
       const chain: string[] = [`[${idx}:v]format=rgba`];
+      if (L.video && el.type === 'video') {
+        // Real footage: constant fps, fit into the box (cover / blurred fill / contain), punch-in zoom.
+        const even = (n: number) => Math.max(2, Math.round(n / 2) * 2);
+        const bw = even(L.w);
+        const bh = even(L.h);
+        const { srcW, srcH } = L.video;
+        const head = `[${idx}:v]setpts=PTS-STARTPTS,fps=${fps},tpad=stop_mode=clone:stop_duration=1,trim=duration=${secs.toFixed(4)},setsar=1`;
+        if (el.fit === 'blurfill') {
+          const sC = Math.max(bw / srcW, bh / srcH);
+          const sF = Math.min(bw / srcW, bh / srcH) * el.zoom;
+          const fw = even(Math.min(bw, srcW * sF));
+          const fh = even(Math.min(bh, srcH * sF));
+          parts.push(`${head},split=2[vbg${idx}][vfg${idx}]`);
+          parts.push(`[vbg${idx}]scale=${even(srcW * sC / 4)}:${even(srcH * sC / 4)},crop=${even(bw / 4)}:${even(bh / 4)},boxblur=10:2,eq=brightness=-0.06:saturation=0.9,scale=${bw}:${bh}[vbgb${idx}]`);
+          parts.push(`[vfg${idx}]scale=${fw}:${fh}:flags=lanczos[vfgs${idx}]`);
+          parts.push(`[vbgb${idx}][vfgs${idx}]overlay=x=${(bw - fw) / 2}:y=${(bh - fh) / 2},format=rgba[vsrc${idx}]`);
+        } else {
+          const s = (el.fit === 'cover' ? Math.max(bw / srcW, bh / srcH) : Math.min(bw / srcW, bh / srcH)) * el.zoom;
+          const sw = even(srcW * s);
+          const sh = even(srcH * s);
+          const cw = Math.min(bw, sw);
+          const ch = Math.min(bh, sh);
+          const cx = Math.round((sw - cw) * el.focusX);
+          const cy = Math.round((sh - ch) * el.focusY);
+          parts.push(`${head},scale=${sw}:${sh}:flags=lanczos,crop=${cw}:${ch}:${cx}:${cy},format=rgba[vsrc${idx}]`);
+        }
+        chain[0] = `[vsrc${idx}]format=rgba`;
+      }
       if (anim.fade) chain.push(`fade=t=in:st=${anim.fade.start.toFixed(3)}:d=${anim.fade.duration.toFixed(3)}:alpha=1`);
       if (anim.scale) chain.push(`scale=w='max(2,trunc(${L.w}*${anim.scale}/2)*2)':h='max(2,trunc(${L.h}*${anim.scale}/2)*2)':eval=frame:flags=bicubic`);
       parts.push(`${chain.join(',')}[l${idx}]`);
@@ -121,7 +149,7 @@ export class FfmpegRenderer implements VideoRenderer {
     const fps = project.canvas.fps;
     const layerDir = await ensureDir(path.join(opts.workDir, 'layers'));
     const clipDir = await ensureDir(path.join(opts.workDir, 'scenes'));
-    const sceneKey = hashJson({ v: FFMPEG_RENDERER_VERSION, scene: { ...scene, startFrame: 0 }, canvas: project.canvas, style: project.style, assets: scene.elements.filter((e) => e.type === 'image').map((e) => { const a = assets.get((e as { assetId: string }).assetId); return a ? [a.sha256, a.path, a.width, a.height] : undefined; }), bgAsset: scene.background.assetId ? assets.get(scene.background.assetId)?.sha256 : undefined }).slice(0, 20);
+    const sceneKey = hashJson({ v: FFMPEG_RENDERER_VERSION, scene: { ...scene, startFrame: 0 }, canvas: project.canvas, style: project.style, assets: scene.elements.filter((e) => e.type === 'image' || e.type === 'video').map((e) => { const a = assets.get((e as { assetId: string }).assetId); return a ? [a.sha256, a.path, a.width, a.height] : undefined; }), bgAsset: scene.background.assetId ? assets.get(scene.background.assetId)?.sha256 : undefined }).slice(0, 20);
     const clip = path.join(clipDir, `${scene.id}-${sceneKey}.mp4`);
     if (await exists(clip)) return { clip, reused: true, peakRssMb: 0 };
 
@@ -130,7 +158,10 @@ export class FfmpegRenderer implements VideoRenderer {
     const layers = await renderLayers(scene.elements, { canvas: project.canvas, assets, fontsDir: opts.fontsDir, dir: layerDir });
     const secs = (scene.durationFrames / fps).toFixed(4);
     const args = ['-hide_banner', '-loglevel', 'error', '-y', '-loop', '1', '-framerate', String(fps), '-t', secs, '-i', bgFile];
-    for (const L of layers) args.push('-loop', '1', '-framerate', String(fps), '-t', secs, '-i', L.file);
+    for (const L of layers) {
+      if (L.video) args.push('-ss', L.video.inSeconds.toFixed(3), '-t', (Number(secs) + 0.5).toFixed(3), '-i', L.file);
+      else args.push('-loop', '1', '-framerate', String(fps), '-t', secs, '-i', L.file);
+    }
     const graph = this.sceneGraph(project, scene, layers);
     const graphFile = path.join(clipDir, `${scene.id}-${sceneKey}.filtergraph.txt`);
     await writeFile(graphFile, graph.replace(/;/g, ';\n'));

@@ -1,0 +1,186 @@
+{
+  "version": "1.0",
+  "mode": "aroll",
+  "durationSeconds": 15.32,
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.17,
+      "visual": {
+        "kind": "aroll",
+        "assetId": "talking",
+        "srcAt": 0.8,
+        "zoom": 1
+      },
+      "reason": "reviewer on camera"
+    },
+    {
+      "start": 2.17,
+      "end": 2.87,
+      "visual": {
+        "kind": "aroll",
+        "assetId": "talking",
+        "srcAt": 4.52,
+        "zoom": 1.12
+      },
+      "reason": "reviewer on camera"
+    },
+    {
+      "start": 2.87,
+      "end": 5.347,
+      "visual": {
+        "kind": "clip",
+        "assetId": "bottles",
+        "srcAt": 4.3,
+        "fit": "blurfill"
+      },
+      "reason": "matches \"cái chai này nhỏ gọn bỏ túi xách rất dễ \""
+    },
+    {
+      "start": 5.347,
+      "end": 6.047000000000001,
+      "visual": {
+        "kind": "aroll",
+        "assetId": "talking",
+        "srcAt": 8.44,
+        "zoom": 1
+      },
+      "reason": "reviewer on camera"
+    },
+    {
+      "start": 6.047000000000001,
+      "end": 7.822,
+      "visual": {
+        "kind": "clip",
+        "assetId": "bottles",
+        "srcAt": 2.05,
+        "fit": "blurfill"
+      },
+      "reason": "matches \"nắt vặn màu xanh đóng rất chặt không bị \""
+    },
+    {
+      "start": 7.822,
+      "end": 8.48945,
+      "visual": {
+        "kind": "aroll",
+        "assetId": "talking",
+        "srcAt": 10.915,
+        "zoom": 1.12
+      },
+      "reason": "reviewer on camera"
+    },
+    {
+      "start": 8.48945,
+      "end": 9.729,
+      "visual": {
+        "kind": "clip",
+        "assetId": "aisle",
+        "srcAt": 7.55,
+        "fit": "cover"
+      },
+      "reason": "matches \"mình mua ở siêu thị gần nhà\""
+    },
+    {
+      "start": 9.729,
+      "end": 11.659,
+      "visual": {
+        "kind": "aroll",
+        "assetId": "talking",
+        "srcAt": 13.24,
+        "zoom": 1
+      },
+      "reason": "reviewer on camera"
+    },
+    {
+      "start": 11.659,
+      "end": 13.12,
+      "visual": {
+        "kind": "aroll",
+        "assetId": "talking",
+        "srcAt": 15.17,
+        "zoom": 1.12
+      },
+      "reason": "reviewer on camera"
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "hook",
+      "text": "Chai nước Test A1",
+      "start": 0.15,
+      "end": 3.2,
+      "factRefs": [
+        "name"
+      ]
+    },
+    {
+      "kind": "lower_third",
+      "text": "Người review (dữ liệu test)",
+      "start": 0.6,
+      "end": 2.87,
+      "factRefs": [
+        "custom:reviewer"
+      ]
+    },
+    {
+      "kind": "price",
+      "text": "12.000 VND",
+      "start": 10.068999999999999,
+      "end": 12.259,
+      "factRefs": [
+        "price"
+      ]
+    },
+    {
+      "kind": "feature",
+      "text": "Nhỏ gọn, dễ mang theo",
+      "start": 3.25,
+      "end": 5.347,
+      "factRefs": [
+        "feature:1"
+      ]
+    },
+    {
+      "kind": "feature",
+      "text": "Nắp vặn màu xanh",
+      "start": 6.197000000000001,
+      "end": 7.822,
+      "factRefs": [
+        "feature:0"
+      ]
+    },
+    {
+      "kind": "endcard_name",
+      "text": "Chai nước Test A1",
+      "start": 13.219999999999999,
+      "end": 15.32,
+      "factRefs": [
+        "name"
+      ]
+    },
+    {
+      "kind": "endcard_price",
+      "text": "12.000 VND",
+      "start": 13.469999999999999,
+      "end": 15.32,
+      "factRefs": [
+        "price"
+      ]
+    },
+    {
+      "kind": "cta",
+      "text": "Xem ở giỏ hàng",
+      "start": 13.719999999999999,
+      "end": 15.32,
+      "factRefs": []
+    }
+  ],
+  "endCard": {
+    "start": 13.12,
+    "end": 15.32,
+    "assetId": "photo"
+  },
+  "warnings": [
+    "Edited the recording: dropped 1 retake(s), 1 filler-only sentence(s), 0 sentence(s) to fit 20 s."
+  ]
+}

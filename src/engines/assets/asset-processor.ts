@@ -15,7 +15,8 @@ export interface AssetLimits {
   maxSide: number;
 }
 
-export interface AssetAnalysis extends ProjectAsset {
+export interface AssetAnalysis extends Omit<ProjectAsset, 'kind'> {
+  kind: 'image';
   orientation: 'portrait' | 'landscape' | 'square';
   aspectRatio: number;
   format: string;
@@ -158,6 +159,7 @@ export async function processAsset(input: AssetInput, sourcePath: string, outDir
   const ratio = srcW / srcH;
   return {
     id: input.id,
+    kind: 'image' as const,
     path: out,
     sourcePath,
     sha256: sha,

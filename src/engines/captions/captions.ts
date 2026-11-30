@@ -164,7 +164,26 @@ export function toAss(project: VideoProject, track: CaptionTrack, fontsDir?: str
     1,
   ].join(',');
   const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/\{/g, '\\{').replace(/\}/g, '\\}').replace(/\n/g, '\\N');
-  const events = track.cues.map((c) => `Dialogue: 0,${assTime(c.startFrame, fps)},${assTime(c.endFrame, fps)},Default,,0,0,0,,${esc(c.text)}`);
+  const events: string[] = [];
+  // Inline colour override format is &HBBGGRR& (no alpha byte).
+  const inline = (hex: string) => `&H${assColor(hex).slice(4)}&`;
+  const hl = st.highlightColor ? inline(st.highlightColor) : undefined;
+  const base = inline(st.color);
+  for (const c of track.cues) {
+    if (!hl || !c.words?.length) {
+      events.push(`Dialogue: 0,${assTime(c.startFrame, fps)},${assTime(c.endFrame, fps)},Default,,0,0,0,,${esc(c.text)}`);
+      continue;
+    }
+    // Active-word highlight: one event per word, the spoken word in the highlight colour.
+    const ws = c.words;
+    const line = (k: number) => ws.map((w, j) => (j === k ? `{\\c${hl}}${esc(w.text)}{\\c${base}}` : esc(w.text))).join(' ');
+    if (ws[0]!.startFrame > c.startFrame) events.push(`Dialogue: 0,${assTime(c.startFrame, fps)},${assTime(ws[0]!.startFrame, fps)},Default,,0,0,0,,${line(-1)}`);
+    ws.forEach((w, k) => {
+      const s = Math.max(c.startFrame, w.startFrame);
+      const e = k + 1 < ws.length ? Math.min(c.endFrame, ws[k + 1]!.startFrame) : c.endFrame;
+      if (e > s) events.push(`Dialogue: 0,${assTime(s, fps)},${assTime(e, fps)},Default,,0,0,0,,${line(k)}`);
+    });
+  }
   return [
     '[Script Info]',
     'ScriptType: v4.00+',

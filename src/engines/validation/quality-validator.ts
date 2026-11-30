@@ -15,6 +15,8 @@ type Check = QualityReport['technical'][number];
  * everything a machine cannot judge is listed in `needsHumanReview`.
  */
 export class FfmpegQualityValidator implements QualityValidator {
+  /** Things the reviewer said that differ from the facts: shown to the human, never auto-fixed. */
+  speechFlags: string[] = [];
   async validate(videoPath: string, project: VideoProject, opts: { outDir: string; requireAudio: boolean; signal?: AbortSignal }): Promise<QualityReport> {
     const technical: Check[] = [];
     const add = (name: string, ok: boolean, detail: string, severity: Check['severity'] = 'gate') => technical.push({ name, ok, detail, severity });
@@ -74,6 +76,7 @@ export class FfmpegQualityValidator implements QualityValidator {
     const contactSheet = await this.contactSheet(frames, project, path.join(opts.outDir, 'contact-sheet.jpg'));
 
     const needsHumanReview = [
+      ...this.speechFlags,
       'Visual design quality and brand fit (agent can only inspect extracted frames)',
       'Voice naturalness and pronunciation (no automated listening test in this validator)',
       'Caption/voice synchronisation feel (timing is phrase-level, estimated from clip length)',
@@ -88,7 +91,11 @@ export class FfmpegQualityValidator implements QualityValidator {
     const out: QualityReport['factual'] = [];
     const texts: { where: string; text: string; refs: string[] }[] = [];
     for (const s of project.scenes) for (const e of s.elements) if (e.type === 'text') texts.push({ where: `${s.id}/${e.role}`, text: e.content, refs: e.factRefs });
-    for (const t of project.captionTracks) for (const c of t.cues) texts.push({ where: `caption@${(c.startFrame / project.canvas.fps).toFixed(1)}s`, text: c.text, refs: [] });
+    // Captions of real speech are the reviewer's own words: checked, but reported for human review
+    // instead of failing the video.
+    const speechTexts: { where: string; text: string }[] = [];
+    for (const t of project.captionTracks)
+      for (const c of t.cues) (t.source === 'speech' ? speechTexts : texts).push({ where: `caption@${(c.startFrame / project.canvas.fps).toFixed(1)}s`, text: c.text, refs: [] } as never);
     const allow = [String(Math.round(project.durationFrames / project.canvas.fps))];
     // Step / ordinal badges ("Bước 2") are not claims.
     const stepAllow = project.scenes.map((_, i) => String(i + 1));
@@ -106,7 +113,12 @@ export class FfmpegQualityValidator implements QualityValidator {
         out.push({ name: `unsupported claim in ${t.where}`, ok: false, detail: `"${t.text}": ${claims.join(', ')}` });
       }
     }
-    out.unshift({ name: 'no numbers outside the facts (prices, specs)', ok: numbersOk, detail: `${texts.length} texts checked` });
+    for (const t of speechTexts) {
+      const nums = unsupportedNumbers(t.text, facts, allow);
+      const claims = unsupportedClaims(t.text, facts);
+      if (nums.length || claims.length) this.speechFlags.push(`${t.where}: reviewer said "${t.text}" (${[...nums, ...claims].join(', ')}): check before publishing`);
+    }
+    out.unshift({ name: 'no numbers outside the facts (prices, specs)', ok: numbersOk, detail: `${texts.length} texts checked${speechTexts.length ? `; ${speechTexts.length} speech captions reviewed separately` : ''}` });
     out.splice(1, 0, { name: 'no invented discounts / reviews / experience claims', ok: claimsOk, detail: `${texts.length} texts checked` });
     const price = facts.find((f) => f.id === 'price');
     const priceEls = project.scenes.flatMap((s) => s.elements).filter((e) => e.type === 'text' && e.role === 'price');

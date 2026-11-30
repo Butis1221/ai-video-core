@@ -31,6 +31,13 @@ import { run } from '../../infrastructure/process/run.js';
 import { audioDuration } from '../../providers/ffmpeg/probe.js';
 import { restyleStoryboard } from '../../engines/style/restyle.js';
 import type { StylePresetName } from '../domain/request.js';
+import { ingestMedia, validateMediaFile, DEFAULT_MEDIA_LIMITS, MEDIA_INGEST_VERSION, type MediaAnalysis, type MediaLimits } from '../../engines/media/media-ingest.js';
+import { analyseClip, type ClipQuality } from '../../engines/media/clip-analysis.js';
+import { VietnameseAsr, asrAvailable, ASR_VERSION, type Transcript } from '../../providers/sherpa/asr.js';
+import { buildSpine, type Spine } from '../../engines/review/speech-spine.js';
+import { planReviewEdit, brollFrom, type ReviewEdit } from '../../engines/review/review-planner.js';
+import { composeReview, REVIEW_COMPOSE_VERSION } from '../../engines/review/compose-review.js';
+import { extractIntent } from '../../engines/planner/intent.js';
 
 export const STAGES = [
   'RECEIVED',
@@ -294,7 +301,10 @@ export class Pipeline {
     const limits = { maxImageBytes: this.profile.limits.maxImageBytes, maxImagePixels: this.profile.limits.maxImagePixels, maxSide: Math.max(1280, canvasFor(this.profile, request.aspectRatio, 'final').height) };
     const sourceHashes = await this.step('VALIDATING_INPUT', hashJson({ request, assets: [...assetPaths.values()] }), undefined, async () => {
       // Magic bytes, size, dimensions: fail before any LLM / TTS work (TC06).
-      for (const a of request.assets) await validateAssetFile(assetPaths.get(a.id)!, limits, a.id);
+      for (const a of request.assets) {
+        if (a.type === 'image') await validateAssetFile(assetPaths.get(a.id)!, limits, a.id);
+        else await validateMediaFile(assetPaths.get(a.id)!, a.type, this.mediaLimits(), a.id);
+      }
       if (request.preferences.musicPath) {
         const mp = resolveAsset(request.preferences.musicPath);
         if (!(await exists(mp))) throw new CoreError('validation', 'MUSIC_NOT_FOUND', `musicPath not found: ${request.preferences.musicPath}`, { retryable: false });
@@ -313,6 +323,10 @@ export class Pipeline {
       if (mem.availableMb < 900) this.manifest.warnings.push(`Only ${mem.availableMb} MB RAM available.`);
       await writeJson(this.p('logs', 'resources-start.json'), { freeDiskGb: Number(free.toFixed(2)), memory: mem, profile: this.profile.name });
     });
+
+    // Review mode: real footage / real voice / the reviewer's own notes drive the video.
+    const reviewMode = request.contentType === 'product_review' || request.assets.some((a) => a.type !== 'image') || !!request.information.reviewNotes?.length;
+    if (reviewMode) return this.executeReview(jobId, request, assetPaths, facts, limits, sourceHashes);
 
     // PROCESSING_ASSETS -----------------------------------------------------------------
     const assetsFile = this.p('assets', 'analysis.json');
@@ -485,7 +499,7 @@ export class Pipeline {
     // BUILDING_COMPOSITION ----------------------------------------------------------------
     const projFile = this.p('project.json');
     const recordedProject = this.manifest.stages.BUILDING_COMPOSITION?.outputHash;
-    const projectAssets: ProjectAsset[] = assets.map(({ id, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }) => ({ id, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }));
+    const projectAssets: ProjectAsset[] = assets.map(({ id, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }) => ({ id, kind: 'image', path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }));
     let musicTrack: { path: string; volume: number } | undefined;
     if (plan.music && request.preferences.musicPath) musicTrack = { path: resolveAsset(request.preferences.musicPath), volume: 0.22 };
     const project = await this.step(
@@ -517,6 +531,204 @@ export class Pipeline {
     // A silent preview (TTS unavailable) is already reported as DEGRADED; the audio gate applies
     // only when narration was actually produced.
     return this.renderAndValidate(projectOnDisk, request.preferences.renderer, wantVoice && narration.length > 0);
+  }
+
+  private mediaLimits(): MediaLimits {
+    return { ...DEFAULT_MEDIA_LIMITS, proxyLongSide: this.profile.name === 'HIGH' ? 1920 : 1280, proxyFps: 30 };
+  }
+
+  /**
+   * Review flow: the reviewer's real words are the spine of the video (recording / talking clip),
+   * or, without a recording, a first-person script made only of their own notes read by TTS.
+   */
+  private async executeReview(jobId: string, request: z.infer<typeof VideoGenerationRequest>, assetPaths: Map<string, string>, facts: Fact[], limits: { maxImageBytes: number; maxImagePixels: number; maxSide: number }, sourceHashes: string[]): Promise<JobResult> {
+    const o = this.opts;
+    const modelsDir = o.modelsDir ?? defaultModelsDir();
+    const mediaLimits = this.mediaLimits();
+    const quality = o.quality ?? (request.preferences.quality === 'draft' ? 'draft' : 'final');
+    const canvas = canvasFor(this.profile, request.aspectRatio, quality);
+
+    // PROCESSING_ASSETS: images normalised; clips proxied + scored; speech transcribed.
+    const assetsFile = this.p('assets', 'analysis.json');
+    type MediaRow = MediaAnalysis & { quality?: ClipQuality; transcriptPath?: string; speechWords?: number };
+    const analysed = await this.step(
+      'PROCESSING_ASSETS',
+      hashJson({ v: [ASSET_PROCESSOR_VERSION, MEDIA_INGEST_VERSION, ASR_VERSION], sourceHashes, assets: request.assets, limits, mediaLimits }),
+      assetsFile,
+      async (signal) => {
+        const images: AssetAnalysis[] = [];
+        const media: MediaRow[] = [];
+        const asr = new VietnameseAsr(modelsDir, this.profile.name === 'LOW' ? 2 : 4);
+        const asrOk = await asrAvailable(modelsDir);
+        for (const [i, a] of request.assets.entries()) {
+          this.progress('PROCESSING_ASSETS', i / request.assets.length, a.id);
+          if (a.type === 'image') {
+            images.push(await processAsset(a, assetPaths.get(a.id)!, this.p('assets'), limits));
+            continue;
+          }
+          const m: MediaRow = await ingestMedia(a, assetPaths.get(a.id)!, this.p('assets'), mediaLimits, signal);
+          const speechCandidate = a.type === 'audio' || a.role === 'talking' || a.role === 'voice' || (m.hasAudio && (m.meanVolumeDb ?? -99) > -38);
+          if (m.asrPath && speechCandidate) {
+            if (!asrOk) this.manifest.warnings.push(`Speech recognition model not installed: "${a.id}" cannot be used as the reviewer's voice (pnpm core:models install vi-zipformer).`);
+            else {
+              const tp = this.p('assets', `${a.id}-${m.sha256.slice(0, 12)}.transcript.json`);
+              const t = await asr.transcribe(m.asrPath, tp, signal);
+              m.transcriptPath = tp;
+              m.speechWords = t.words.length;
+            }
+          }
+          if (m.kind === 'video' && a.role !== 'talking') m.quality = await analyseClip(m.path, m.durationSeconds, { signal });
+          media.push(m);
+        }
+        markDuplicates(images);
+        await writeJson(assetsFile, { images, media });
+        return { images, media };
+      },
+      () => readJson<{ images: AssetAnalysis[]; media: MediaRow[] }>(assetsFile),
+    );
+    const { images, media } = analysed;
+
+    // GENERATING_CREATIVE_PLAN: pick the speech source and the edit style.
+    const planFile = this.p('review-plan.json');
+    const intent = extractIntent(request.prompt, request.preferences);
+    const style = (request.preferences.style ?? intent.style ?? 'energetic') as StylePresetName;
+    const plan = await this.step(
+      'GENERATING_CREATIVE_PLAN',
+      hashJson({ v: 'review-plan-2', request: { ...request, assets: undefined }, media: media.map((m) => [m.id, m.sha256, m.speechWords]), style }),
+      planFile,
+      async () => {
+        const candidates = media.filter((m) => (m.speechWords ?? 0) >= 6).sort((a, b) => (b.role === 'talking' ? 1 : 0) - (a.role === 'talking' ? 1 : 0) || (b.speechWords ?? 0) - (a.speechWords ?? 0));
+        const src = candidates[0];
+        const notes = request.information.reviewNotes ?? [];
+        let mode: 'aroll' | 'voice' | 'tts';
+        let script: string[] = [];
+        if (src) mode = src.kind === 'video' ? 'aroll' : 'voice';
+        else if (notes.length) {
+          mode = 'tts';
+          const name = facts.find((f) => f.id === 'name')?.value;
+          const price = facts.find((f) => f.id === 'price')?.value;
+          const cta = facts.find((f) => f.id === 'cta')?.value ?? 'Xem ở giỏ hàng';
+          // Only the reviewer's own statements + facts. No invented experience.
+          script = [...(name ? [`Cùng xem nhanh ${name} nhé.`] : []), ...notes.map((n) => n.trim().replace(/([^.!?…])$/, '$1.')), ...(price ? [`Giá ${price}.`] : []), `${cta.replace(/[.!]$/, '')} nhé!`];
+        } else throw new CoreError('validation', 'NO_REVIEW_SOURCE', 'Review mode needs a talking clip, a voice recording (with speech) or information.reviewNotes', { retryable: false });
+        if (mode === 'tts') this.manifest.warnings.push('No recording of the reviewer: their notes are read by a synthetic voice. Record your own voice for a more natural review.');
+        const out = { mode, sourceAssetId: src?.id, style, script, intent: intent.matched };
+        await writeJson(planFile, out);
+        return out;
+      },
+      () => readJson<{ mode: 'aroll' | 'voice' | 'tts'; sourceAssetId?: string; style: StylePresetName; script: string[]; intent: string[] }>(planFile),
+    );
+    this.manifest.warnings.push(...intent.warnings);
+
+    // GENERATING_STORYBOARD: fact guard on every line we write ourselves.
+    await this.step('GENERATING_STORYBOARD', hashJson({ plan }), undefined, async () => {
+      for (const line of plan.script) {
+        const n = unsupportedNumbers(line, facts, [String(request.durationSeconds)]);
+        if (n.length) throw new CoreError('validation', 'UNSUPPORTED_FACT', `"${line}" contains ${n.join(', ')} which is not in information`, { retryable: false });
+      }
+    });
+
+    // GENERATING_VOICE: real voice = nothing to synthesise; notes = one continuous TTS take.
+    const voiceFile = this.p('audio', 'review-voice.json');
+    type VoiceOut = { audioPath: string; words: Transcript['words']; speech: { start: number; end: number }[]; durationSeconds: number; kind: 'speech' | 'narration' };
+    const voiceOut = await this.step<VoiceOut>(
+      'GENERATING_VOICE',
+      hashJson({ plan, v: 'review-voice-1' }),
+      voiceFile,
+      async (signal) => {
+        if (plan.mode !== 'tts') {
+          const src = media.find((m) => m.id === plan.sourceAssetId)!;
+          const tr = await readJson<Transcript>(src.transcriptPath!);
+          const out = { audioPath: src.audioPath!, words: tr.words, speech: tr.speech, durationSeconds: src.durationSeconds, kind: 'speech' as const };
+          await writeJson(voiceFile, out);
+          return out;
+        }
+        const voice = await this.chooseVoice(request);
+        if (!voice.provider) throw new CoreError('provider', 'TTS_UNAVAILABLE', `No TTS available: ${voice.reason}`, { retryable: false });
+        await ensureDir(this.p('audio'));
+        const parts: string[] = [];
+        const words: Transcript['words'] = [];
+        const speech: { start: number; end: number }[] = [];
+        let t = 0.15;
+        const gap = 0.24;
+        for (const [i, line] of plan.script.entries()) {
+          const r = await voice.provider.synthesize({ id: `line-${i}`, text: line, spokenText: normalizeVi(line), language: request.language, speed: 1.04 }, this.p('audio'), { ...this.ctx, signal });
+          parts.push(r.path);
+          // Written words spread over the clip by length (the text is known exactly).
+          const ws = line.split(/\s+/).filter(Boolean);
+          const total = ws.reduce((a, w) => a + w.length + 1, 0);
+          let acc = 0;
+          for (const w of ws) {
+            const s = t + 0.06 + ((r.durationSeconds - 0.12) * acc) / total;
+            acc += w.length + 1;
+            words.push({ text: w, start: Number(s.toFixed(3)), end: Number((t + 0.06 + ((r.durationSeconds - 0.12) * acc) / total).toFixed(3)) });
+          }
+          speech.push({ start: t, end: t + r.durationSeconds });
+          t += r.durationSeconds + gap;
+        }
+        await voice.provider.dispose?.();
+        const wav = this.p('audio', 'review-tts.wav');
+        const filter = parts.map((_, i) => `[${i}:a]aresample=48000,aformat=channel_layouts=mono,apad=pad_dur=${gap}[p${i}]`).join(';') + `;anullsrc=r=48000:cl=mono,atrim=0:0.15[lead];[lead]${parts.map((_, i) => `[p${i}]`).join('')}concat=n=${parts.length + 1}:v=0:a=1[out]`;
+        await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...parts.flatMap((p) => ['-i', p]), '-filter_complex', filter, '-map', '[out]', '-c:a', 'pcm_s16le', wav], { signal, timeoutMs: 120_000 });
+        const out = { audioPath: wav, words, speech, durationSeconds: await audioDuration(wav), kind: 'narration' as const };
+        await writeJson(voiceFile, out);
+        if (voice.note) this.manifest.warnings.push(voice.note);
+        return out;
+      },
+      () => readJson<VoiceOut>(voiceFile),
+    );
+
+    // ALIGNING_TIMELINE: cut list from the words + edit decision list (shots, overlays).
+    const editFile = this.p('edit.json');
+    const spineFile = this.p('spine.json');
+    const edit = await this.step(
+      'ALIGNING_TIMELINE',
+      hashJson({ v: 'review-edit-4', voiceOut, plan, facts, images: images.map((a) => [a.id, a.sha256, a.role, a.description]), media: media.map((m) => [m.id, m.sha256, m.role, m.description]), d: request.durationSeconds }),
+      editFile,
+      async () => {
+        const spine = buildSpine(plan.sourceAssetId ?? 'tts', voiceOut.words, facts, plan.mode === 'tts' ? 999 : request.durationSeconds, voiceOut.durationSeconds, voiceOut.speech);
+        if (!spine.segments.length) throw new CoreError('validation', 'NO_SPEECH', 'No usable speech in the recording', { retryable: false });
+        const heroImg = images.find((a) => a.isCutout) ?? images.find((a) => /front|hero/.test(a.role ?? '')) ?? images[0];
+        const e = planReviewEdit({ spine, mode: plan.mode, arollAssetId: plan.mode === 'aroll' ? plan.sourceAssetId : undefined, broll: brollFrom(images, media, plan.mode === 'aroll' ? plan.sourceAssetId : undefined), facts, contentType: request.contentType, endCardAssetId: heroImg?.id, ctaDefault: request.language === 'vi-VN' ? 'Xem ở giỏ hàng' : 'Tap the cart' });
+        await writeJson(spineFile, spine);
+        await writeJson(editFile, e);
+        return e;
+      },
+      () => readJson<ReviewEdit>(editFile),
+    );
+    const spine = await readJson<Spine>(spineFile);
+    this.manifest.warnings.push(...edit.warnings);
+
+    // GENERATING_CAPTIONS is part of composition here (word timing comes from the spine).
+    this.manifest.stages.GENERATING_CAPTIONS = { status: 'skipped', attempts: 0, note: 'word captions built from the speech spine in BUILDING_COMPOSITION' };
+
+    // BUILDING_COMPOSITION
+    const projFile = this.p('project.json');
+    const projectAssets: ProjectAsset[] = [
+      ...images.map(({ id, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }) => ({ id, kind: 'image' as const, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description })),
+      ...media.filter((m) => m.kind === 'video').map((m) => ({ id: m.id, kind: 'video' as const, path: m.path, durationSeconds: m.durationSeconds, audioPath: m.audioPath, sourcePath: m.sourcePath, sha256: m.sha256, width: m.width, height: m.height, hasAlpha: false, isCutout: false, dominantColor: '#000000', role: m.role, description: m.description })),
+    ];
+    const project = await this.step(
+      'BUILDING_COMPOSITION',
+      hashJson({ v: [REVIEW_COMPOSE_VERSION, LAYOUT_VERSION], edit, spine, canvas, style: plan.style, assets: projectAssets.map((a) => [a.id, a.sha256, a.path]), captions: request.preferences.captions }),
+      projFile,
+      async () => {
+        const proj = await composeReview({ projectId: jobId, canvas, language: request.language, platform: request.preferences.platform, style: plan.style, mood: intent.colorMood, edit, spine, speechAudioPath: voiceOut.audioPath, speechKind: voiceOut.kind, assets: projectAssets, facts, captions: request.preferences.captions, fontsDir: o.fontsDir });
+        const v = validateProject(proj);
+        if (!v.ok) throw new CoreError('validation', 'COMPOSITION_INVALID', v.issues.filter((i) => i.level === 'error').map((i) => `${i.path}: ${i.message}`).join('; '), { retryable: false });
+        await writeJson(projFile, proj);
+        if (proj.captionTracks[0]) {
+          await atomicWrite(this.p('captions', 'captions.srt'), toSrt(proj, proj.captionTracks[0]));
+          await atomicWrite(this.p('captions', 'captions.ass'), toAss(proj, proj.captionTracks[0], o.fontsDir));
+        }
+        return proj;
+      },
+      async () => VideoProject.parse(await readJson(projFile)),
+    );
+    const projectOnDisk = VideoProject.parse(await readJson(projFile));
+    this.manifest.warnings.push(...projectOnDisk.meta.warnings);
+    if (plan.mode !== 'tts') this.manifest.warnings.push('Captions come from automatic speech recognition: check their spelling. To fix a word, edit its "text" in spine.json and run: pnpm core:generate --job <id> --from BUILDING_COMPOSITION');
+    return this.renderAndValidate(projectOnDisk, 'ffmpeg', true);
   }
 
   /** RENDERING + VALIDATING_OUTPUT (also used by `core:render --project`). */

@@ -10,7 +10,7 @@ import { FIXTURES } from '../helpers.js';
 
 const req = (file: string) => VideoGenerationRequest.parse(JSON.parse(readFileSync(path.join(FIXTURES, file), 'utf8')));
 const fakeAssets = (r: ReturnType<typeof req>): AssetAnalysis[] =>
-  r.assets.map((a, i) => ({ id: a.id, path: a.path, sourcePath: a.path, sha256: String(i), width: 1000, height: 1000, hasAlpha: a.id === 'cutout', isCutout: a.id === 'cutout', dominantColor: '#222222', role: a.role, description: a.description, orientation: 'square', aspectRatio: 1, format: 'jpeg', thumbPath: '', dHash: String(i).padStart(16, '0'), lowResolution: false }));
+  r.assets.map((a, i) => ({ id: a.id, kind: 'image' as const, path: a.path, sourcePath: a.path, sha256: String(i), width: 1000, height: 1000, hasAlpha: a.id === 'cutout', isCutout: a.id === 'cutout', dominantColor: '#222222', role: a.role, description: a.description, orientation: 'square', aspectRatio: 1, format: 'jpeg', thumbPath: '', dHash: String(i).padStart(16, '0'), lowResolution: false }));
 
 async function planFor(file: string) {
   const r = req(file);

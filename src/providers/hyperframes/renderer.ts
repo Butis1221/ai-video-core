@@ -70,7 +70,10 @@ export class HyperFramesRenderer implements VideoRenderer {
   }
 
   async validate(project: VideoProject): Promise<ValidationResult> {
-    return validateProject(project);
+    const v = validateProject(project);
+    if (project.scenes.some((s) => s.elements.some((e) => e.type === 'video')))
+      v.issues.push({ level: 'error', path: 'scenes', message: 'video footage is not supported by the HyperFrames adapter yet (use the FFmpeg renderer)' });
+    return { ok: !v.issues.some((i) => i.level === 'error'), issues: v.issues };
   }
 
   /** Build the HTML composition (exported for tests and for `core:preview --html`). */
@@ -149,6 +152,8 @@ export class HyperFramesRenderer implements VideoRenderer {
         const plate = el.plate ? `background:${el.plate.color}; border-radius:${Math.min(el.plate.radius, b.h / 2)}px; padding:${el.plate.paddingY}px ${el.plate.paddingX}px; box-sizing:border-box;` : '';
         const fam = `'${f.family}'`;
         inner = `<div style="width:100%; height:100%; ${plate} font-family:${fam}; font-weight:${f.weight}; font-size:${f.sizePx}px; line-height:${n(f.sizePx * f.lineHeight)}px; letter-spacing:${n(f.letterSpacingEm)}em; color:${el.color}; text-align:${el.align}; ${f.uppercase ? 'text-transform:uppercase;' : ''} ${el.strike ? 'text-decoration: line-through;' : ''} font-variant-numeric: lining-nums; overflow-wrap:anywhere; white-space:normal;">${esc(el.content)}</div>`;
+      } else if (el.type === 'video') {
+        inner = ''; // video elements are rejected in validate(): FFmpeg renders footage
       } else {
         const bg =
           el.kind === 'scrim'

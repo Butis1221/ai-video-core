@@ -14,6 +14,8 @@ export interface Layer {
   element: Element;
   /** Extra pixels around the element box baked into the PNG (shadow, blur). */
   pad: number;
+  /** Real footage: `file` is the clip proxy, read from `inSeconds` (no PNG raster). */
+  video?: { inSeconds: number; srcW: number; srcH: number };
 }
 
 const svg = (w: number, h: number, body: string) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>`);
@@ -145,6 +147,12 @@ async function shapeLayer(el: ShapeElement, file: string): Promise<Omit<Layer, '
 export async function renderLayers(elements: Element[], ctx: { canvas: { width: number; height: number }; assets: Map<string, ProjectAsset>; fontsDir: string; dir: string }): Promise<Layer[]> {
   const out: Layer[] = [];
   for (const el of elements) {
+    if (el.type === 'video') {
+      const a = ctx.assets.get(el.assetId);
+      if (!a) continue;
+      out.push({ file: a.path, x: el.box.x, y: el.box.y, w: el.box.w, h: el.box.h, pad: 0, element: el, video: { inSeconds: el.inSeconds, srcW: a.width, srcH: a.height } });
+      continue;
+    }
     const asset = el.type === 'image' ? ctx.assets.get(el.assetId) : undefined;
     const key = hashJson({ v: 'layer-2', el: { ...el, enter: undefined, id: undefined }, asset: asset ? [asset.sha256, asset.path, asset.width, asset.height] : undefined, canvas: ctx.canvas }).slice(0, 16);
     const file = path.join(ctx.dir, `${el.type}-${key}.png`);

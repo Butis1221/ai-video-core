@@ -16,11 +16,32 @@ tokens, renders, then checks the result (decode, duration, black frames, audio c
 numbers or claims) and writes a contact sheet for review. Every stage's output is a JSON file you
 can edit; re-running reuses everything that did not change.
 
+## Review mode (real people, real words) — v2
+When the request contains clips or recordings (or `information.reviewNotes`, or
+`contentType: "product_review"`), the video is built around the reviewer:
+
+| You provide | The core does |
+|---|---|
+| A clip of you talking about the product (`"role": "talking"`) | Transcribes it offline, drops fillers / retakes / long pauses (jump cuts with punch-in), keeps the hook, the price and your conclusion if it is too long |
+| Product clips (unboxing, demo, close-up, shop/brand footage) and photos | Picks the sharpest window of each clip and cuts it in when your sentence talks about it |
+| A voice memo instead of a talking clip (`"type": "audio"`) | Same spine; visuals are all clips / photos |
+| Only written notes (`information.reviewNotes`) | Reads your notes in one continuous synthetic take (reported; record your voice for a natural result) |
+| Facts (`name`, `price`, `features`) | Name hook, price tag when you say the price, feature labels on matching footage, end card with price + CTA, word-by-word captions |
+
+```bash
+pnpm core:models install vi-zipformer        # offline Vietnamese speech recognition (~75 MB)
+pnpm core:generate --input fixtures/review-demo/request.json
+```
+Human review: fix a misheard word in `workspace/<job>/spine.json` (or swap a B-roll in `edit.json`)
+and run `pnpm core:generate --job <job> --from BUILDING_COMPOSITION` (or `--from ALIGNING_TIMELINE`).
+`fixtures/review-demo` is a **test** made of CC BY sample footage and a synthetic voice; it is not a review.
+
 ## Requirements
 - Node.js >= 20 (>= 22.19 for the optional HyperFrames renderer), pnpm
 - FFmpeg + FFprobe with libx264, libass, libfreetype (`brew install ffmpeg` / `apt install ffmpeg`)
 - ~400 MB disk (node_modules ~280 MB incl. the optional HyperFrames, voice ~80 MB)
 - Optional: Ollama + a small model (`qwen3:1.7b`) for natural-language planning; Chrome for HyperFrames
+- Review mode: the speech recognition model (`pnpm core:models install vi-zipformer`)
 
 ## Setup
 ```bash

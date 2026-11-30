@@ -94,7 +94,7 @@ async function buildProject(ctx: Ctx, name: 'A' | 'B' | 'C', work: string): Prom
     }
   }
   const timeline = alignTimeline(sb, narration, { fps: canvas.fps, targetSeconds: name === 'A' ? 5 : 15, pacing: 'medium', maxSeconds: 30 });
-  return composeProject({ projectId: `bench-${name}`, canvas, language: 'vi-VN', platform: 'generic', plan: { style: name === 'A' ? 'premium' : 'minimal', colorMood: name === 'A' ? 'dark' : 'light' }, storyboard: sb, timeline, assets: assets.map(({ id, path: p, sourcePath, sha256, width, height, hasAlpha, isCutout, dominantColor }) => ({ id, path: p, sourcePath, sha256, width, height, hasAlpha, isCutout, dominantColor })), facts, captions: name === 'B', fontsDir: ctx.fonts });
+  return composeProject({ projectId: `bench-${name}`, canvas, language: 'vi-VN', platform: 'generic', plan: { style: name === 'A' ? 'premium' : 'minimal', colorMood: name === 'A' ? 'dark' : 'light' }, storyboard: sb, timeline, assets: assets.map(({ id, path: p, sourcePath, sha256, width, height, hasAlpha, isCutout, dominantColor }) => ({ id, kind: 'image' as const, path: p, sourcePath, sha256, width, height, hasAlpha, isCutout, dominantColor })), facts, captions: name === 'B', fontsDir: ctx.fonts });
 }
 
 interface RenderRun {

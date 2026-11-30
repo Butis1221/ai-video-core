@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "prompt": "Video review chân thật, năng động, giữ lời người review, chèn cảnh sản phẩm khi nhắc tới.",
+  "contentType": "product_review",
+  "language": "vi-VN",
+  "durationSeconds": 20,
+  "aspectRatio": "9:16",
+  "assets": [
+    {
+      "id": "bottles",
+      "type": "video",
+      "path": "./assets/bottles.mp4",
+      "role": "closeup",
+      "description": "Ba chai nước, nắp vặn màu xanh, nhỏ gọn"
+    },
+    {
+      "id": "aisle",
+      "type": "video",
+      "path": "./assets/aisle.mp4",
+      "role": "lifestyle",
+      "description": "Khách đi mua đồ trong siêu thị"
+    },
+    {
+      "id": "photo",
+      "type": "image",
+      "path": "./assets/bottle-photo.jpg",
+      "role": "front",
+      "description": "Chai nước Test A1"
+    }
+  ],
+  "information": {
+    "name": "Chai nước Test A1",
+    "price": "12.000 VND",
+    "features": [
+      "Nắp vặn màu xanh",
+      "Nhỏ gọn, dễ mang theo"
+    ],
+    "reviewNotes": [
+      "Chai nhỏ gọn, bỏ túi xách rất dễ mang theo.",
+      "Nắp vặn màu xanh đóng chặt, không bị đổ.",
+      "Mua ở siêu thị gần nhà."
+    ]
+  },
+  "preferences": {
+    "voice": "auto",
+    "captions": true,
+    "platform": "tiktok"
+  }
+}

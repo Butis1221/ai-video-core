@@ -62,9 +62,9 @@ export async function composeProject(input: ComposeInput): Promise<VideoProject>
   const audioTracks: AudioTrack[] = [];
   for (const ts of timeline.scenes) {
     if (!ts.narration) continue;
-    audioTracks.push({ id: `voice-${ts.id}`, kind: 'narration', path: ts.narration.path, startFrame: ts.narration.startFrame, durationFrames: ts.narration.durationFrames, volume: 1, sceneId: ts.id, duck: false });
+    audioTracks.push({ id: `voice-${ts.id}`, kind: 'narration', sourceInSeconds: 0, fadeMs: 0, path: ts.narration.path, startFrame: ts.narration.startFrame, durationFrames: ts.narration.durationFrames, volume: 1, sceneId: ts.id, duck: false });
   }
-  if (input.music) audioTracks.push({ id: 'music', kind: 'music', path: input.music.path, startFrame: 0, durationFrames: timeline.totalFrames, volume: input.music.volume, duck: true });
+  if (input.music) audioTracks.push({ id: 'music', kind: 'music', sourceInSeconds: 0, fadeMs: 0, path: input.music.path, startFrame: 0, durationFrames: timeline.totalFrames, volume: input.music.volume, duck: true });
 
   const captionTracks: CaptionTrack[] = [];
   if (captionsOn) captionTracks.push(input.captionTrack ?? buildCaptionTrack(timeline, style, canvas, safeArea, input.facts.filter((f) => f.kind === 'name' || f.kind === 'brand' || f.kind === 'price').map((f) => f.value)));
@@ -90,5 +90,5 @@ export function buildCaptionTrack(timeline: Timeline, style: VideoProject['style
   const cs = captionStyle(style, canvas, safeArea.bottom, safeArea.left, safeArea.right);
   const maxChars = Math.max(14, Math.floor((canvas.width - cs.marginXPx * 2) / (cs.sizePx * 0.52)));
   const cues = timeline.scenes.flatMap((ts) => (ts.narration ? timePhrases(splitPhrases(ts.narration.text, maxChars, keepTogether), ts.narration.startFrame, ts.narration.durationFrames, ts.id) : []));
-  return { id: 'captions', granularity: 'phrase', cues, style: cs };
+  return { id: 'captions', granularity: 'phrase', source: 'script', cues, style: cs };
 }

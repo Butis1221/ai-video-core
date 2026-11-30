@@ -56,6 +56,27 @@ export const TextElement = z.object({
 });
 export type TextElement = z.infer<typeof TextElement>;
 
+/** A segment of a source clip placed on the canvas (real footage). */
+export const VideoElement = z.object({
+  id: z.string(),
+  type: z.literal('video'),
+  assetId: z.string(),
+  /** Where the segment starts in the source clip (seconds); length = scene length. */
+  inSeconds: z.number().min(0),
+  box: Box,
+  /** cover = fill and crop; contain = letterbox on the scene background; blurfill = contain over a blurred copy. */
+  fit: z.enum(['cover', 'contain', 'blurfill']),
+  /** Constant punch-in (1 = none). Alternating 1.0 / 1.08 hides jump cuts in talking footage. */
+  zoom: z.number().min(1).max(1.6).default(1),
+  /** Focus point for cover crops (0..1 of the source frame). */
+  focusX: z.number().min(0).max(1).default(0.5),
+  focusY: z.number().min(0).max(1).default(0.42),
+  radius: z.number().min(0).default(0),
+  enter: EnterAnimation,
+  motion: z.object({ preset: ImageMotion, intensity: z.number().min(0).max(0.3) }),
+});
+export type VideoElement = z.infer<typeof VideoElement>;
+
 export const ShapeElement = z.object({
   id: z.string(),
   type: z.literal('shape'),
@@ -69,7 +90,7 @@ export const ShapeElement = z.object({
 });
 export type ShapeElement = z.infer<typeof ShapeElement>;
 
-export const Element = z.discriminatedUnion('type', [ImageElement, TextElement, ShapeElement]);
+export const Element = z.discriminatedUnion('type', [ImageElement, VideoElement, TextElement, ShapeElement]);
 export type Element = z.infer<typeof Element>;
 
 export const Background = z.object({
@@ -95,8 +116,13 @@ export type Scene = z.infer<typeof Scene>;
 
 export const ProjectAsset = z.object({
   id: z.string(),
-  /** Normalised image inside the job workspace (PNG/JPEG, orientation fixed). */
+  kind: z.enum(['image', 'video', 'audio']).default('image'),
+  /** Normalised media inside the job workspace (image: PNG/JPEG; video: CFR H.264 proxy; audio: WAV). */
   path: z.string(),
+  /** Video / audio length in seconds. */
+  durationSeconds: z.number().optional(),
+  /** Extracted 48 kHz audio of a clip or recording (speech source). */
+  audioPath: z.string().optional(),
   sourcePath: z.string(),
   sha256: z.string(),
   width: z.number().int(),
@@ -112,8 +138,13 @@ export type ProjectAsset = z.infer<typeof ProjectAsset>;
 
 export const AudioTrack = z.object({
   id: z.string(),
-  kind: z.enum(['narration', 'music']),
+  /** narration = TTS / supplied narration; speech = a cut from a real recording; music; source = clip sound. */
+  kind: z.enum(['narration', 'speech', 'music', 'source']),
   path: z.string(),
+  /** Offset into the source file (cuts from a longer recording). */
+  sourceInSeconds: z.number().min(0).default(0),
+  /** Short fades at both ends to avoid clicks at jump cuts. */
+  fadeMs: z.number().min(0).max(500).default(0),
   startFrame: z.number().int().min(0),
   durationFrames: z.number().int().positive(),
   volume: z.number().min(0).max(2),
@@ -123,13 +154,23 @@ export const AudioTrack = z.object({
 });
 export type AudioTrack = z.infer<typeof AudioTrack>;
 
-export const CaptionCue = z.object({ startFrame: z.number().int().min(0), endFrame: z.number().int().positive(), text: z.string().min(1), sceneId: z.string().optional() });
+export const CaptionWord = z.object({ startFrame: z.number().int().min(0), endFrame: z.number().int().positive(), text: z.string() });
+export const CaptionCue = z.object({
+  startFrame: z.number().int().min(0),
+  endFrame: z.number().int().positive(),
+  text: z.string().min(1),
+  sceneId: z.string().optional(),
+  /** Word timing from speech recognition (granularity 'word'): enables the active-word highlight. */
+  words: z.array(CaptionWord).optional(),
+});
 export type CaptionCue = z.infer<typeof CaptionCue>;
 
 export const CaptionTrack = z.object({
   id: z.string(),
   /** 'phrase' timing is estimated from measured audio length, not word-aligned. */
   granularity: z.enum(['phrase', 'word']),
+  /** script = text we wrote (fact-checked); speech = what the reviewer actually said (flagged, not rewritten). */
+  source: z.enum(['script', 'speech']).default('script'),
   cues: z.array(CaptionCue),
   style: z.object({
     fontFamily: z.string(),
@@ -138,6 +179,8 @@ export const CaptionTrack = z.object({
     color: z.string(),
     outlineColor: z.string(),
     plateColor: z.string().optional(),
+    /** Colour of the word being spoken (word-level captions). */
+    highlightColor: z.string().optional(),
     /** Distance of the caption baseline block from the bottom edge (safe area). */
     marginBottomPx: z.number().min(0),
     marginXPx: z.number().min(0),
@@ -236,7 +279,13 @@ export function validateProject(input: unknown): ValidationResult & { project?: 
       const ep = `${sp}.elements.${j}`;
       if (elIds.has(e.id)) err(`${ep}.id`, `duplicate element id ${e.id} in ${s.id}`);
       elIds.add(e.id);
-      if (e.type === 'image' && !assetIds.has(e.assetId)) err(`${ep}.assetId`, `unknown asset "${e.assetId}"`);
+      if ((e.type === 'image' || e.type === 'video') && !assetIds.has(e.assetId)) err(`${ep}.assetId`, `unknown asset "${e.assetId}"`);
+      if (e.type === 'video') {
+        const a = p.assets.find((x) => x.id === e.assetId);
+        if (a && a.kind !== 'video') err(`${ep}.assetId`, `asset "${e.assetId}" is not a video`);
+        const need = e.inSeconds + s.durationFrames / p.canvas.fps;
+        if (a?.durationSeconds !== undefined && need > a.durationSeconds + 0.05) err(`${ep}.inSeconds`, `segment ${e.inSeconds.toFixed(2)}-${need.toFixed(2)} s is past the end of "${e.assetId}" (${a.durationSeconds.toFixed(2)} s)`);
+      }
       if (e.enter.delayFrames + e.enter.durationFrames > s.durationFrames) err(`${ep}.enter`, `entrance (${e.enter.delayFrames}+${e.enter.durationFrames}f) ends after the scene (${s.durationFrames}f)`);
       const b = e.box;
       if (b.x < -b.w || b.y < -b.h || b.x > p.canvas.width || b.y > p.canvas.height) err(`${ep}.box`, 'element is entirely off-canvas');
@@ -252,9 +301,9 @@ export function validateProject(input: unknown): ValidationResult & { project?: 
 
   p.audioTracks.forEach((a, i) => {
     if (a.startFrame >= p.durationFrames) err(`audioTracks.${i}`, `audio ${a.id} starts after the video ends`);
-    if (a.kind === 'narration' && a.startFrame + a.durationFrames > p.durationFrames) err(`audioTracks.${i}`, `narration ${a.id} is cut off by the end of the video`);
+    if ((a.kind === 'narration' || a.kind === 'speech') && a.startFrame + a.durationFrames > p.durationFrames) err(`audioTracks.${i}`, `narration ${a.id} is cut off by the end of the video`);
   });
-  const narr = p.audioTracks.filter((a) => a.kind === 'narration').sort((a, b) => a.startFrame - b.startFrame);
+  const narr = p.audioTracks.filter((a) => a.kind === 'narration' || a.kind === 'speech').sort((a, b) => a.startFrame - b.startFrame);
   for (let k = 1; k < narr.length; k++) {
     const prev = narr[k - 1]!;
     const cur = narr[k]!;
