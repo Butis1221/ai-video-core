@@ -28,9 +28,23 @@ When the request contains clips or recordings (or `information.reviewNotes`, or
 | Only written notes (`information.reviewNotes`) | Reads your notes in one continuous synthetic take (reported; record your voice for a natural result) |
 | Facts (`name`, `price`, `features`) | Name hook, price tag when you say the price, feature labels on matching footage, end card with price + CTA, word-by-word captions |
 
+### Filming a real review (recommended)
+The video is only as real as the footage: a person must talk on camera with their own voice and
+handle the product. The core plans the shoot and checks the result:
+
 ```bash
 pnpm core:models install vi-zipformer        # offline Vietnamese speech recognition (~75 MB)
-pnpm core:generate --input fixtures/review-demo/request.json
+pnpm core:models install face                # YuNet face detector (0.2 MB) for lip-sync checks + face framing
+pnpm core:shotlist --input my-product/request.json            # -> my-product/shotlist.md (kịch bản quay)
+# film the clips on a phone, copy them to my-product/clips/
+pnpm core:shotlist --input my-product/request.json --clips clips   # -> request.filmed.json, lists missing shots
+pnpm core:generate --input my-product/request.filmed.json
+```
+A "talking" clip whose mouth does not move with its voice (dubbed / voice-over) is never shown as
+the reviewer on camera: its audio becomes voice-over and a warning says why (ADR 0010).
+
+```bash
+pnpm core:generate --input fixtures/review-demo/request.json   # test fixture (dubbed clip: rejected as on-camera)
 ```
 Human review: fix a misheard word in `workspace/<job>/spine.json` (or swap a B-roll in `edit.json`)
 and run `pnpm core:generate --job <job> --from BUILDING_COMPOSITION` (or `--from ALIGNING_TIMELINE`).

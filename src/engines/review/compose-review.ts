@@ -9,7 +9,7 @@ import type { StylePresetName } from '../../core/domain/request.js';
 import type { Overlay, ReviewEdit, Shot } from './review-planner.js';
 import { findSpan, spokenTokens, type Spine } from './speech-spine.js';
 
-export const REVIEW_COMPOSE_VERSION = 'review-compose-2';
+export const REVIEW_COMPOSE_VERSION = 'review-compose-3';
 
 interface Ctx {
   canvas: { width: number; height: number; fps: number };
@@ -162,7 +162,7 @@ export async function composeReview(input: {
       } else background = { kind: 'gradient', colors: [style.colors.background, style.colors.backgroundAlt], angleDeg: 160 };
     } else if (sh.visual.kind === 'aroll' || sh.visual.kind === 'clip') {
       const v = sh.visual;
-      elements.push({ id: `${i}-v`, type: 'video', assetId: v.assetId, inSeconds: Number((v.srcAt + (tA - sh.start)).toFixed(3)), box: full, fit: v.kind === 'aroll' ? 'cover' : v.fit, zoom: v.kind === 'aroll' ? v.zoom : 1, focusX: 0.5, focusY: v.kind === 'aroll' ? 0.38 : 0.5, radius: 0, enter: none, motion: { preset: 'none', intensity: 0 } });
+      elements.push({ id: `${i}-v`, type: 'video', assetId: v.assetId, inSeconds: Number((v.srcAt + (tA - sh.start)).toFixed(3)), box: full, fit: v.kind === 'aroll' ? 'cover' : v.fit, zoom: v.kind === 'aroll' ? v.zoom : 1, focusX: v.kind === 'aroll' ? (v.focusX ?? 0.5) : 0.5, focusY: v.kind === 'aroll' ? (v.focusY ?? 0.38) : 0.5, radius: 0, enter: none, motion: { preset: 'none', intensity: 0 } });
     } else {
       const asset = ctx.assets.get(sh.visual.assetId);
       if (asset) {

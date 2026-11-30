@@ -23,6 +23,9 @@ Read `docs/architecture.md` and `docs/adr/` first. The original product brief is
 | `engines/assets/*` | `ASSET_PROCESSOR_VERSION` |
 | `providers/ffmpeg/*` | `FFMPEG_RENDERER_VERSION` |
 | `providers/hyperframes/*` | `HYPERFRAMES_RENDERER_VERSION` |
+| `engines/review/compose-review.ts` | `REVIEW_COMPOSE_VERSION` |
+| `engines/media/lipsync.ts`, `providers/vision/*` | `'lipsync-N'` in the PROCESSING_ASSETS hash (pipeline.ts) |
+| review plan / edit logic | `'review-plan-N'` / `'review-edit-N'` (pipeline.ts) |
 
 Forgetting this makes `core:generate --job` reuse stale stage output (it happened during development).
 

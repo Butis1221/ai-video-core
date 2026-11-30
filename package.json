@@ -12,7 +12,8 @@
     "core:preview": "tsx src/cli/index.ts preview",
     "core:validate": "tsx src/cli/index.ts validate",
     "core:restyle": "tsx src/cli/index.ts restyle",
-    "core:models": "tsx src/cli/index.ts models"
+    "core:models": "tsx src/cli/index.ts models",
+    "core:shotlist": "tsx src/cli/index.ts shotlist"
   },
   "author": "",
   "license": "UNLICENSED",
@@ -35,6 +36,7 @@
     "node": ">=20"
   },
   "optionalDependencies": {
-    "hyperframes": "0.10.1"
+    "hyperframes": "0.10.1",
+    "onnxruntime-web": "1.23.2"
   }
 }

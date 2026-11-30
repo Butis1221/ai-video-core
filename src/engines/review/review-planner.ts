@@ -11,7 +11,7 @@ import { type Spine, type Sentence, findSpan, spokenTokens } from './speech-spin
  * (clips / photos) chosen by what the sentence talks about. Overlays only show facts.
  */
 export type Visual =
-  | { kind: 'aroll'; assetId: string; srcAt: number; zoom: number }
+  | { kind: 'aroll'; assetId: string; srcAt: number; zoom: number; focusX?: number; focusY?: number }
   | { kind: 'clip'; assetId: string; srcAt: number; fit: 'cover' | 'blurfill' }
   | { kind: 'photo'; assetId: string; motion: 'slow_zoom_in' | 'slow_zoom_out' | 'pan_left' | 'pan_right' };
 
@@ -229,9 +229,9 @@ export function planReviewEdit(input: {
   return { version: '1.0', mode: input.mode, durationSeconds: Number(total.toFixed(3)), shots: merged, overlays, endCard, warnings };
 }
 
-export function brollFrom(images: AssetAnalysis[], media: (MediaAnalysis & { quality?: ClipQuality })[], arollId?: string): BrollCandidate[] {
+export function brollFrom(images: AssetAnalysis[], media: (MediaAnalysis & { quality?: ClipQuality })[], arollId?: string, exclude: string[] = []): BrollCandidate[] {
   return [
-    ...media.filter((m) => m.kind === 'video' && m.id !== arollId).map((m) => ({ id: m.id, kind: 'clip' as const, role: m.role ?? 'demo', description: m.description, durationSeconds: m.durationSeconds, quality: m.quality, landscape: m.width > m.height * 1.1 })),
+    ...media.filter((m) => m.kind === 'video' && m.id !== arollId && !exclude.includes(m.id)).map((m) => ({ id: m.id, kind: 'clip' as const, role: m.role ?? 'demo', description: m.description, durationSeconds: m.durationSeconds, quality: m.quality, landscape: m.width > m.height * 1.1 })),
     ...images.filter((a) => !a.duplicateOf).map((a) => ({ id: a.id, kind: 'photo' as const, role: inferRole(a), description: a.description, landscape: a.orientation === 'landscape', isCutout: a.isCutout })),
   ];
 }

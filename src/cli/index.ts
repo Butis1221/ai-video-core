@@ -10,6 +10,10 @@ import { VideoProject } from '../core/domain/project.js';
 import { FfmpegQualityValidator } from '../engines/validation/quality-validator.js';
 import { defaultModelsDir, installVoice, knownVoices, voiceInstalled } from '../providers/sherpa/voices.js';
 import { asrAvailable, installAsr } from '../providers/sherpa/asr.js';
+import { faceModelInstalled, installFaceModel } from '../providers/vision/face.js';
+import { assetsFromFolder, buildShotList, missingShots, shotListMarkdown } from '../engines/review/shotlist.js';
+import { VideoGenerationRequest } from '../core/domain/request.js';
+import { atomicWrite } from '../infrastructure/filesystem/safe.js';
 import { resolveProfile, type ProfileName } from '../core/config/profiles.js';
 import { FfmpegRenderer } from '../providers/ffmpeg/renderer.js';
 import { HyperFramesRenderer } from '../providers/hyperframes/renderer.js';
@@ -21,7 +25,8 @@ const FONTS = path.join(ROOT, 'assets', 'fonts');
 const HELP = `ai-video-core CLI
 
   pnpm core:doctor                                   hardware + tools report -> reports/hardware-report.{json,md}
-  pnpm core:models [list|install <voice|vi-zipformer>]   local TTS voices and the speech recognition model
+  pnpm core:models [list|install <voice|vi-zipformer|face>]   TTS voices, speech recognition, face detector
+  pnpm core:shotlist --input <request.json> [--clips <dir>]   filming plan for a real review; with --clips: request.filmed.json from the filmed files
   pnpm core:generate --input <request.json> [opts]   full pipeline: request -> workspace/<job>/output/final.mp4
       --job <id>            resume / re-run an existing job (inputs unchanged => stages reused)
       --from <STAGE>        force re-run from a stage (e.g. RENDERING, GENERATING_VOICE)
@@ -66,6 +71,7 @@ async function main() {
       html: { type: 'boolean' },
       workspace: { type: 'string' },
       json: { type: 'boolean' },
+      clips: { type: 'string' },
     },
   });
   const workspace = path.resolve(values.workspace ?? path.join(ROOT, 'workspace'));
@@ -87,14 +93,41 @@ async function main() {
       console.log('Report: reports/hardware-report.md');
       return;
     }
+    case 'shotlist': {
+      if (!values.input) throw new Error('--input <request.json> is required');
+      const reqFile = path.resolve(values.input);
+      const baseDir = path.dirname(reqFile);
+      const raw = await readJson<Record<string, unknown>>(reqFile);
+      // A filming plan only needs the product information: assets may still be empty.
+      const req = VideoGenerationRequest.parse({ ...raw, assets: (raw.assets as unknown[] | undefined)?.length ? raw.assets : [{ id: 'placeholder', type: 'image', path: 'x.jpg' }] });
+      const plan = buildShotList(req);
+      await atomicWrite(path.join(baseDir, 'shotlist.md'), shotListMarkdown(plan));
+      await writeJson(path.join(baseDir, 'shotlist.json'), plan);
+      console.log(`Filming plan: ${path.join(baseDir, 'shotlist.md')}`);
+      if (values.clips) {
+        const clipsDir = path.resolve(baseDir, values.clips);
+        const found = await assetsFromFolder(clipsDir, baseDir, plan);
+        if (!found.length) throw new Error(`No video, audio or image files in ${clipsDir}`);
+        const keepImages = ((raw.assets as { id: string; type: string }[] | undefined) ?? []).filter((a) => a.type === 'image');
+        const out = { ...raw, contentType: 'product_review', assets: [...found, ...keepImages.filter((a) => !found.some((f) => f.id === a.id))] };
+        VideoGenerationRequest.parse(out);
+        await writeJson(path.join(baseDir, 'request.filmed.json'), out);
+        for (const a of found) console.log(`  ${a.id.padEnd(28)} ${a.type.padEnd(5)} ${a.role ?? '(role?)'}`);
+        for (const m of missingShots(plan, found)) console.log(`! missing required shot: ${m.file} (${m.title})`);
+        console.log(`Request: ${path.join(baseDir, 'request.filmed.json')}  ->  pnpm core:generate --input ${path.relative(process.cwd(), path.join(baseDir, 'request.filmed.json'))}`);
+      }
+      return;
+    }
     case 'models': {
       const dir = defaultModelsDir();
       if (positionals[0] === 'install') {
-        if (positionals[1] === 'vi-zipformer') await installAsr(dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
+        if (positionals[1] === 'face') await installFaceModel(dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
+        else if (positionals[1] === 'vi-zipformer') await installAsr(dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
         else await installVoice(positionals[1] ?? 'vi-vais1000', dir, resolveProfile('LOW').limits.modelDownloadMinFreeGb, (s) => console.log(s));
         return;
       }
       console.log(`${(await asrAvailable(dir)) ? '✔' : ' '} vi-zipformer   speech recognition (review mode) ~75 MB`);
+      console.log(`${(await faceModelInstalled(dir)) ? '✔' : ' '} face           YuNet face detector for lip-sync checks + face framing, 0.2 MB (MIT)`);
       for (const v of knownVoices) console.log(`${(await voiceInstalled(v, dir)) ? '✔' : ' '} ${v.id.padEnd(14)} ${v.language} ${v.gender} ~${v.sizeMb} MB  ${v.license} (commercial: ${v.commercialUse})`);
       return;
     }

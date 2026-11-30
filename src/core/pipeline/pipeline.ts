@@ -33,6 +33,8 @@ import { restyleStoryboard } from '../../engines/style/restyle.js';
 import type { StylePresetName } from '../domain/request.js';
 import { ingestMedia, validateMediaFile, DEFAULT_MEDIA_LIMITS, MEDIA_INGEST_VERSION, type MediaAnalysis, type MediaLimits } from '../../engines/media/media-ingest.js';
 import { analyseClip, type ClipQuality } from '../../engines/media/clip-analysis.js';
+import { analyseLipSync, faceFocus, type LipSyncReport } from '../../engines/media/lipsync.js';
+import { faceModelInstalled } from '../../providers/vision/face.js';
 import { VietnameseAsr, asrAvailable, ASR_VERSION, type Transcript } from '../../providers/sherpa/asr.js';
 import { buildSpine, type Spine } from '../../engines/review/speech-spine.js';
 import { planReviewEdit, brollFrom, type ReviewEdit } from '../../engines/review/review-planner.js';
@@ -550,10 +552,11 @@ export class Pipeline {
 
     // PROCESSING_ASSETS: images normalised; clips proxied + scored; speech transcribed.
     const assetsFile = this.p('assets', 'analysis.json');
-    type MediaRow = MediaAnalysis & { quality?: ClipQuality; transcriptPath?: string; speechWords?: number };
+    type MediaRow = MediaAnalysis & { quality?: ClipQuality; transcriptPath?: string; speechWords?: number; lipSync?: LipSyncReport };
+    const faceOk = await faceModelInstalled(modelsDir);
     const analysed = await this.step(
       'PROCESSING_ASSETS',
-      hashJson({ v: [ASSET_PROCESSOR_VERSION, MEDIA_INGEST_VERSION, ASR_VERSION], sourceHashes, assets: request.assets, limits, mediaLimits }),
+      hashJson({ v: [ASSET_PROCESSOR_VERSION, MEDIA_INGEST_VERSION, ASR_VERSION, 'lipsync-1'], faceOk, sourceHashes, assets: request.assets, limits, mediaLimits }),
       assetsFile,
       async (signal) => {
         const images: AssetAnalysis[] = [];
@@ -575,6 +578,8 @@ export class Pipeline {
               const t = await asr.transcribe(m.asrPath, tp, signal);
               m.transcriptPath = tp;
               m.speechWords = t.words.length;
+              // On-camera speech must be the person on screen speaking (not a voice laid over silent footage).
+              if (m.kind === 'video' && t.words.length >= 6) m.lipSync = await analyseLipSync(m.path, t.speech, { modelsDir, signal });
             }
           }
           if (m.kind === 'video' && a.role !== 'talking') m.quality = await analyseClip(m.path, m.durationSeconds, { signal });
@@ -594,15 +599,29 @@ export class Pipeline {
     const style = (request.preferences.style ?? intent.style ?? 'energetic') as StylePresetName;
     const plan = await this.step(
       'GENERATING_CREATIVE_PLAN',
-      hashJson({ v: 'review-plan-2', request: { ...request, assets: undefined }, media: media.map((m) => [m.id, m.sha256, m.speechWords]), style }),
+      hashJson({ v: 'review-plan-3', request, media: media.map((m) => [m.id, m.sha256, m.speechWords, m.lipSync?.verdict]), style }),
       planFile,
       async () => {
-        const candidates = media.filter((m) => (m.speechWords ?? 0) >= 6).sort((a, b) => (b.role === 'talking' ? 1 : 0) - (a.role === 'talking' ? 1 : 0) || (b.speechWords ?? 0) - (a.speechWords ?? 0));
+        const warnings: string[] = [];
+        // A clip whose mouth does not move with its voice is never shown while that voice plays.
+        const rejected = media.filter((m) => m.lipSync && (m.lipSync.verdict === 'not_synced' || m.lipSync.verdict === 'no_face'));
+        for (const m of rejected)
+          warnings.push(
+            m.lipSync!.verdict === 'no_face'
+              ? `Clip "${m.id}": no face on screen for most of the clip, so its speech is used as voice-over and the clip is not shown as the reviewer on camera.`
+              : `Clip "${m.id}": the mouth on screen does not move with the voice (${m.lipSync!.detail}). It looks dubbed, so it is not used on camera; its audio is used as voice-over over other footage. Film yourself talking with the phone's own microphone.`,
+          );
+        for (const m of media.filter((x) => x.lipSync?.verdict === 'uncertain')) warnings.push(`Clip "${m.id}": lip-sync could not be confirmed (${m.lipSync!.detail}). Check the A-roll by eye.`);
+        for (const m of media.filter((x) => x.lipSync?.verdict === 'unverified')) warnings.push(`Clip "${m.id}": lip-sync not verified (${m.lipSync!.detail}).`);
+        const onCameraOk = (m: MediaRow) => m.kind === 'video' && !rejected.includes(m);
+        const candidates = media
+          .filter((m) => (m.speechWords ?? 0) >= 6)
+          .sort((a, b) => (onCameraOk(b) ? 1 : 0) - (onCameraOk(a) ? 1 : 0) || (b.role === 'talking' ? 1 : 0) - (a.role === 'talking' ? 1 : 0) || (b.speechWords ?? 0) - (a.speechWords ?? 0));
         const src = candidates[0];
         const notes = request.information.reviewNotes ?? [];
         let mode: 'aroll' | 'voice' | 'tts';
         let script: string[] = [];
-        if (src) mode = src.kind === 'video' ? 'aroll' : 'voice';
+        if (src) mode = onCameraOk(src) ? 'aroll' : 'voice';
         else if (notes.length) {
           mode = 'tts';
           const name = facts.find((f) => f.id === 'name')?.value;
@@ -611,14 +630,17 @@ export class Pipeline {
           // Only the reviewer's own statements + facts. No invented experience.
           script = [...(name ? [`Cùng xem nhanh ${name} nhé.`] : []), ...notes.map((n) => n.trim().replace(/([^.!?…])$/, '$1.')), ...(price ? [`Giá ${price}.`] : []), `${cta.replace(/[.!]$/, '')} nhé!`];
         } else throw new CoreError('validation', 'NO_REVIEW_SOURCE', 'Review mode needs a talking clip, a voice recording (with speech) or information.reviewNotes', { retryable: false });
-        if (mode === 'tts') this.manifest.warnings.push('No recording of the reviewer: their notes are read by a synthetic voice. Record your own voice for a more natural review.');
-        const out = { mode, sourceAssetId: src?.id, style, script, intent: intent.matched };
+        if (mode === 'tts') warnings.push('No recording of the reviewer: their notes are read by a synthetic voice. Record your own voice for a more natural review.');
+        if (mode !== 'aroll') warnings.push('Nobody is on camera talking: the video is voice-over + footage. Film a talking-to-camera clip for a real review (see pnpm core:shotlist).');
+        const handsOn = [...request.assets].some((a) => a.type === 'video' && (a.role === 'unboxing' || a.role === 'demo' || /(cầm|mở|dùng|thử|tay|hand|unbox|open|use|demo)/i.test(a.description ?? '')));
+        if (!handsOn) warnings.push('No hands-on footage (unboxing / using the product). Viewers trust reviews where the product is held and used: film it (see pnpm core:shotlist).');
+        const out = { mode, sourceAssetId: src?.id, hideAssetIds: rejected.map((m) => m.id), style, script, intent: intent.matched, warnings };
         await writeJson(planFile, out);
         return out;
       },
-      () => readJson<{ mode: 'aroll' | 'voice' | 'tts'; sourceAssetId?: string; style: StylePresetName; script: string[]; intent: string[] }>(planFile),
+      () => readJson<{ mode: 'aroll' | 'voice' | 'tts'; sourceAssetId?: string; hideAssetIds?: string[]; style: StylePresetName; script: string[]; intent: string[]; warnings?: string[] }>(planFile),
     );
-    this.manifest.warnings.push(...intent.warnings);
+    this.manifest.warnings.push(...intent.warnings, ...(plan.warnings ?? []));
 
     // GENERATING_STORYBOARD: fact guard on every line we write ourselves.
     await this.step('GENERATING_STORYBOARD', hashJson({ plan }), undefined, async () => {
@@ -683,13 +705,20 @@ export class Pipeline {
     const spineFile = this.p('spine.json');
     const edit = await this.step(
       'ALIGNING_TIMELINE',
-      hashJson({ v: 'review-edit-4', voiceOut, plan, facts, images: images.map((a) => [a.id, a.sha256, a.role, a.description]), media: media.map((m) => [m.id, m.sha256, m.role, m.description]), d: request.durationSeconds }),
+      hashJson({ v: 'review-edit-5', voiceOut, plan, lip: media.map((m) => m.lipSync?.track.length), facts, images: images.map((a) => [a.id, a.sha256, a.role, a.description]), media: media.map((m) => [m.id, m.sha256, m.role, m.description]), d: request.durationSeconds }),
       editFile,
       async () => {
         const spine = buildSpine(plan.sourceAssetId ?? 'tts', voiceOut.words, facts, plan.mode === 'tts' ? 999 : request.durationSeconds, voiceOut.durationSeconds, voiceOut.speech);
         if (!spine.segments.length) throw new CoreError('validation', 'NO_SPEECH', 'No usable speech in the recording', { retryable: false });
         const heroImg = images.find((a) => a.isCutout) ?? images.find((a) => /front|hero/.test(a.role ?? '')) ?? images[0];
-        const e = planReviewEdit({ spine, mode: plan.mode, arollAssetId: plan.mode === 'aroll' ? plan.sourceAssetId : undefined, broll: brollFrom(images, media, plan.mode === 'aroll' ? plan.sourceAssetId : undefined), facts, contentType: request.contentType, endCardAssetId: heroImg?.id, ctaDefault: request.language === 'vi-VN' ? 'Xem ở giỏ hàng' : 'Tap the cart' });
+        const e = planReviewEdit({ spine, mode: plan.mode, arollAssetId: plan.mode === 'aroll' ? plan.sourceAssetId : undefined, broll: brollFrom(images, media, plan.mode === 'aroll' ? plan.sourceAssetId : undefined, plan.hideAssetIds ?? []), facts, contentType: request.contentType, endCardAssetId: heroImg?.id, ctaDefault: request.language === 'vi-VN' ? 'Xem ở giỏ hàng' : 'Tap the cart' });
+        // Face-aware reframing: keep the reviewer's face in the 9:16 crop of landscape footage.
+        const track = media.find((m) => m.id === plan.sourceAssetId)?.lipSync?.track ?? [];
+        for (const sh of e.shots)
+          if (sh.visual.kind === 'aroll') {
+            const f = faceFocus(track, sh.visual.srcAt, sh.visual.srcAt + (sh.end - sh.start));
+            if (f) Object.assign(sh.visual, { focusX: Number(f.x.toFixed(3)), focusY: Number(Math.min(0.6, f.y).toFixed(3)) });
+          }
         await writeJson(spineFile, spine);
         await writeJson(editFile, e);
         return e;

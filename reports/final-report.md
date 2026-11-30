@@ -52,7 +52,18 @@ target Mac**: run `pnpm core:doctor`, `pnpm test`, `pnpm core:benchmark` there (
 | 20 | Licences | `docs/license-inventory.md`, `THIRD_PARTY_NOTICES.md` |
 | 21 | Recommendations | below |
 
+## v3: filmed reviews (ADR 0010)
+- `pnpm core:shotlist` writes a Vietnamese filming plan (talking hook, unboxing, one hands-on demo per
+  feature, close-up, talking review) and, with `--clips`, a request built from the filmed files.
+- Lip-sync gate (YuNet + onnxruntime-web): the fixture's dubbed "talking" clip measured ratio 0.46,
+  correlation −0.19 → `not_synced`; it is no longer shown, its audio becomes voice-over (e2e test).
+  ~3 s per 17 s clip on the cloud CPU. **Positive threshold not verified on real talking footage.**
+- A-roll cover crops follow the detected face; warnings when nobody is on camera or no hands-on clip.
+- Tests: 76/76 (`pnpm test`).
+
 ## Known limitations
+0. **Lip-sync acceptance of real footage is not verified** (no real talking clip available yet). The
+   first real clips must be checked: `workspace/<job>/assets/analysis.json` → `media[].lipSync`.
 1. **Not run on the Mac yet.** Hardware report, VideoToolbox, sherpa-onnx darwin-arm64, Ollama and
    macOS `say` paths are implemented but unverified there.
 2. **LLM planner quality unverified** with a real model (sandbox could not reach the Ollama registry).
@@ -66,6 +77,8 @@ target Mac**: run `pnpm core:doctor`, `pnpm test`, `pnpm core:benchmark` there (
 8. `text_reveal` is an approximation in both renderers (rise + fade, reported).
 
 ## Recommendations / next steps
+0. Film one real review with `shotlist.md` (phone, own voice, hands on the product), run it, and
+   calibrate the lip-sync thresholds from its `lipSync` numbers.
 1. On the Mac: `pnpm install && pnpm core:models install vi-vais1000 && pnpm core:doctor && pnpm test &&
    pnpm core:benchmark` and commit the reports; then `--planner llm --model qwen3:1.7b` (and 4b if
    RAM allows) on the three product prompts to measure Vietnamese copy quality and JSON validity.
