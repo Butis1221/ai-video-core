@@ -1,0 +1,164 @@
+{
+  "generatedAt": "2026-11-30T10:24:20.731Z",
+  "os": {
+    "platform": "linux",
+    "release": "6.18.44-fc-v880",
+    "productVersion": "Ubuntu 24.04.5 LTS",
+    "arch": "x64"
+  },
+  "cpu": {
+    "model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logicalCores": 2
+  },
+  "memory": {
+    "totalMb": 8024,
+    "availableMb": 7445,
+    "swapUsedMb": 0,
+    "pressure": {
+      "source": "linux-psi-some-avg10",
+      "value": 0,
+      "level": "normal"
+    }
+  },
+  "disk": {
+    "cwd": "/home/claude/ai-video-core",
+    "freeGb": 29.5
+  },
+  "tools": {
+    "node": "v22.23.5",
+    "pnpm": "10.28.0",
+    "python3": "Python 3.13.18",
+    "uv": "uv 0.11.32 (x86_64-unknown-linux-gnu)",
+    "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "ffprobe": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+    "ollama": null,
+    "git": "git version 2.43.0"
+  },
+  "ffmpeg": {
+    "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+    "encoders": {
+      "libx264": {
+        "listed": true,
+        "smokeTest": "pass",
+        "ms": 215
+      },
+      "h264_videotoolbox": {
+        "listed": false,
+        "smokeTest": "skipped"
+      },
+      "aac": {
+        "listed": true,
+        "smokeTest": "skipped"
+      }
+    },
+    "filters": {
+      "scale": true,
+      "overlay": true,
+      "zoompan": true,
+      "subtitles": true,
+      "ass": true,
+      "drawtext": true,
+      "fade": true,
+      "xfade": true,
+      "amix": true,
+      "adelay": true,
+      "sidechaincompress": true,
+      "loudnorm": true,
+      "alimiter": true,
+      "blackdetect": true,
+      "freezedetect": true,
+      "astats": true,
+      "tile": true,
+      "concat": true
+    },
+    "hwaccels": [
+      "vdpau",
+      "cuda",
+      "vaapi",
+      "qsv",
+      "drm",
+      "opencl",
+      "vulkan"
+    ],
+    "libass": true,
+    "freetype": true
+  },
+  "chrome": {
+    "path": "/usr/bin/google-chrome",
+    "source": "env"
+  },
+  "ollama": {
+    "cli": null,
+    "serverReachable": false,
+    "models": []
+  },
+  "voices": [
+    {
+      "id": "vi-vais1000",
+      "installed": true,
+      "sizeMb": 79,
+      "license": "Dataset CC BY 4.0 (VAIS-1000); fine-tuned from Piper en_US lessac"
+    },
+    {
+      "id": "vi-25hours",
+      "installed": true,
+      "sizeMb": 79,
+      "license": "Unknown (model card)"
+    },
+    {
+      "id": "vi-vivos",
+      "installed": true,
+      "sizeMb": 45,
+      "license": "CC BY-NC-SA 4.0 (VIVOS)"
+    }
+  ],
+  "recommendedProfile": "LOW",
+  "feasible": [
+    {
+      "step": "FFmpeg render (software x264)",
+      "ok": true,
+      "note": "smoke test passed"
+    },
+    {
+      "step": "FFmpeg hardware encode (VideoToolbox)",
+      "ok": false,
+      "note": "macOS only"
+    },
+    {
+      "step": "Subtitles via libass",
+      "ok": true,
+      "note": "ok"
+    },
+    {
+      "step": "HyperFrames renderer (headless Chrome)",
+      "ok": false,
+      "note": "chrome: /usr/bin/google-chrome"
+    },
+    {
+      "step": "Local LLM planner (Ollama)",
+      "ok": false,
+      "note": "Ollama server not reachable on 127.0.0.1:11434"
+    },
+    {
+      "step": "Vietnamese TTS (sherpa-onnx Piper vi)",
+      "ok": true,
+      "note": "voice installed"
+    }
+  ],
+  "limitations": [
+    "8 GB RAM or less: run one heavy task at a time (LLM, then TTS, then render); keep LLM <= 1.7B parameters."
+  ],
+  "installPlan": {
+    "needed": [
+      "Optional: Ollama + one small model (qwen3:1.7b ~1.4 GB) for natural-language planning"
+    ],
+    "notRecommended": [
+      "PyTorch / CUDA stacks (not needed: TTS runs on ONNX CPU)",
+      "Diffusion text-to-video / image-to-video models (out of scope, too heavy)",
+      "Docker Desktop (not needed for the core)",
+      "Vision-language models on LOW profile",
+      "LLMs above ~2B parameters"
+    ],
+    "estimatedInstallMb": 250
+  }
+}

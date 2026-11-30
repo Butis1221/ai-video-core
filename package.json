@@ -1,0 +1,36 @@
+{
+  "name": "ai-video-core",
+  "version": "1.0.0",
+  "description": "Local-first AI video generation core: prompt + images + information -> MP4",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "core:doctor": "tsx src/cli/index.ts doctor",
+    "core:benchmark": "tsx src/cli/index.ts benchmark",
+    "core:generate": "tsx src/cli/index.ts generate",
+    "core:render": "tsx src/cli/index.ts render",
+    "core:preview": "tsx src/cli/index.ts preview",
+    "core:validate": "tsx src/cli/index.ts validate",
+    "core:restyle": "tsx src/cli/index.ts restyle",
+    "core:models": "tsx src/cli/index.ts models"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.28.0",
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "sherpa-onnx-node": "1.13.8",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
