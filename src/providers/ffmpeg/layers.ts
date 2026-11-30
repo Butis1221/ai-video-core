@@ -146,7 +146,7 @@ export async function renderLayers(elements: Element[], ctx: { canvas: { width: 
   const out: Layer[] = [];
   for (const el of elements) {
     const asset = el.type === 'image' ? ctx.assets.get(el.assetId) : undefined;
-    const key = hashJson({ v: 'layer-2', el: { ...el, enter: undefined, id: undefined }, asset: asset?.sha256, canvas: ctx.canvas }).slice(0, 16);
+    const key = hashJson({ v: 'layer-2', el: { ...el, enter: undefined, id: undefined }, asset: asset ? [asset.sha256, asset.path, asset.width, asset.height] : undefined, canvas: ctx.canvas }).slice(0, 16);
     const file = path.join(ctx.dir, `${el.type}-${key}.png`);
     const metaFile = `${file}.json`;
     if ((await exists(file)) && (await exists(metaFile))) {

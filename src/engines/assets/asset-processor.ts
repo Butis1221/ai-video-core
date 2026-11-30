@@ -4,9 +4,9 @@ import { stat, copyFile } from 'node:fs/promises';
 import { CoreError } from '../../core/errors.js';
 import type { AssetInput } from '../../core/domain/request.js';
 import type { ProjectAsset } from '../../core/domain/project.js';
-import { ensureDir, exists, readHead, sha256File } from '../../infrastructure/filesystem/safe.js';
+import { ensureDir, exists, readHead, sha256, sha256File } from '../../infrastructure/filesystem/safe.js';
 
-export const ASSET_PROCESSOR_VERSION = 'assets-1';
+export const ASSET_PROCESSOR_VERSION = 'assets-2';
 
 export interface AssetLimits {
   maxImageBytes: number;
@@ -125,22 +125,35 @@ export async function processAsset(input: AssetInput, sourcePath: string, outDir
   const base = sharp(sourcePath, { limitInputPixels: limits.maxImagePixels }).rotate(); // EXIF orientation
   const meta = v.meta;
   const swapped = (meta.orientation ?? 1) >= 5;
-  const srcW = swapped ? meta.height! : meta.width!;
-  const srcH = swapped ? meta.width! : meta.height!;
+  let srcW = swapped ? meta.height! : meta.width!;
+  let srcH = swapped ? meta.width! : meta.height!;
   const hasAlpha = !!meta.hasAlpha;
   const cutout = hasAlpha ? await isCutout(base) : false;
+  // Cut-outs often carry wide transparent margins: trim them (keeps every product pixel) so the
+  // product fills its layout box. A thin transparent border is kept for the drop shadow.
+  let srcPipe = base;
+  if (cutout) {
+    const trimmed = await base.clone().trim({ threshold: 1 }).png().toBuffer({ resolveWithObject: true });
+    const pad = Math.round(Math.max(trimmed.info.width, trimmed.info.height) * 0.02);
+    const buf = await sharp(trimmed.data).extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer({ resolveWithObject: true });
+    srcPipe = sharp(buf.data);
+    srcW = buf.info.width;
+    srcH = buf.info.height;
+  }
   const scale = Math.min(1, limits.maxSide / Math.max(srcW, srcH));
   const w = Math.round(srcW * scale);
   const h = Math.round(srcH * scale);
   const ext = hasAlpha ? 'png' : 'jpg';
-  const out = path.join(outDir, `${input.id}-${sha.slice(0, 12)}.${ext}`);
+  // Cache key = source content + processor version (a stale normalised copy must never be reused).
+  const key = sha256(`${sha}:${ASSET_PROCESSOR_VERSION}:${limits.maxSide}`).slice(0, 12);
+  const out = path.join(outDir, `${input.id}-${key}.${ext}`);
   if (!(await exists(out))) {
-    let pipe = base.clone().toColourspace('srgb');
+    let pipe = srcPipe.clone().toColourspace('srgb');
     if (scale < 1) pipe = pipe.resize(w, h, { fit: 'fill', kernel: 'lanczos3' });
     if (hasAlpha) await pipe.png({ compressionLevel: 6 }).toFile(out);
     else await pipe.jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toFile(out);
   }
-  const thumb = path.join(outDir, `${input.id}-${sha.slice(0, 12)}.thumb.jpg`);
+  const thumb = path.join(outDir, `${input.id}-${key}.thumb.jpg`);
   if (!(await exists(thumb))) await base.clone().flatten({ background: '#ffffff' }).resize(256, 256, { fit: 'inside' }).jpeg({ quality: 80 }).toFile(thumb);
   const ratio = srcW / srcH;
   return {

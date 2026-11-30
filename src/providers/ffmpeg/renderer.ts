@@ -121,7 +121,7 @@ export class FfmpegRenderer implements VideoRenderer {
     const fps = project.canvas.fps;
     const layerDir = await ensureDir(path.join(opts.workDir, 'layers'));
     const clipDir = await ensureDir(path.join(opts.workDir, 'scenes'));
-    const sceneKey = hashJson({ v: FFMPEG_RENDERER_VERSION, scene: { ...scene, startFrame: 0 }, canvas: project.canvas, style: project.style, assets: scene.elements.filter((e) => e.type === 'image').map((e) => assets.get((e as { assetId: string }).assetId)?.sha256), bgAsset: scene.background.assetId ? assets.get(scene.background.assetId)?.sha256 : undefined }).slice(0, 20);
+    const sceneKey = hashJson({ v: FFMPEG_RENDERER_VERSION, scene: { ...scene, startFrame: 0 }, canvas: project.canvas, style: project.style, assets: scene.elements.filter((e) => e.type === 'image').map((e) => { const a = assets.get((e as { assetId: string }).assetId); return a ? [a.sha256, a.path, a.width, a.height] : undefined; }), bgAsset: scene.background.assetId ? assets.get(scene.background.assetId)?.sha256 : undefined }).slice(0, 20);
     const clip = path.join(clipDir, `${scene.id}-${sceneKey}.mp4`);
     if (await exists(clip)) return { clip, reused: true, peakRssMb: 0 };
 
@@ -160,7 +160,7 @@ export class FfmpegRenderer implements VideoRenderer {
       if (r.reused) reused++;
       peak = Math.max(peak, r.peakRssMb);
       clips.push(r.clip);
-      for (const e of scene.elements) if (e.enter.preset === 'text_reveal') fallbacks.push(`${scene.id}/${e.id}: text_reveal drawn as rise + fade`);
+      if (scene.elements.some((e) => e.enter.preset === 'text_reveal')) fallbacks.push(`${scene.id}: text_reveal drawn as rise + fade (no per-line mask)`);
     }
 
     // Final pass: transitions, captions, audio, encode.

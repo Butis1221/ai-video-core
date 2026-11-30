@@ -32,5 +32,8 @@
   "private": true,
   "engines": {
     "node": ">=20"
+  },
+  "optionalDependencies": {
+    "hyperframes": "0.10.1"
   }
 }

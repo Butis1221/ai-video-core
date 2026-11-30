@@ -1,0 +1,10 @@
+{
+  "prompt": "Path traversal test",
+  "assets": [
+    {
+      "id": "x",
+      "type": "image",
+      "path": "../../../etc/passwd"
+    }
+  ]
+}

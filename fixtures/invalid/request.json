@@ -1,0 +1,14 @@
+{
+  "prompt": "Video thử ảnh lỗi",
+  "contentType": "product_marketing",
+  "assets": [
+    {
+      "id": "fake",
+      "type": "image",
+      "path": "./assets/fake.jpg"
+    }
+  ],
+  "information": {
+    "name": "Test"
+  }
+}

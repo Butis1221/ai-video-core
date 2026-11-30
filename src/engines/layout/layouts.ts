@@ -2,6 +2,9 @@ import type { Background, Box, Element, EnterAnimation, ImageElement, ProjectAss
 import type { EnterMotion, StoryboardScene } from '../../core/domain/storyboard.js';
 import { fitText, type TextStyle } from './text.js';
 
+/** Bump when layout rules change: part of the BUILDING_COMPOSITION cache key. */
+export const LAYOUT_VERSION = 'layout-4';
+
 export interface LayoutContext {
   canvas: { width: number; height: number; fps: number };
   safeArea: SafeArea;
@@ -145,8 +148,8 @@ export class SceneBuilder {
         return { ...base, ...f.body, sizePx: role === 'subline' ? t.subline : t.body, lineHeight: 1.3, color: c.textMuted };
       case 'bullet':
         return energetic
-          ? { ...base, ...f.strong, sizePx: t.body, color: c.accentText, plate: { color: c.surface, radius: st.radius.pill, paddingX: st.spacing.unit * 1.6, paddingY: st.spacing.unit * 0.7 } }
-          : { ...base, ...f.strong, sizePx: Math.round(t.body * 1.18), color: c.text };
+          ? { ...base, ...f.strong, sizePx: Math.round(t.body * 1.2), color: c.accentText, plate: { color: c.surface, radius: st.radius.pill, paddingX: st.spacing.unit * 1.8, paddingY: st.spacing.unit * 0.8 } }
+          : { ...base, ...f.strong, sizePx: Math.round(t.body * 1.3), color: c.text };
       case 'badge':
         return { ...base, ...f.strong, sizePx: t.badge, letterSpacingEm: 0.06, uppercase: true, color: energetic ? c.accentText : c.accent, plate: energetic ? { color: c.accent, radius: st.radius.pill, paddingX: st.spacing.unit * 1.4, paddingY: st.spacing.unit * 0.6 } : undefined };
       case 'price':
@@ -180,8 +183,9 @@ export class SceneBuilder {
     const fit = await fitText(content, ts, { w: innerW, h: Math.max(10, spec.maxH - padY * 2) }, this.ctx.fontsDir, { maxLines: spec.maxLines ?? (spec.role === 'headline' ? 3 : 3) });
     if (!fit.fits) this.ctx.warnings.push(`${this.spec.id}: ${spec.role} "${content.slice(0, 30)}" does not fit its box even at ${fit.sizePx}px`);
     else if (fit.shrunk) this.ctx.warnings.push(`${this.spec.id}: ${spec.role} shrunk from ${ts.sizePx}px to ${fit.sizePx}px to fit`);
-    // Plate hugs the text; plain text keeps the column width so alignment matches in every renderer.
-    const blockW = ts.plate ? Math.min(at.w, fit.width + padX * 2) : at.w;
+    // Plate hugs the text (+ a little slack so a one-line label never re-wraps when re-rendered);
+    // plain text keeps the column width so alignment matches in every renderer.
+    const blockW = ts.plate ? Math.min(at.w, Math.ceil(fit.width + padX * 2 + 2 + fit.sizePx * 0.12)) : at.w;
     const blockH = fit.height + padY * 2;
     const x = ts.plate ? (spec.align === 'center' ? at.x + (at.w - blockW) / 2 : spec.align === 'right' ? at.x + at.w - blockW : at.x) : at.x;
     const el: TextElement = {
@@ -356,7 +360,9 @@ export async function layoutScene(spec: StoryboardScene, ctx: LayoutContext): Pr
     case 'bullet_list': {
       const head = await b.column([...T('badge', spec.badge, H * 0.07, 'left'), ...T('headline', spec.headline, H * 0.2, 'left', headRefs, 2)], { x: R.x, y: R.y, w: R.w, h: H * 0.3 }, 'top');
       const items = spec.bullets ?? [];
-      const listH = items.length ? Math.min(H * 0.42, items.length * st.type.body * 3.1) : 0;
+      // Reserve what the bullets really need (one line each, two at most), give the rest to the image.
+      const lineH = st.type.body * 1.3 * 1.22 + (st.motion.easing === 'snappy' ? st.spacing.unit * 1.6 : 0);
+      const listH = items.length ? Math.min(H * 0.4, items.length * (lineH + st.spacing.gap * 0.8) + lineH * 0.4) : 0;
       let imgBottom = head.bottom;
       if (asset0) {
         const imgR = { x: R.x, y: head.bottom + g * 0.6, w: R.w, h: R.y + R.h - head.bottom - g * 1.6 - listH };
@@ -437,7 +443,24 @@ function findPrice(spec: StoryboardScene, ctx: LayoutContext) {
   return factValue(ctx, 'price');
 }
 
+/** Centre the whole content group vertically when a layout leaves slack (balanced composition). */
+function balance(spec: StoryboardScene, ctx: LayoutContext, elements: Element[]) {
+  if (spec.layout === 'story' || spec.layout === 'text_hook') return;
+  const R = contentRect(ctx);
+  const isDecor = (e: Element) => e.type === 'shape' && (e.kind === 'blob' || e.kind === 'scrim' || (e.box.w >= ctx.canvas.width && e.box.h >= ctx.canvas.height));
+  const content = elements.filter((e) => !isDecor(e) && !(e.type === 'image' && e.fit === 'cover'));
+  if (!content.length) return;
+  const top = Math.min(...content.map((e) => e.box.y));
+  const bottom = Math.max(...content.map((e) => e.box.y + e.box.h));
+  const slack = R.y + R.h - bottom;
+  // Shift down by half the free space, but keep the group's top inside the content area.
+  const shift = Math.round(Math.max(0, Math.min(slack / 2, R.y + R.h - bottom)) - Math.max(0, R.y - top));
+  if (shift <= 2) return;
+  for (const e of elements) if (!(e.type === 'shape' && e.box.w >= ctx.canvas.width && e.box.h >= ctx.canvas.height) && !(e.type === 'image' && e.fit === 'cover')) e.box.y += shift;
+}
+
 function finish(spec: StoryboardScene, ctx: LayoutContext, b: SceneBuilder, background: Background): Scene {
+  balance(spec, ctx, b.elements);
   // Painter's order: shapes first (except scrims and line accents), then images, then scrim, then text.
   const rank = (e: Element) => (e.type === 'shape' ? (e.kind === 'scrim' ? 2 : e.kind === 'line' ? 3 : e.kind === 'rect' && e.box.w >= ctx.canvas.width && e.box.h >= ctx.canvas.height ? 0.5 : 0) : e.type === 'image' ? (e.fit === 'cover' ? -1 : 1) : 4);
   const elements = [...b.elements].sort((a, c) => rank(a) - rank(c));

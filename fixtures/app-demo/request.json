@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0",
+  "prompt": "Video giới thiệu ứng dụng ghi chú, rõ ràng, thân thiện, nhịp vừa phải.",
+  "contentType": "app_intro",
+  "language": "vi-VN",
+  "durationSeconds": 15,
+  "aspectRatio": "9:16",
+  "assets": [
+    {
+      "id": "screen-1",
+      "type": "image",
+      "path": "./assets/screen-1.png",
+      "description": "Màn hình danh sách việc cần làm",
+      "role": "screenshot"
+    },
+    {
+      "id": "screen-2",
+      "type": "image",
+      "path": "./assets/screen-2.png",
+      "description": "Màn hình thống kê tuần",
+      "role": "screenshot"
+    },
+    {
+      "id": "screen-3",
+      "type": "image",
+      "path": "./assets/screen-3.png",
+      "description": "Màn hình cài đặt nhắc nhở",
+      "role": "screenshot"
+    }
+  ],
+  "information": {
+    "name": "Ghi Chú Xanh",
+    "description": "Ứng dụng ghi chú và việc cần làm",
+    "features": [
+      "Đánh dấu việc đã xong chỉ một chạm",
+      "Xem thống kê công việc mỗi tuần",
+      "Bật tắt nhắc nhở theo từng danh sách"
+    ]
+  },
+  "preferences": {
+    "voice": "female",
+    "captions": true,
+    "music": false,
+    "platform": "generic"
+  }
+}

@@ -78,6 +78,8 @@ export interface VoiceProvider {
   info(): VoiceProviderInfo;
   available(): Promise<{ ok: boolean; reason?: string }>;
   synthesize(seg: VoiceSegmentRequest, outDir: string, ctx: RunContext): Promise<VoiceSegmentResult>;
+  /** Optional batch API for providers that load a heavy model per process (VieNeu sidecar). */
+  synthesizeMany?(segs: VoiceSegmentRequest[], outDir: string, ctx: RunContext): Promise<VoiceSegmentResult[]>;
   dispose?(): Promise<void>;
 }
 
