@@ -347,7 +347,8 @@ export class Pipeline {
       async () => {
         let out;
         try {
-          out = await planner.plan({ request, facts, assets }, this.ctx);
+          // Template chosen because the LLM is unavailable: the plan itself records DEGRADED.
+          out = plannerNote && planner instanceof TemplatePlanner ? await planner.plan({ request, facts, assets }, this.ctx, plannerNote) : await planner.plan({ request, facts, assets }, this.ctx);
         } catch (e) {
           const err = toCoreError(e);
           if (planner.id === 'template' || err.kind === 'cancelled') throw err;
@@ -361,7 +362,6 @@ export class Pipeline {
       },
       async () => ({ plan: CreativePlan.parse(await readJson(planFile)), storyboard: Storyboard.parse(await readJson(sbFile)) }),
     );
-    if (plannerNote && planned.plan.provider.name === 'template' && !planned.plan.provider.degraded) planned.plan.provider = { ...planned.plan.provider, degraded: true, reason: plannerNote };
     if (planned.plan.provider.degraded) this.manifest.degraded.push(`Creative plan made by the template planner (${planned.plan.provider.reason}); natural-language planning did not run.`);
     this.manifest.warnings.push(...planned.plan.warnings);
 
@@ -483,6 +483,7 @@ export class Pipeline {
 
     // BUILDING_COMPOSITION ----------------------------------------------------------------
     const projFile = this.p('project.json');
+    const recordedProject = this.manifest.stages.BUILDING_COMPOSITION?.outputHash;
     const projectAssets: ProjectAsset[] = assets.map(({ id, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }) => ({ id, path: p, sourcePath, sha256: s, width, height, hasAlpha, isCutout, dominantColor, role, description }));
     let musicTrack: { path: string; volume: number } | undefined;
     if (plan.music && request.preferences.musicPath) musicTrack = { path: resolveAsset(request.preferences.musicPath), volume: 0.22 };
@@ -505,10 +506,16 @@ export class Pipeline {
     );
     // project.json edited by hand (colours, texts, durations) is what gets rendered.
     const projectOnDisk = VideoProject.parse(await readJson(projFile));
-    if (hashJson(projectOnDisk) !== hashJson(project)) this.manifest.warnings.push('project.json was edited by hand: rendering the edited version.');
+    const compRec = this.manifest.stages.BUILDING_COMPOSITION;
+    if (compRec?.status === 'reused' && recordedProject && recordedProject !== (await sha256File(projFile))) {
+      this.manifest.warnings.push('project.json was edited by hand: rendering the edited version.');
+      compRec.outputHash = recordedProject; // keep the generated hash so later runs still report the edit
+    }
     this.manifest.warnings.push(...projectOnDisk.meta.warnings);
 
-    return this.renderAndValidate(projectOnDisk, request.preferences.renderer, wantVoice);
+    // A silent preview (TTS unavailable) is already reported as DEGRADED; the audio gate applies
+    // only when narration was actually produced.
+    return this.renderAndValidate(projectOnDisk, request.preferences.renderer, wantVoice && narration.length > 0);
   }
 
   /** RENDERING + VALIDATING_OUTPUT (also used by `core:render --project`). */

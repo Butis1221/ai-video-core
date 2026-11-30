@@ -137,6 +137,9 @@ export class FfmpegQualityValidator implements QualityValidator {
     for (const [i, m] of marks.entries()) {
       const file = path.join(dir, `${String(i).padStart(2, '0')}-${m.label.replace(/[^\w-]+/g, '_')}.jpg`);
       await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', m.t.toFixed(3), '-i', video, '-frames:v', '1', '-q:v', '3', file], { signal, timeoutMs: 60_000 });
+      // Seeking to the very end can yield no frame: fall back to decoding the last 0.3 s.
+      if (!(await exists(file))) await run('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-sseof', '-0.3', '-i', video, '-update', '1', '-q:v', '3', file], { signal, timeoutMs: 60_000 });
+      if (!(await exists(file))) continue;
       out.push({ label: m.label, file, timeSeconds: Number(m.t.toFixed(3)) });
     }
     return out;
