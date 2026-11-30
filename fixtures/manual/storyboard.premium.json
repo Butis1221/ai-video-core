@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "scenes": [
+    { "id": "scene-01", "purpose": "hook", "targetSeconds": 2.6, "layout": "text_hook", "background": "spotlight", "assetIds": ["front"], "headline": "Âm thanh tinh tế, thiết kế gập gọn", "subline": "Wireless Headphone A01", "voiceover": "", "factRefs": ["name"], "motion": { "image": "slow_zoom_in", "text": "slide_up" }, "transition": { "type": "fade", "seconds": 0.6 } },
+    { "id": "scene-02", "purpose": "intro", "targetSeconds": 3, "layout": "product_hero", "background": "spotlight", "assetIds": ["cutout"], "headline": "Wireless Headphone A01", "subline": "Bluetooth · Gập gọn · Đệm tai mềm", "voiceover": "", "factRefs": ["name", "feature:0", "feature:1", "feature:2"], "motion": { "image": "slow_zoom_in", "text": "slide_up" }, "transition": { "type": "fade", "seconds": 0.6 } },
+    { "id": "scene-03", "purpose": "feature", "targetSeconds": 4, "layout": "feature_highlight", "background": "gradient", "assetIds": ["folded"], "headline": "Ba điểm đáng giá", "bullets": ["Kết nối Bluetooth", "Thiết kế gập gọn", "Đệm tai mềm"], "voiceover": "", "factRefs": ["feature:0", "feature:1", "feature:2"], "motion": { "image": "float", "text": "slide_left" }, "transition": { "type": "fade", "seconds": 0.6 } },
+    { "id": "scene-04", "purpose": "detail", "targetSeconds": 3, "layout": "product_detail", "background": "solid", "assetIds": ["detail"], "headline": "Đệm tai mềm, êm khi đeo lâu", "badge": "Chi tiết", "voiceover": "", "factRefs": ["feature:2"], "motion": { "image": "slow_zoom_in", "text": "slide_up" }, "transition": { "type": "fade", "seconds": 0.6 } },
+    { "id": "scene-05", "purpose": "cta", "targetSeconds": 3, "layout": "price_reveal", "background": "spotlight", "assetIds": ["cutout"], "headline": "Wireless Headphone A01", "subline": "Xem chi tiết tại giỏ hàng", "voiceover": "", "factRefs": ["name", "price"], "motion": { "image": "slow_zoom_out", "text": "slide_up" }, "transition": { "type": "cut", "seconds": 0 } }
+  ]
+}
